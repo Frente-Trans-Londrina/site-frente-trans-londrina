@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { HeartLogo } from "./heart-logo";
 import { NAV } from "./site-nav";
-import { Phi } from "./placeholders";
 
 export function SiteFooter() {
   return (
@@ -24,15 +23,15 @@ export function SiteFooter() {
           <div>
             <h4>Contato</h4>
             <ul>
-              <li><Phi>e-mail a inserir</Phi></li>
+              <li><a href="https://www.instagram.com/frentetranslondrina/" target="_blank" rel="noopener noreferrer">Instagram @frentetranslondrina ↗</a></li>
+              <li><a href="https://londrinacultura.londrina.pr.gov.br/agente/2699/" target="_blank" rel="noopener noreferrer">Londrina Cultura ↗</a></li>
               <li>Londrina, Paraná</li>
-              <li><Phi>rede social a inserir</Phi></li>
             </ul>
           </div>
         </div>
         <p className="fine">
-          Versão zero, em construção: o que estiver marcado como exemplo, a preencher ou a inserir será
-          trocado pelo conteúdo da frente. As cores seguem a bandeira trans, criada por Monica Helms em 1999.
+          Coletivo Tranvestigênere Frente Trans de Londrina, fundado em janeiro de 2021. As cores seguem a
+          bandeira trans, criada por Monica Helms em 1999.
         </p>
       </div>
     </footer>

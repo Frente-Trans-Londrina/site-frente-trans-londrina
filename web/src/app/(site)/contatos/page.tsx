@@ -1,9 +1,11 @@
-import { PageFx } from "@/components/page-fx";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Phi } from "@/components/placeholders";
+import { PageFx } from "@/components/page-fx";
+import { CANAIS } from "@/content/links";
 
-export const metadata: Metadata = { title: "Contatos" };
+export const metadata: Metadata = {
+  title: "Contatos",
+  description: "Canais oficiais da Frente Trans de Londrina para parcerias, imprensa e participação.",
+};
 
 export default function Contatos() {
   return (
@@ -12,22 +14,24 @@ export default function Contatos() {
         <PageFx kind="aurora" />
         <div className="in hero-in">
           <span className="eyebrow">Contatos</span>
-          <h1>Fale com a gente.</h1>
-          <p className="lead">Dúvidas, parcerias ou vontade de participar: é por aqui.</p>
+          <h1>Contatos.</h1>
+          <p className="lead">Canais oficiais para parcerias institucionais, imprensa e participação nas atividades.</p>
         </div>
       </section>
 
       <section className="sec">
-        <div className="in twocol">
-          <div className="refs" style={{ maxWidth: "none" }}>
-            <div className="lrow"><span>E-mail</span><Phi>a inserir</Phi></div>
-            <div className="lrow"><span>Rede social</span><Phi>a inserir</Phi></div>
-            <div className="lrow"><span>Cidade</span><span>Londrina, Paraná</span></div>
+        <div className="in">
+          <span className="kick">Canais oficiais</span>
+          <div className="gcards">
+            {CANAIS.map((c, i) => (
+              <a key={c.url} className={`bub${i % 2 ? " b" : ""} bublink`} href={c.url} target="_blank" rel="noopener noreferrer">
+                <h3>{c.name}</h3>
+                <p>{c.note}</p>
+                <span className="go">Abrir <span aria-hidden="true">↗</span></span>
+              </a>
+            ))}
           </div>
-          <div className="join">
-            <span className="hand">prefere conversar?</span>
-            <Link className="pillbig" href="/links">Ver os grupos <span aria-hidden="true">→</span></Link>
-          </div>
+          <p className="sub">Londrina, Paraná.</p>
         </div>
       </section>
     </>

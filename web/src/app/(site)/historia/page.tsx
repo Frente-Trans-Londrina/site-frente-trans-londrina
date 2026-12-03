@@ -1,11 +1,12 @@
-import { PageFx } from "@/components/page-fx";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Note, Phi, Skel } from "@/components/placeholders";
+import { PageFx } from "@/components/page-fx";
+import { Reveal } from "@/components/reveal";
+import { MARCOS } from "@/content/historia";
 
-export const metadata: Metadata = { title: "História" };
-
-const ATIVIDADES = [-2, 1.6, -1, 2.2, -1.8];
+export const metadata: Metadata = {
+  title: "História",
+  description: "A trajetória da Frente Trans de Londrina de 2021 a 2026, com fontes públicas.",
+};
 
 export default function Historia() {
   return (
@@ -14,48 +15,33 @@ export default function Historia() {
         <PageFx kind="pulso" />
         <div className="in hero-in">
           <span className="eyebrow">História</span>
-          <h1>De onde viemos.</h1>
-          <p className="lead">A trajetória da Frente Trans em Londrina e o que já fizemos pela cidade.</p>
-        </div>
-      </section>
-
-      <section className="bsec blue" style={{ marginTop: 0 }}>
-        <div className="in origin">
-          <div className="otext">
-            <span className="kick">01 · Onde nasceu</span>
-            <h2>Como tudo começou.</h2>
-            <Note tag="A preencher" wide lines={5} tilt={-1}>
-              Como a Frente Trans começou em Londrina: quem estava lá, o que motivou, o primeiro encontro.
-            </Note>
-          </div>
-          <figure className="pola" style={{ "--r": "-4deg" } as React.CSSProperties}>
-            <div className="pimg"><b>foto</b></div>
-            <figcaption>o começo (exemplo)</figcaption>
-          </figure>
+          <h1>Nossa trajetória, de 2021 a 2026.</h1>
+          <p className="lead">Marcos da atuação da Frente, cada um com a fonte pública para conferir.</p>
         </div>
       </section>
 
       <section className="sec">
-        <div className="in" style={{ gap: 10 }}>
-          <span className="kick">02 · O que já fizemos</span>
-          <h2>Atividades e <span className="wv">projetos</span>.</h2>
-          <span className="hand">arraste para o lado →</span>
-        </div>
-        <div className="strip" tabIndex={0} role="region" aria-label="Atividades da frente (exemplo)">
-          {ATIVIDADES.map((r, i) => (
-            <figure className="frame" key={i} style={{ "--r": `${r}deg` } as React.CSSProperties}>
-              <div className="pimg"><b>foto</b></div>
-              <figcaption>
-                <span className="yr"><Phi>ano</Phi></span>
-                <b className="ft">Nome da atividade</b>
-                <Skel lines={2} />
-              </figcaption>
-              <span className="ftag">Exemplo</span>
-            </figure>
-          ))}
-        </div>
         <div className="in">
-          <p>Os projetos têm página própria: <Link href="/projetos"><b>ver projetos →</b></Link></p>
+          <ol className="timeline">
+            {MARCOS.map((m, i) => {
+              const novoAno = i === 0 || MARCOS[i - 1].ano !== m.ano;
+              return (
+                <Reveal as="li" key={m.titulo} className={`marco${novoAno ? " first" : ""}`}>
+                  <span className="ano" aria-hidden={!novoAno}>{novoAno ? m.ano : ""}</span>
+                  <div className="body">
+                    <span className="meta">{m.quando ? `${m.quando} de ${m.ano}`.replace(/ de \d{4} de \d{4}/, ` de ${m.ano}`) : m.ano}</span>
+                    <h3>{m.titulo}</h3>
+                    {m.texto ? <p>{m.texto}</p> : null}
+                    {m.fonte ? (
+                      <a className="src" href={m.fonte.url} target="_blank" rel="noopener noreferrer">
+                        Fonte: {m.fonte.label} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : null}
+                  </div>
+                </Reveal>
+              );
+            })}
+          </ol>
         </div>
       </section>
     </>
