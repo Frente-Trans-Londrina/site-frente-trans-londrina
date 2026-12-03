@@ -20,7 +20,7 @@ export function SiteHeader() {
   return (
     <header className={`top${open ? " menu-open" : ""}`}>
       <div className="in">
-        <Link className="brand" href="/" aria-label="Frente Trans Londrina, página inicial">
+        <Link className="brand" href="/inicio" aria-label="Frente Trans Londrina, página inicial">
           <HeartLogo id="hc-top" />
         </Link>
         <button

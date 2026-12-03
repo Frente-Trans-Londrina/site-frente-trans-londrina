@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Frente Trans Londrina: Londrina também é trans";
+export const alt = "Frente Trans Londrina: em breve";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -28,8 +28,8 @@ export default function Image() {
           <div style={{ display: "flex", fontSize: 32, fontWeight: 700, letterSpacing: 6, textTransform: "uppercase" }}>
             Frente Trans Londrina
           </div>
-          <div style={{ display: "flex", fontSize: 120, fontWeight: 800, letterSpacing: -8, lineHeight: 0.9 }}>
-            Londrina também é trans.
+          <div style={{ display: "flex", fontSize: 220, fontWeight: 800, letterSpacing: -8, lineHeight: 0.9 }}>
+            Em breve.
           </div>
         </div>
       </div>

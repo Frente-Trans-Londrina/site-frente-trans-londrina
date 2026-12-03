@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Caveat, Hanken_Grotesk, JetBrains_Mono, Syne } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import "./globals.css";
+import "./site.css";
 
 const syne = Syne({ variable: "--font-syne", subsets: ["latin"], weight: ["700", "800"] });
 const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"], weight: ["400", "500", "600", "700"] });

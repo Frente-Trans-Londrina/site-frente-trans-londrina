@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div className="fbars" aria-hidden="true"><i /><i /><i /><i /><i /></div>
         <div className="fgrid">
           <div>
-            <Link className="brand" href="/" aria-label="Frente Trans Londrina, página inicial">
+            <Link className="brand" href="/inicio" aria-label="Frente Trans Londrina, página inicial">
               <HeartLogo id="hc-foot" />
             </Link>
             <p style={{ color: "var(--muted)", marginTop: 14, maxWidth: "34ch" }}>
