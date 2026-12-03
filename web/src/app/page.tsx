@@ -1,61 +1,60 @@
-import Image from "next/image";
+import Link from "next/link";
 import { FlagCanvas } from "@/components/flag-canvas";
+import { FlagMarquee } from "@/components/flag-marquee";
 
-const INK = "bg-[#14172b] text-white";
-
-// Faixas de papel recortado, coladas meio tortas, como em cartaz de lambe-lambe.
-const STRIPS = [
-  { text: "Um espaço nosso", look: INK, tilt: "-rotate-2" },
-  { text: "Notícias, guias e histórias", look: "bg-white text-[#14172b]", tilt: "rotate-1" },
-  { text: "da comunidade trans de Londrina", look: INK, tilt: "-rotate-1" },
-];
+const BAND = ["Projetos e parcerias", "Trabalho em Londrina", "Grupos para conversar", "Caminhos para começar", "Quem somos"];
 
 export default function Home() {
   return (
-    // O degradê em CSS é o fundo de reserva: aparece no primeiro paint e sem WebGL.
-    <main className="relative min-h-svh overflow-hidden bg-[linear-gradient(#5bcefa_0_20%,#f5a9b8_20%_40%,#fff_40%_60%,#f5a9b8_60%_80%,#5bcefa_80%_100%)] text-[#14172b]">
-      <FlagCanvas className="absolute inset-0 h-full w-full" />
-
-      <div className="relative z-10 mx-auto flex min-h-svh max-w-6xl flex-col items-center justify-center gap-10 px-6 py-12 lg:flex-row lg:gap-20 lg:px-12">
-        {/* O logo como folha xerocada colada com fita. */}
-        <div className="relative w-[74vw] max-w-sm -rotate-3 lg:w-[38vw] lg:max-w-lg">
-          <span aria-hidden className="absolute -top-3 left-4 z-10 h-7 w-20 -rotate-6 bg-[#f5a9b8]/80" />
-          <span aria-hidden className="absolute -top-3 right-4 z-10 h-7 w-20 rotate-6 bg-[#5bcefa]/80" />
-          <div className="border-[3px] border-[#14172b] bg-white p-4 shadow-[10px_10px_0_#14172b]">
-            <Image
-              src="/logo-frente-trans.png"
-              alt="Logo da Frente Trans Londrina: símbolo trans com um punho fechado ao centro"
-              width={500}
-              height={391}
-              priority
-              className="h-auto w-full"
-            />
+    <>
+      {/* O degradê é o fundo de reserva: aparece no primeiro paint e sem WebGL. */}
+      <section className="phero big stripes">
+        <FlagCanvas />
+        <div className="in hero-in">
+          <span className="eyebrow">Londrina · Paraná</span>
+          <h1>Londrina também é trans.</h1>
+          <p className="lead">
+            Projetos, parcerias e caminhos práticos para pessoas trans em Londrina: onde ir, com quem
+            conversar, que oportunidades existem.
+          </p>
+          <div className="cta">
+            <Link className="btn main" href="/links">Por onde começar</Link>
+            <Link className="btn ghost" href="/projetos">Ver projetos</Link>
           </div>
         </div>
+      </section>
 
-        <div className="flex flex-col items-center gap-6 lg:items-start">
-          <h1 className="font-[family-name:var(--font-display)] text-[clamp(4.5rem,26vw,8rem)] font-normal leading-[0.95] [text-shadow:5px_5px_0_#fff] lg:text-[clamp(6.5rem,11vw,12rem)]">
-            Em
-            <br />
-            breve.
-          </h1>
+      <div className="band" aria-hidden="true">
+        <div className="row">{[...BAND, ...BAND].map((t, i) => <span key={i}>{t}</span>)}</div>
+      </div>
 
-          <div className="flex flex-col items-center gap-2 lg:items-start">
-            {STRIPS.map((s) => (
-              <p
-                key={s.text}
-                className={`${s.look} ${s.tilt} px-3 py-1.5 font-[family-name:var(--font-body)] text-[13px] font-semibold uppercase tracking-[0.07em] shadow-[4px_4px_0_rgba(20,23,43,0.35)] sm:text-base sm:tracking-[0.12em]`}
-              >
-                {s.text}
-              </p>
-            ))}
-          </div>
-
-          <p className="-rotate-2 font-[family-name:var(--font-hand)] text-3xl font-bold sm:text-4xl">
-            a gente tá chegando ♥
+      <section className="sec">
+        <div className="in">
+          <p className="manip">
+            Aqui você encontra <Link href="/projetos">projetos e parcerias</Link> da frente,{" "}
+            <Link href="/historia">a nossa história</Link>, <Link href="/links">links</Link> para quem está
+            começando e <Link href="/equipe">a equipe</Link> que faz tudo acontecer. Sem glossário: só o que
+            ajuda a dar o próximo passo.
           </p>
         </div>
+      </section>
+
+      <section className="flagsec" aria-labelledby="flh">
+        <div className="in head">
+          <span className="eyebrow">Comunidade</span>
+          <h2 id="flh">Bandeiras que caminham juntas</h2>
+          <p>Cada identidade tem a sua. A frente caminha com todas.</p>
+        </div>
+        <FlagMarquee />
+      </section>
+
+      <div className="cband">
+        <div className="in">
+          <h2>Ninguém precisa chegar sem apoio.</h2>
+          <p>Comece pelos links ou fale com a gente para conversar.</p>
+          <Link className="btn grad" href="/contatos">Falar com a frente</Link>
+        </div>
       </div>
-    </main>
+    </>
   );
 }
