@@ -81,7 +81,7 @@ a { color: inherit; }
 /* ===== Tipografia ===== */
 .eyebrow, .kick, .rk, .rm, .num { font: 500 0.72rem/1.5 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; }
 .eyebrow { color: var(--gold-t); }
-.h1 { font: 400 clamp(3rem, 7.2vw, 7.4rem)/0.95 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
+.h1 { font: 400 clamp(3rem, 7.2vw, 7.4rem)/0.98 var(--display); letter-spacing: -0.015em; text-wrap: balance; }
 .h2 { font: 400 clamp(2.1rem, 4.4vw, 4rem)/1.02 var(--display); letter-spacing: -0.025em; text-wrap: balance; max-width: 20ch; }
 .h2.big { font-size: clamp(2.2rem, 5vw, 4.8rem); max-width: 22ch; }
 .vb .h1 { font-weight: 700; font-size: clamp(2.6rem, 6.4vw, 6.2rem); line-height: 1; letter-spacing: -0.045em; }
@@ -91,14 +91,14 @@ a { color: inherit; }
 .lead { font: 400 clamp(1.1rem, 1.7vw, 1.4rem)/1.5 var(--sans); max-width: 46ch; color: var(--ink); }
 .intro { font-size: clamp(1.05rem, 1.4vw, 1.2rem); color: var(--mute); max-width: 56ch; }
 
-/* Título: cada letra sobe de uma máscara */
-.ch { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0 0.16em; margin: -0.06em 0 -0.16em; }
-.ch > span { display: inline-block; transform: translateY(115%); animation: rise 1200ms var(--ease) calc(250ms + var(--i) * 30ms) forwards; }
+/* Título: cada letra sobe e aparece (sem máscara: nada é recortado) */
+.ch { display: inline-block; }
+.ch > span { display: inline-block; opacity: 0; transform: translateY(0.35em); animation: rise 1000ms var(--ease) calc(200ms + var(--i) * 28ms) forwards; }
 .wd { display: inline-block; white-space: nowrap; margin-right: 0.2em; }
 .wd.em { color: var(--accent); }
 .va .wd.em { font-style: italic; }
 .vb .wd.em { background: linear-gradient(transparent 82%, var(--blue) 82% 87%, var(--pink) 87% 92%, transparent 92%); }
-@keyframes rise { to { transform: none; } }
+@keyframes rise { to { opacity: 1; transform: none; } }
 
 /* ===== Botões ===== */
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
@@ -244,7 +244,7 @@ a { color: inherit; }
 .vb .ft { margin-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ch > span { animation: none; transform: none; }
+  .ch > span { animation: none; opacity: 1; transform: none; }
   .seal-ring { animation: none; }
   .bl { stroke-dashoffset: 0; }
   .rv[data-rv="pending"] { opacity: 1; transform: none; }
