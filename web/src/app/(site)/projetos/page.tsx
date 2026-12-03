@@ -1,3 +1,4 @@
+import { PageFx } from "@/components/page-fx";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Phi, Skel } from "@/components/placeholders";
@@ -8,6 +9,7 @@ export default function Projetos() {
   return (
     <>
       <section className="phero stripes">
+        <PageFx kind="aurora" />
         <div className="in hero-in">
           <span className="eyebrow">Projetos</span>
           <h1>Projetos e parcerias.</h1>

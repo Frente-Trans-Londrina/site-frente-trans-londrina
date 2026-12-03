@@ -1,3 +1,4 @@
+import { PageFx } from "@/components/page-fx";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Note } from "@/components/placeholders";
@@ -16,6 +17,7 @@ export default function Equipe() {
   return (
     <>
       <section className="phero stripes">
+        <PageFx kind="coracoes" />
         <div className="in hero-in">
           <span className="eyebrow">Equipe</span>
           <h1>Pessoas, <span className="wv">não logotipos</span>.</h1>

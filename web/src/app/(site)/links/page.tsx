@@ -1,3 +1,4 @@
+import { PageFx } from "@/components/page-fx";
 import type { Metadata } from "next";
 import { Note, Phi } from "@/components/placeholders";
 
@@ -7,6 +8,7 @@ export default function Links() {
   return (
     <>
       <section className="phero stripes">
+        <PageFx kind="gelatina" />
         <div className="in hero-in">
           <span className="eyebrow">Links</span>
           <h1>Onde a galera conversa.</h1>

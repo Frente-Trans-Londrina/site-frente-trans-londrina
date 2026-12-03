@@ -1,3 +1,4 @@
+import { PageFx } from "@/components/page-fx";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Note, Phi, Skel } from "@/components/placeholders";
@@ -10,6 +11,7 @@ export default function Historia() {
   return (
     <>
       <section className="phero stripes">
+        <PageFx kind="pulso" />
         <div className="in hero-in">
           <span className="eyebrow">História</span>
           <h1>De onde viemos.</h1>

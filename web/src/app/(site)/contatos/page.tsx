@@ -1,3 +1,4 @@
+import { PageFx } from "@/components/page-fx";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Phi } from "@/components/placeholders";
@@ -8,6 +9,7 @@ export default function Contatos() {
   return (
     <>
       <section className="phero stripes">
+        <PageFx kind="aurora" />
         <div className="in hero-in">
           <span className="eyebrow">Contatos</span>
           <h1>Fale com a gente.</h1>

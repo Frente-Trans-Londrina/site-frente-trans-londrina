@@ -1,3 +1,4 @@
+import { PageFx } from "@/components/page-fx";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Note } from "@/components/placeholders";
@@ -8,6 +9,7 @@ export default function QuemSomos() {
   return (
     <>
       <section className="phero stripes">
+        <PageFx kind="cromo" />
         <div className="in hero-in">
           <span className="eyebrow">Quem somos</span>
           <h1>Uma entidade, muitas ações.</h1>
