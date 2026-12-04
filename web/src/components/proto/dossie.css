@@ -1,0 +1,32 @@
+.c2 { --serif:var(--font-serif), Georgia, serif; min-height:100svh; background:#faf8f3; color:#1b1d2a; display:grid; grid-template-columns:230px minmax(0,1fr); font-family:var(--serif); }
+.c2 .rk { font:500 .72rem var(--font-jetbrains), monospace; letter-spacing:.16em; text-transform:uppercase; color:#6b6f86; }
+.rail { position:sticky; top:0; height:100svh; padding:40px 24px; border-right:1px solid #cfcab9; display:flex; flex-direction:column; gap:18px; }
+.rail ol { list-style:none; margin:0; padding:0; display:grid; gap:2px; }
+.rail a { display:flex; gap:12px; align-items:baseline; text-decoration:none; padding:7px 0; border-bottom:1px dotted #cfcab9; font-size:1.02rem; }
+.rail i { font:500 .7rem var(--font-jetbrains), monospace; font-style:normal; color:#6b6f86; }
+.rail li[aria-current] a { font-weight:700; } .rail li[aria-current] i { color:var(--rose); }
+.rail a:hover { color:var(--rose); }
+.rn { margin-top:auto; font-size:.85rem; line-height:1.45; color:#555a73; font-style:italic; }
+.doc { padding:clamp(28px,5vh,56px) clamp(20px,4vw,64px) 40px; max-width:1100px; width:100%; }
+.doc header { position:relative; padding-bottom:22px; }
+.doc h1 { font:600 clamp(2.2rem,4.4vw,3.9rem)/1.02 var(--serif); letter-spacing:-.02em; margin:.2em 0 .25em; font-optical-sizing:auto; }
+.sub { font-size:1.15rem; color:#3b3f58; max-width:60ch; font-style:italic; }
+.flag { display:grid; grid-template-rows:repeat(5,2px); margin-top:20px; width:min(360px,60%); }
+.flag i:nth-child(1),.flag i:nth-child(5){ background:var(--blue); } .flag i:nth-child(2),.flag i:nth-child(4){ background:var(--pink); } .flag i:nth-child(3){ background:#fff; box-shadow:0 0 0 1px #d9d4c4; }
+.selo { position:absolute; right:0; top:0; font:700 .78rem/1.25 var(--font-jetbrains), monospace; letter-spacing:.14em; text-transform:uppercase; text-align:center; color:var(--rose); border:2.5px solid var(--rose); outline:1px solid var(--rose); outline-offset:3px; padding:.5em .9em; transform:rotate(6deg); animation:bate .5s .9s var(--ease) both; }
+@keyframes bate { from { transform:rotate(-3deg) scale(2.4); opacity:0; } to { transform:rotate(6deg) scale(1); opacity:.9; } }
+.doc h2 { font:700 .76rem var(--font-jetbrains), monospace; letter-spacing:.16em; text-transform:uppercase; color:#555a73; padding:12px 0 10px; border-top:3px double #1b1d2a; border-bottom:1px solid #1b1d2a; }
+.ledger { list-style:none; margin:0; padding:0; counter-reset:l; }
+.ledger li { border-bottom:1px solid #d7d2c1; animation:linha .5s var(--ease) both; }
+.ledger li:nth-child(1){animation-delay:.1s}.ledger li:nth-child(2){animation-delay:.18s}.ledger li:nth-child(3){animation-delay:.26s}.ledger li:nth-child(4){animation-delay:.34s}.ledger li:nth-child(5){animation-delay:.42s}.ledger li:nth-child(6){animation-delay:.5s}.ledger li:nth-child(7){animation-delay:.58s}
+@keyframes linha { from { opacity:0; transform:translateY(8px); } }
+.ledger a { display:grid; grid-template-columns:44px minmax(0,1.7fr) minmax(0,1fr) 28px; gap:18px; align-items:baseline; padding:13px 6px; text-decoration:none; transition:background .2s; }
+.ledger a:hover, .ledger a:focus-visible { background:linear-gradient(90deg,rgba(91,206,250,.22),rgba(245,169,184,.22)); outline:none; }
+.ledger .n { font:500 .75rem var(--font-jetbrains), monospace; color:var(--rose); }
+.ledger .a { font-size:1.08rem; line-height:1.38; }
+.ledger .d { display:grid; gap:2px; }
+.ledger .d b { font:700 .8rem var(--font-jetbrains), monospace; letter-spacing:.04em; }
+.ledger .d small { font:500 .72rem var(--font-jetbrains), monospace; color:#6b6f86; }
+.ledger .go { font:700 1.1rem var(--font-jetbrains), monospace; color:var(--rose); transition:transform .2s var(--ease); }
+.ledger a:hover .go { transform:translate(3px,-3px); }
+@media (max-width:900px){ .c2 { grid-template-columns:1fr; } .rail { position:static; height:auto; border-right:0; border-bottom:1px solid #cfcab9; padding:18px 16px; } .rail ol { grid-template-columns:repeat(2,1fr); column-gap:20px; } .rn { display:none; } .selo { display:none; } .ledger a { grid-template-columns:32px 1fr 22px; } .ledger .d { grid-column:2; } .ledger .go { grid-row:1; grid-column:3; } }
