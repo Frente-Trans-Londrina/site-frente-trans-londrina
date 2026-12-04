@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CONCEITOS } from "@/components/proto";
+import { AvaliarCartao } from "@/components/avaliar/flutuante";
 
 export const metadata: Metadata = { title: "Avaliar o site · Frente Trans de Londrina", robots: { index: false } };
-
-// Link do formulário de comentários (Google Forms). Vazio = a seção some.
-const FORM_URL = "";
 
 const PROPOSTAS = [
   { ...CONCEITOS[0], pergunta: "Passa a sensação de rua, de ação?" },
@@ -42,6 +40,7 @@ export default function Avaliar() {
             </div>
             <p className="av-q">Para pensar: {p.pergunta}</p>
             <Link href={`/proto/${p.slug}`} className="av-btn">Abrir {p.nome} →</Link>
+            <AvaliarCartao pagina={`proto/${p.slug}`} titulo={p.nome} />
           </li>
         ))}
       </ol>
@@ -50,15 +49,15 @@ export default function Avaliar() {
         <h2>Proposta combinada: o site inteiro</h2>
         <p>Zine no Início e nos Contatos, Dossiê em Quem somos, História, Equipe e Projetos, Cartaz nos Links. Todas as páginas do menu, com a paleta definida pelo Luca.</p>
         <Link href="/ed" className="av-btn">Abrir o site combinado →</Link>
+        <AvaliarCartao pagina="ed" titulo="a proposta combinada" />
       </section>
 
-      {FORM_URL && (
-        <section className="av-card">
-          <h2>Comentários</h2>
-          <p>Uma resposta por proposta: gostei, gostei com ajustes ou não é isso, e o porquê.</p>
-          <a href={FORM_URL} className="av-btn" target="_blank" rel="noreferrer">Responder o formulário →</a>
-        </section>
-      )}
+      <section className="av-card">
+        <h2>Comentário geral</h2>
+        <p>Algo que vale para todas as propostas, ou uma ideia que não coube nos cartões acima.</p>
+        <AvaliarCartao pagina="geral" titulo="o conjunto" />
+      </section>
+
     </main>
   );
 }

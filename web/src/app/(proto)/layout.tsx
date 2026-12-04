@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Caveat, Hanken_Grotesk, JetBrains_Mono, Shrikhand, Source_Serif_4, Syne } from "next/font/google";
 import "./proto.css";
+import { AvaliarFlutuante } from "@/components/avaliar/flutuante";
 
 const syne = Syne({ variable: "--font-syne", subsets: ["latin"], weight: ["700", "800"] });
 const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -15,7 +16,7 @@ export const metadata: Metadata = { title: "Protótipos de linha estética", rob
 export default function ProtoLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${syne.variable} ${hanken.variable} ${mono.variable} ${hand.variable} ${anton.variable} ${shri.variable} ${serif.variable}`}>
-      <body>{children}</body>
+      <body>{children}<AvaliarFlutuante /></body>
     </html>
   );
 }
