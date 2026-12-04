@@ -119,7 +119,7 @@ export function Historia() {
             </section>
           );
         })}
-        <p className="ed-more"><Link href="/ed/links" className="ed-pill">Ver todo o acervo de links <span aria-hidden="true">→</span></Link></p>
+        <p className="ed-more"><Link href="/ed/links" className="ed-pill">Ver o acervo <span aria-hidden="true">→</span></Link></p>
       </div>
     </main>
   );
@@ -244,7 +244,7 @@ export function Links() {
           </div>
         )} />
       <nav className="ed-chips" aria-label="Nesta página">
-        <div className="ed-in"><a href="#canais">Canais oficiais</a><a href="#midia">Na mídia</a><a href="#registros">Registros</a><a href="#academico">Acadêmico</a></div>
+        <div className="ed-in"><a href="#canais">Canais</a><a href="#midia">Mídia</a><a href="#registros">Registros</a><a href="#academico">Acadêmico</a></div>
       </nav>
 
       <section id="canais" className="ed-sec">
@@ -266,12 +266,22 @@ export function Links() {
       <section id="midia" className="ed-sec ed-band">
         <div className="ed-in">
           <h2 className="ed-h2">Frente Trans na mídia</h2>
-          {MIDIA.map((g) => (
-            <div key={g.year} className="ed-yg">
-              <h3 className="ed-yrule">{g.year} <small>{g.items.length} {g.items.length === 1 ? "registro" : "registros"}</small></h3>
-              <ul className="ed-wall">{g.items.map((it) => <Clip key={it.url} it={it} />)}</ul>
-            </div>
-          ))}
+          {MIDIA.map((g, i) => {
+            const rot = `${g.items.length} ${g.items.length === 1 ? "registro" : "registros"}`;
+            const lista = <ul className="ed-wall">{g.items.map((it) => <Clip key={it.url} it={it} />)}</ul>;
+            // Os dois anos mais recentes ficam abertos; os anteriores recolhem para encurtar a página.
+            return i < 2 ? (
+              <div key={g.year} className="ed-yg">
+                <h3 className="ed-yrule">{g.year} <small>{rot}</small></h3>
+                {lista}
+              </div>
+            ) : (
+              <details key={g.year} className="ed-yg ed-yg-old">
+                <summary className="ed-yrule">{g.year} <small>{rot}</small><span className="ed-mais" aria-hidden="true">ver</span></summary>
+                {lista}
+              </details>
+            );
+          })}
         </div>
       </section>
 

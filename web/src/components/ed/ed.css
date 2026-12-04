@@ -317,3 +317,32 @@ main:has(> .ed-band:last-child) + .ed-virar { margin-top:0; border-top:0; }
   .ed-art-clips { min-height:380px; } .ed-clip.c1 { top:27%; } .ed-clip.c2 { bottom:-4%; }
 }
 @media (min-width:1000px) { .ed-clip.c1 { top:40%; } .ed-clip.c2 { bottom:-8%; left:2%; } .ed-art-clips { min-height:410px; } }
+
+/* ── refino (revisão visual): mobile primeiro ── */
+/* legibilidade: nada abaixo de ~12 px */
+.ed-rec .v, .ed-strip .v, .ed-wall .v, .ed-clip .v { font-size:.75rem; }
+.ed-fontes, .ed-k, .ed-virar-r, .ed-tag, .ed-sticker, .ed-meta, .ed-press b, .ed-art-anos small, .ed-count span, .ed-foto b { font-size:.78rem; }
+.ed-pol small { font-size:.72rem; } .ed-pol b { font-size:1.2rem; }
+/* Projetos: no celular os cartazes do topo já são o índice */
+@media (max-width:999px) { .ed-idx { display:none; } }
+/* Links: chips cabem numa linha; anos antigos recolhidos */
+.ed-chips .ed-in { gap:6px; } .ed-chips a { flex:1 1 auto; justify-content:center; padding:.4em .7em; font-size:.84rem; }
+@media (min-width:700px) { .ed-chips a { flex:0 0 auto; padding:.4em 1em; } }
+.ed-yg-old { margin-top:6px; }
+.ed-yg-old > summary { list-style:none; cursor:pointer; min-height:48px; align-items:center; } .ed-yg-old > summary::-webkit-details-marker { display:none; }
+.ed-mais { margin-left:auto; font:700 .78rem var(--font-hanken), sans-serif; letter-spacing:.06em; background:var(--azul-claro); border:2px solid var(--vinho); border-radius:999px; padding:.3em .9em; text-transform:none; }
+.ed-yg-old[open] .ed-mais { display:none; }
+.ed-yg-old[open] > summary { margin-bottom:14px; }
+@media (max-width:699px) { .ed-wall li:nth-child(5n+1) q { font-size:1.3rem; } .ed-wall q { font-size:1.05rem; } }
+/* Equipe: polaroids com menos sobreposição no celular */
+.ed-pol { margin:0 -5px; width:31%; } .ed-pol.p0 { transform:rotate(-4deg); } .ed-pol.p2 { transform:rotate(4deg); }
+@media (min-width:1000px) { .ed-pol { margin:0 -8px; width:min(34%,200px); } .ed-pol.p0 { transform:rotate(-6deg); } .ed-pol.p2 { transform:rotate(7deg); } }
+/* Início: carrossel de recortes sinaliza que há mais à direita; selos não encostam na borda */
+@media (max-width:699px) { .ed-strip { -webkit-mask-image:linear-gradient(to right,#000 88%,transparent); mask-image:linear-gradient(to right,#000 88%,transparent); padding-right:24px; } }
+.ed-stamps span { font-size:.9rem; overflow-wrap:anywhere; } .ed-stamps li { padding:14px 12px; }
+/* Links: respiro entre a introdução e os canais */
+.ed-intro { margin-bottom:34px; }
+/* Contatos (desktop): menos vazio ao redor */
+@media (min-width:1000px) { .ed-cc { gap:12px 34px; } .ed-fim { margin:0; } }
+.ed-dl dt, .ed-pol small { font-size:.78rem; }
+@media (max-width:999px) { .ed-tl, .ed-proj, .ed-ano { grid-template-columns:minmax(0,1fr); } .ed-ano-body, .ed-pl, .ed-pj, .ed-ano li { min-width:0; } .ed-pj h2, .ed-ano h3 { overflow-wrap:anywhere; hyphens:auto; } }
