@@ -1,0 +1,203 @@
+/* Cartaz do anúncio "Em breve".
+ *
+ * Tudo é medido em --u, a "unidade do cartaz". No vertical, 1u é 1% da largura do
+ * cartaz (o mapa é o palco, e as peças ficam presas a ele em %). No horizontal
+ * (>= 1024px) o palco some (display: contents) e as peças se espalham pela tela:
+ * logo, título e anotação à esquerda, mapa com pontos à direita. */
+
+.poster {
+  --w: min(100vw, 68svh);
+  --u: calc(var(--w) / 100);
+  --ink: #14172b;
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  color: var(--ink);
+  /* Fundo de reserva: aparece no primeiro paint e sem WebGL. */
+  background: linear-gradient(#5bcefa 0 20%, #f5a9b8 20% 40%, #fff 40% 60%, #f5a9b8 60% 80%, #5bcefa 80% 100%);
+}
+
+.poster-flag {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.poster-wrap {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-stage {
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 4448 / 6077;
+}
+
+/* Mapa */
+.poster-map {
+  position: absolute;
+  inset: 0;
+}
+.poster-map > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(calc(var(--u) * 1.6) calc(var(--u) * 1.6) 0 var(--ink));
+}
+.poster-pins {
+  display: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.pin-dot {
+  display: block;
+  width: calc(var(--u) * 2.2);
+  height: calc(var(--u) * 2.2);
+  border-radius: 50%;
+  background: #f5a9b8;
+  border: calc(var(--u) * 0.45) solid var(--ink);
+  box-shadow: calc(var(--u) * 0.5) calc(var(--u) * 0.5) 0 var(--ink);
+}
+.pin-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: calc(var(--u) * 0.4);
+  margin-top: calc(var(--u) * -0.2);
+  background: var(--ink);
+  transform-origin: 0 50%;
+}
+.pin-dot { position: relative; }
+.pin-label {
+  position: absolute;
+  white-space: nowrap;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: calc(var(--u) * 4.4);
+  line-height: 1;
+}
+.pin-label[data-lado="dir"] { transform: translate(0.3em, -50%); }
+.pin-label[data-lado="esq"] { transform: translate(calc(-100% - 0.3em), -50%); }
+
+/* Logo como folha xerocada colada com fita */
+.poster-logo {
+  position: absolute;
+  left: 1%;
+  top: 3%;
+  width: 64%;
+  transform: rotate(-3deg);
+}
+.poster-sheet {
+  border: calc(var(--u) * 0.7) solid var(--ink);
+  background: #fff;
+  padding: calc(var(--u) * 3);
+  box-shadow: calc(var(--u) * 2.4) calc(var(--u) * 2.4) 0 var(--ink);
+}
+.poster-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tape {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--u) * -2.4);
+  width: calc(var(--u) * 15);
+  height: calc(var(--u) * 5.5);
+}
+.tape-pink { left: calc(var(--u) * 4); background: rgb(245 169 184 / 0.8); transform: rotate(-6deg); }
+.tape-blue { right: calc(var(--u) * 4); background: rgb(91 206 250 / 0.8); transform: rotate(6deg); }
+
+/* Título */
+.poster-title {
+  position: absolute;
+  left: 3%;
+  top: 42%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(var(--u) * 24);
+  line-height: 0.95;
+  text-shadow: calc(var(--u) * 1.2) calc(var(--u) * 1.2) 0 #fff;
+}
+
+/* Faixas de papel recortado */
+.poster-strips {
+  position: absolute;
+  left: 5%;
+  bottom: 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--u) * 1.2);
+}
+.strip {
+  margin: 0;
+  padding: calc(var(--u) * 1.4) calc(var(--u) * 2.6);
+  font-family: var(--font-body);
+  font-size: calc(var(--u) * 3.3);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: calc(var(--u) * 1) calc(var(--u) * 1) 0 rgb(20 23 43 / 0.35);
+}
+.strip-ink { background: var(--ink); color: #fff; }
+.strip-pink { background: #f5a9b8; }
+.strip:nth-child(1) { transform: rotate(-2deg); }
+.strip:nth-child(2) { transform: rotate(1deg); }
+.strip:nth-child(3) { transform: rotate(-1deg); }
+
+/* Anotação à mão: embaixo das faixas, em uma linha só. */
+.poster-note {
+  position: absolute;
+  right: 4%;
+  bottom: -3%;
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: calc(var(--u) * 7);
+  line-height: 1;
+  transform: rotate(-4deg);
+}
+
+@media (min-width: 1024px) {
+  .poster { --u: min(1.05vw, 1.18svh); }
+
+  .poster-wrap { position: absolute; inset: 0; display: block; min-height: 0; }
+  .poster-stage { display: contents; }
+
+  /* Direita: o mapa grande, vazando pela borda, com os pontos. */
+  .poster-map {
+    inset: auto;
+    right: 4%;
+    top: 50%;
+    width: calc(var(--u) * 72);
+    aspect-ratio: 4448 / 6077;
+    transform: translateY(-50%) rotate(4deg);
+  }
+  .poster-map > svg { filter: drop-shadow(calc(var(--u) * 1.2) calc(var(--u) * 1.2) 0 var(--ink)); }
+  .poster-pins { display: block; }
+
+  /* Esquerda: logo, título e anotação. */
+  .poster-logo { left: 5%; top: 4%; width: calc(var(--u) * 46); }
+  .poster-title { left: 4%; top: 52%; font-size: calc(var(--u) * 17); }
+  .poster-note { right: 7%; bottom: 7%; font-size: calc(var(--u) * 6.5); }
+
+  /* No meio, atravessando as duas metades. */
+  .poster-strips { left: calc(4% + var(--u) * 40); top: 47%; bottom: auto; gap: calc(var(--u) * 0.9); }
+  .strip { font-size: calc(var(--u) * 2.6); padding: calc(var(--u) * 1.1) calc(var(--u) * 2.2); }
+}
