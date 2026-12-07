@@ -38,14 +38,14 @@
 .hv-flag.big { width: clamp(52px, 6vw, 84px); font-size: clamp(2.6rem, 4.6vw, 4.2rem); }
 
 /* abertura: cena presa à rolagem (a página "não desce" enquanto a fita dança) */
-.hv-stage { position: relative; height: 380svh; background: var(--cream); } /* creme: as cinco listras da fita aparecem */
+.hv-stage { position: relative; height: 380svh; background: var(--ink); } /* começa escura: a fita brilha */
+/* a luz creme nasce do miolo do símbolo e se abre em íris até cobrir a tela */
+.hv-luz { position: absolute; z-index: 0; inset: 0; background: var(--cream); clip-path: circle(var(--luz, 0px) at var(--luz-x, 50%) var(--luz-y, 50%)); }
+.hv-tela .hv-hint { color: var(--cream); }
+html.still .hv-luz { clip-path: none; }
 .hv-tela { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; align-items: center; }
-.hv-danca { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.hv-danca path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.hv-danca .o { stroke: var(--ink); stroke-width: 44px; }
-.hv-danca .b { stroke: var(--blue); stroke-width: 38px; }
-.hv-danca .p { stroke: var(--pink); stroke-width: 22.8px; }
-.hv-danca .w { stroke: #fff; stroke-width: 7.6px; }
+.hv-danca, .hv-fumaca { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hv-fumaca { opacity: 0.9; }
 .hv-hero-in { display: grid; gap: 22px; justify-items: start; padding-top: 72px; }
 .hv-tela h1 { max-width: none; display: grid; gap: clamp(56px, 6.4vw, 84px); font-size: inherit; }
 .hv-word { display: flex; gap: clamp(6px, 1vw, 14px); }
@@ -56,10 +56,11 @@
 .hv-idx a { font: 800 1.1rem var(--font-syne), sans-serif; color: var(--ink); background: var(--cream); padding: 10px 18px; min-height: 44px; text-decoration: none; rotate: -1.5deg; box-shadow: 0 6px 10px -6px rgba(20, 23, 43, 0.5); transition: rotate 200ms var(--ease); }
 .hv-idx a:nth-child(even) { rotate: 1.5deg; background: var(--pink); }
 .hv-idx a:hover { rotate: 0deg; }
-.hv-hint { position: absolute; z-index: 2; left: 50%; bottom: 12vh; translate: -50% 0; display: grid; justify-items: center; gap: 4px; font: 700 clamp(1.8rem, 3vw, 2.4rem)/1 var(--font-caveat), cursive; color: var(--ink); transition: opacity 400ms, translate 400ms var(--ease); }
+.hv-hint { position: absolute; z-index: 2; left: max(24px, 20vw); bottom: 16vh; max-width: 14ch; text-align: left; display: grid; justify-items: start; gap: 4px; font: 700 clamp(1.8rem, 3vw, 2.4rem)/1 var(--font-caveat), cursive; color: var(--ink); transition: opacity 400ms, translate 400ms var(--ease); }
 .hv-hint span { font-family: var(--font-syne), sans-serif; font-size: 1.4rem; animation: hv-bob 1.6s ease-in-out infinite; }
 @keyframes hv-bob { 50% { translate: 0 8px; } }
-.hv-tela[data-t="on"] .hv-hint, .hv-tela.fim .hv-hint { opacity: 0; translate: -50% 20px; pointer-events: none; }
+@media (max-width: 700px) { .hv-hint { bottom: auto; top: 50svh; left: 24px; } }
+.hv-tela[data-t="on"] .hv-hint, .hv-tela.fim .hv-hint { opacity: 0; translate: 0 20px; pointer-events: none; }
 
 /* letras: escondidas até a fita passar pelo prendedor; aí chegam com mola e balançam até parar */
 .hv-tela .hv-flag { opacity: 0; translate: 0 -70px; scale: 0.4; rotate: -40deg; transition: opacity 160ms, translate 160ms, scale 160ms; }
@@ -112,7 +113,6 @@ html.still .hv-depois > * { transition: none; }
   .hv-tela .hv-flag { width: calc((100vw - 72px - 27px) / 10); }
   .hv-flag.big { width: 52px; font-size: 2.4rem; }
   .hv-tela h1 { gap: 50px; }
-  .hv-danca .o { stroke-width: 28px; } .hv-danca .b { stroke-width: 24px; } .hv-danca .p { stroke-width: 14.4px; } .hv-danca .w { stroke-width: 4.8px; }
   .hv-line { gap: 96px; }
   .hv-card { flex-basis: 100%; max-width: none; }
   .hv-note { margin-left: 20%; }

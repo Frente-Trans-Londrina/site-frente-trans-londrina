@@ -5,38 +5,38 @@
 // fita aparecer em qualquer fundo), azul inteiro, rosa a 3/5 e branco a 1/5 = as cinco listras.
 // Com o movimento ligado, a fita se desenha acompanhando a rolagem (a ponta fica a 3/4 da altura da tela).
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-
-type P = { x: number; y: number };
+import { alisar, bezier, reamostrar, type P } from "./curva";
 
 function caminho(rows: P[][], lane: (lado: 1 | -1) => number, fim: number, topo: number): string {
   if (!rows.length) return "";
   const sag = (a: P, b: P) => Math.min(42, Math.max(0, (Math.abs(b.x - a.x) - 60) * 0.1));
+  const pts: P[] = [];
+  const add = (a: P, b: P, c: P, d: P) => pts.push(...bezier(a, b, c, d, 40).slice(pts.length ? 1 : 0));
   const ceder = (a: P, b: P) => {
     const dx = b.x - a.x;
     const y = Math.max(a.y, b.y) + sag(a, b);
-    return ` C ${a.x + dx / 3} ${y}, ${b.x - dx / 3} ${y}, ${b.x} ${b.y}`;
+    add(a, { x: a.x + dx / 3, y }, { x: b.x - dx / 3, y }, b);
   };
   const p0 = rows[0][0];
   const L0 = lane(-1);
   // entra pela margem esquerda, vindo da abertura, e desce até o primeiro prendedor
-  let d = `M ${L0} ${topo} C ${L0} ${topo + (p0.y - topo) * 0.6}, ${p0.x - (p0.x - L0) * 0.7} ${p0.y + 20}, ${p0.x} ${p0.y}`;
+  add({ x: L0, y: topo }, { x: L0, y: topo + (p0.y - topo) * 0.6 }, { x: p0.x - (p0.x - L0) * 0.7, y: p0.y + 20 }, p0);
   rows.forEach((row, k) => {
-    for (let i = 1; i < row.length; i++) d += ceder(row[i - 1], row[i]);
+    for (let i = 1; i < row.length; i++) ceder(row[i - 1], row[i]);
     const a = row[row.length - 1];
-    const lado: 1 | -1 = k % 2 ? -1 : 1; // fileiras pares terminam à direita
+    const L = lane(k % 2 ? -1 : 1); // fileiras pares terminam à direita
     const next = rows[k + 1];
-    const L = lane(lado);
     if (next) {
       // curva larga na margem: o ponto mais externo do arco cai na faixa livre ao lado do conteúdo
       const b = next[0];
-      const cx = a.x + (L - a.x) / 0.75;
-      const cx2 = b.x + (L - b.x) / 0.75;
-      d += ` C ${cx} ${a.y + 6}, ${cx2} ${b.y + 6}, ${b.x} ${b.y}`;
+      add(a, { x: a.x + (L - a.x) / 0.75, y: a.y + 6 }, { x: b.x + (L - b.x) / 0.75, y: b.y + 6 }, b);
     } else {
-      d += ` C ${(a.x + L) / 2} ${a.y + 30}, ${L} ${a.y + 60}, ${L} ${fim}`;
+      add(a, { x: (a.x + L) / 2, y: a.y + 30 }, { x: L, y: a.y + 60 }, { x: L, y: fim });
     }
   });
-  return d;
+  // alisado leve: tira os bicos das emendas sem tirar a corda dos prendedores
+  const liso = alisar(reamostrar(pts, 4), 5, 3);
+  return "M " + liso.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" L ");
 }
 
 export function FitaVaral() {
