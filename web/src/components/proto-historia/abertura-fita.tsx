@@ -149,7 +149,8 @@ function tracar(x: CanvasRenderingContext2D, pts: P[], larg: number | ((i: numbe
 
 const pulso = (s: number, em: number, amp: number) => { const k = fase(s, em, em + 0.32); return k > 0 && k < 1 ? amp * Math.sin(Math.PI * k) * (1 - k) * 2.6 : 0; };
 
-export function AberturaFita({ children }: { children: React.ReactNode }) {
+// pular: âncora da linha do tempo, para quem quer ir direto aos marcos sem passar pela cena (crítica de 07/12)
+export function AberturaFita({ children, pular }: { children: React.ReactNode; pular?: string }) {
   const stage = useRef<HTMLElement>(null);
   const tela = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -836,10 +837,13 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
         <canvas ref={canvas} className="hv-danca" aria-hidden="true" />
         <div className="hv-grao" aria-hidden="true" />
         {children}
-        <p className="hv-hint" aria-hidden="true">
-          Role, e a fita conta a nossa história
-          <svg viewBox="0 0 16 22" aria-hidden="true"><path d="M8 1v18M2 13l6 6 6-6" /></svg>
-        </p>
+        <div className="hv-hint">
+          <p aria-hidden="true">
+            Role, e a fita conta a nossa história
+            <svg viewBox="0 0 16 22" aria-hidden="true"><path d="M8 1v18M2 13l6 6 6-6" /></svg>
+          </p>
+          {pular ? <a className="hv-pular" href={pular}>ou pule para a linha do tempo</a> : null}
+        </div>
       </div>
     </section>
   );

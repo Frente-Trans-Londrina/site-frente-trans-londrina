@@ -63,16 +63,22 @@ html[data-paleta="B"] .hh { --pink: #f5a8b8; }
 .hv-idx a:nth-child(even) { rotate: 1.5deg; background: var(--pink); }
 .hv-idx a:hover { rotate: 0deg; }
 /* "role": rótulo de papel (como as etiquetas do site), opaco e fora do caminho da dança, para ser lido de cara */
-.hv-hint { position: absolute; z-index: 3; left: max(24px, 7vw); bottom: 13svh; display: inline-flex; align-items: center; gap: 12px; margin: 0;
+.hv-hint { position: absolute; z-index: 3; left: max(24px, 7vw); bottom: 13svh; display: grid; justify-items: start; gap: 8px; margin: 0;
+  transition: opacity 400ms, translate 400ms var(--ease), visibility 0s; }
+.hv-hint p { display: inline-flex; align-items: center; gap: 12px; margin: 0;
   padding: 12px 18px 12px 20px; background: var(--cream); color: var(--ink); rotate: -2deg;
   font: 800 clamp(1rem, 1.25vw, 1.15rem)/1.2 var(--font-syne), sans-serif; letter-spacing: -0.01em;
-  box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.55); transition: opacity 400ms, translate 400ms var(--ease); }
+  box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.55); }
 .hv-hint svg { width: 14px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: hv-bob 1.6s ease-in-out infinite; }
+/* atalho para quem quer ir direto aos marcos */
+.hv-pular { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 14px; background: var(--noite); color: var(--cream); /* fundo da noite: legível sobre a retícula dos prédios */ font: 500 0.85rem var(--font-jetbrains), monospace; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+.hv-pular:hover { text-decoration-thickness: 3px; }
+.hv-pular:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
 @keyframes hv-bob { 50% { translate: 0 4px; } }
 /* celular: a dedada percorre mais que a roda; um pouco mais de pista para o clímax não ser atropelado (medido em 07/12) */
 @media (max-width: 700px) { html:not(.still) .hv-stage { height: 340svh; } }
 @media (max-width: 700px) { .hv-hint { top: 18svh; bottom: auto; left: 20px; max-width: calc(100vw - 40px); } }
-.hv-tela[data-t="on"] .hv-hint, .hv-tela.fim .hv-hint { opacity: 0; translate: 0 20px; pointer-events: none; }
+.hv-tela[data-t="on"] .hv-hint, .hv-tela.fim .hv-hint { opacity: 0; translate: 0 20px; pointer-events: none; visibility: hidden; transition: opacity 400ms, translate 400ms var(--ease), visibility 0s 400ms; } /* escondido: fora do teclado também */
 
 /* letras: escondidas até a fita passar pelo prendedor; aí chegam com mola e balançam até parar */
 .hv-tela .hv-flag { opacity: 0; translate: 0 -70px; scale: 0.4; rotate: -40deg; transition: opacity 160ms, translate 160ms, scale 160ms; }
@@ -127,6 +133,9 @@ html.still .hv-depois > * { transition: none; }
   .hv-flag { width: calc((100vw - 60px - 27px) / 10); font-size: clamp(1.3rem, 6vw, 1.8rem); }
   .hv-tela .in { padding-inline: 42px 30px; } /* faixa livre à esquerda para a corda descer sem encostar no "T" */
   .hv-tela .hv-flag { width: calc((100vw - 72px - 27px) / 10); }
+  /* o título no celular: NOSSA (5 letras) pode crescer; papéis um pouco mais altos, com a letra afastada da corda */
+  .hv-tela .hv-flag { aspect-ratio: 4 / 5.6; padding-top: 14%; }
+  .hv-tela h1 .hv-word:first-child .hv-flag { width: calc((100vw - 84px) / 5.6); font-size: clamp(2rem, 11vw, 2.8rem); }
   .hv-flag.big { width: 52px; font-size: 2.4rem; }
   .hv-tela h1 { gap: 50px; }
   .hv-line { gap: 96px; }

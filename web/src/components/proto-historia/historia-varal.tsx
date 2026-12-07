@@ -49,7 +49,7 @@ export function HistoriaVaral() {
     <div className="hh hv">
       <FitaVaral />
 
-      <AberturaFita>
+      <AberturaFita pular={`#ano-${ANOS[0].ano}`}>
         <div className="in hv-hero-in">
           <h1 aria-label={TITULO}>
             {["NOSSA", "TRAJETÓRIA"].map((w, li) => (

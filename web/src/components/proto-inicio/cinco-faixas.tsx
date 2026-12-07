@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Anton, Shrikhand, Source_Serif_4 } from "next/font/google";
 import Image from "next/image";
 import { comSigla } from "@/components/sigla";
-import { Adesivo } from "@/components/stickers";
 import { PARCEIROS, VEICULOS } from "@/content/home";
 import { CANAIS, MIDIA } from "@/content/links";
 import { BandeiraLogo } from "./bandeira-logo";
@@ -49,7 +48,8 @@ function Gancho({ href, children }: { href: string; children: React.ReactNode })
 }
 
 export function VarianteD() {
-  const fitas = [VEICULOS.slice(0, Math.ceil(VEICULOS.length / 2)), VEICULOS.slice(Math.ceil(VEICULOS.length / 2))];
+  // uma faixa só com todos os veículos (a crítica de 07/12 tirou a segunda: um destaque por capítulo)
+  const fitas = [VEICULOS];
   return (
     <div className={`pf ${anton.variable} ${shri.variable} ${serif.variable}`}>
       {/* Abertura: a bandeira viva */}
@@ -86,7 +86,6 @@ export function VarianteD() {
           <h2 id="pf-rua-h">Janeiro de 2021: as <mark className="pf-hl">primeiras mobilizações</mark> públicas.</h2>
           <p>A imprensa local registra a atuação da Frente desde o começo.</p>
           <div className="pia-links"><Fonte c={C.desde} /><Gancho href="/historia">Ver a trajetória</Gancho></div>
-          <p className="pf-hand" aria-hidden="true">e seguimos</p>
         </div>
       </section>
 
@@ -100,8 +99,7 @@ export function VarianteD() {
             {[C.conselho, C.comite].map((c, i) => (
               <li key={c.id} className={`pf-seal s${i}`}>
                 <div className="pf-seal-img"><Carimbo c={c} /></div>
-                <p className="pf-place" aria-hidden="true">{c.grande}</p>
-                <h3>{c.id === "comite" ? <><strong className="pf-hl">Eleita</strong>{comSigla(c.titulo.replace(/^Eleita/, ""))}</> : comSigla(c.titulo)}</h3>
+                <h3>{comSigla(c.titulo)}</h3>
                 <Fonte c={c} />
               </li>
             ))}
@@ -126,7 +124,6 @@ export function VarianteD() {
                 <Gancho href={c.gancho.href}>{c.gancho.label}</Gancho>
               </article>
             ))}
-            <Adesivo uid="pfu" forma="estrela" className="pv-stk pf-star" />
           </div>
         </div>
       </section>
@@ -140,7 +137,7 @@ export function VarianteD() {
           <p className="pf-num" aria-hidden="true">{C.registros.numero}</p>
           <div className="pf-reg-txt">
             <h2 id="pf-reg-h" className="pf-h">registros públicos na imprensa e em fontes oficiais.</h2>
-            <p>Reportagens, entrevistas e publicações oficiais. E <strong className="pf-hl">{EXTENSO[PARCEIROS.length] ?? PARCEIROS.length} instituições</strong> têm projeto ou cooperação documentados com a Frente.</p>
+            <p>Reportagens, entrevistas e publicações oficiais. E <strong>{EXTENSO[PARCEIROS.length] ?? PARCEIROS.length} instituições</strong> têm projeto ou cooperação documentados com a Frente.</p>
             <Gancho href="/links">Abrir o acervo</Gancho>
           </div>
         </div>
@@ -155,7 +152,6 @@ export function VarianteD() {
             </li>
           ))}
         </ul>
-        <div className="pf-ribbon b" aria-hidden="true"><p><span>{`${fitas[1].join("  ✦  ")}  ✦  `.repeat(4)}</span></p></div>
       </section>
 
       <Costura cor="ink" texto="Agora, com você" lado="l" />
