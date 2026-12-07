@@ -1,4 +1,4 @@
-// PROTÓTIPO: Equipe em três propostas (?v=A mural, B varal, C carteirinhas) para a Frente escolher.
+// PROTÓTIPO: Equipe em quatro propostas (?v=A varal, B lambe-lambe, C carteirinhas, D índice) para a Frente escolher.
 // Conteúdo: src/content/equipe.ts (documento da Úrsula, 07/12/2026). A barra de propostas só aparece fora da produção.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 // lê ?v= a cada visita (o projeto usa prerender por padrão)
 export const instant = false;
 
-const NOMES: Record<Variante, string> = { A: "Mural", B: "Varal", C: "Carteirinhas" };
+const NOMES: Record<Variante, string> = { A: "Varal", B: "Lambe-lambe", C: "Carteirinhas", D: "Índice" };
 
 export default async function Equipe({ searchParams }: PageProps<"/equipe">) {
   const q = (await searchParams).v;
-  const v: Variante = q === "B" || q === "C" ? q : "A";
+  const v: Variante = q === "B" || q === "C" || q === "D" ? q : "A";
   const mostrarBarra = process.env.VERCEL_ENV !== "production";
   return (
     <>
