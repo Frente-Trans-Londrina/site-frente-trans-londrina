@@ -15,7 +15,7 @@ export const instant = false;
 
 export default async function EquipePage({ searchParams }: PageProps<"/equipe">) {
   const q = (await searchParams).v;
-  const v: Variante = typeof q === "string" && q in VARIANTES ? (q as Variante) : "A";
+  const v: Variante = typeof q === "string" && q in VARIANTES ? (q as Variante) : "C";
   return (
     <>
       <Equipe v={v} />

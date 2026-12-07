@@ -13,7 +13,7 @@ import { Stickers } from "@/components/stickers";
 import { Words } from "@/components/words";
 import { Anton, Shrikhand, Source_Serif_4 } from "next/font/google";
 
-// PROTÓTIPO: a coordenação tem quatro versões, alternadas por ?v= (barra só fora da produção).
+// PROTÓTIPO: a coordenação tem quatro versões (C, recortes, é a padrão), alternadas por ?v= (barra só fora da produção).
 export type Variante = "A" | "B" | "C" | "D";
 export const VARIANTES: Record<Variante, string> = { A: "Faixas", B: "Colagem", C: "Recortes", D: "Carimbos" };
 
@@ -88,7 +88,7 @@ function Selo({ texto, n }: { texto: string; n: number }) {
 
 function CoordPapeis({ v }: { v: Exclude<Variante, "A"> }) {
   return (
-    <section className={`eq-cp eq-cp-${v} ${v === "C" ? `${anton.variable} ${shri.variable} ${serif.variable}` : ""}`} id="eq-coord" aria-labelledby="eq-cp-h">
+    <section className={`eq-cp eq-cp-${v}`} id="eq-coord" aria-labelledby="eq-cp-h">
       <div className="in">
         <div className="eq-vol-cab">
           <span className="eyebrow">Coordenação</span>
@@ -104,7 +104,7 @@ function CoordPapeis({ v }: { v: Exclude<Variante, "A"> }) {
                   <Image src={p.foto} alt={`Foto de ${p.nome}`} fill sizes="(max-width: 760px) 86vw, 400px" />
                 </span>
                 {v === "C" ? <Recorte texto={p.nome.split(" ")[0]} /> : null}
-                <h3>{p.nome}</h3>
+                <h3 className={v === "C" ? "eq-nome" : undefined}>{p.nome}</h3>
                 {p.funcao && v !== "D" ? <p className="eq-tarja">{p.funcao}</p> : null}
                 {p.funcao && v === "D" ? <p className="eq-sr">{p.funcao}</p> : null}
                 <Instagram u={p.instagram} />
@@ -118,9 +118,9 @@ function CoordPapeis({ v }: { v: Exclude<Variante, "A"> }) {
   );
 }
 
-export function Equipe({ v = "A" }: { v?: Variante }) {
+export function Equipe({ v = "C" }: { v?: Variante }) {
   return (
-    <>
+    <div className={`eq ${anton.variable} ${shri.variable} ${serif.variable}`}>
       <section className="qshero scene eq-hero">
         <div className="in qs-in">
           <div className="qs-copy">
@@ -181,7 +181,10 @@ export function Equipe({ v = "A" }: { v?: Variante }) {
                 <span className="eq-papel-foto">
                   <Image src={p.foto} alt={`Foto de ${p.nome}`} fill sizes="(max-width: 760px) 80vw, 300px" />
                 </span>
-                <h3>{p.nome}</h3>
+                <Recorte texto={p.nome.split(" ")[0]} />
+                <h3 className="eq-nome">{p.nome}</h3>
+                {p.frente ? <p className="eq-tarja">{p.frente}</p> : null}
+                {p.aConfirmar ? <span className="eq-confirmar">{p.frente ? "a confirmar" : "frente a confirmar"}</span> : null}
                 <Instagram u={p.instagram} />
               </li>
             ))}
@@ -194,6 +197,6 @@ export function Equipe({ v = "A" }: { v?: Variante }) {
           </ul>
         </div>
       </section>
-    </>
+    </div>
   );
 }

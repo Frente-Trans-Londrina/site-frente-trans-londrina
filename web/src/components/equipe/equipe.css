@@ -85,7 +85,7 @@ html.still .eq-fx-img { height: clamp(150px, 30vw, 300px); }
 .eq-ransom .L3 { font-family: var(--font-syne), sans-serif; font-weight: 800; background: var(--blue); rotate: 3deg; }
 .eq-ransom .L4 { font-family: var(--font-jetbrains), monospace; font-weight: 700; background: #fff; box-shadow: inset 0 0 0 2px var(--ink), 0 3px 6px rgba(20, 23, 43, 0.22); rotate: -2.5deg; }
 .eq-ransom .L5 { font-family: var(--font-anton), sans-serif; background: var(--pink); rotate: 1.5deg; }
-.eq-cp-C .eq-cp-item h3 { font-size: 1.05rem; font-family: var(--font-jetbrains), monospace; font-weight: 700; letter-spacing: 0.02em; }
+.eq .eq-nome, .eq-cp-C .eq-cp-item h3 { font: 700 1.02rem/1.3 var(--font-jetbrains), monospace; letter-spacing: 0.02em; }
 
 /* D · carimbos: campo rosa, a função no anel de um carimbo estampado sobre a foto */
 .eq-cp-D { background: var(--pink); }
@@ -111,3 +111,8 @@ html.still .eq-fx-img { height: clamp(150px, 30vw, 300px); }
 .eq-sw a { display: inline-grid; place-items: center; min-height: 36px; padding-inline: 10px; border-radius: 999px; color: #fff; text-decoration: none; white-space: nowrap; }
 .eq-sw a[aria-current="page"] { background: #fff; color: #000; }
 @media (max-width: 760px) { .eq-sw { bottom: 96px; font-size: 0.72rem; } .eq-sw span { display: none; } }
+
+/* nomes em recorte também nas voluntáries */
+.eq-papel .eq-ransom { margin-top: -40px; font-size: clamp(1.8rem, 2.6vw, 2.4rem); }
+.eq-papel .eq-nome { font: 700 0.98rem/1.3 var(--font-jetbrains), monospace; letter-spacing: 0.02em; }
+.eq-confirmar { padding: 3px 8px; border: 1.5px dashed var(--rose); color: var(--rose); font: 700 0.7rem/1.2 var(--font-jetbrains), monospace; letter-spacing: 0.08em; text-transform: uppercase; }
