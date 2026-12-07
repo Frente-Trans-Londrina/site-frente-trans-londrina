@@ -1,4 +1,4 @@
-/* Equipe (prefixo eq): só o que as peças do site (qshero, mf, fx) não trazem. */
+/* Equipe (prefixo eq): só o que as peças do site (qshero, mf) não trazem. */
 
 /* fita adesiva de papel, como nos cartões do Início */
 .eq-fita { position: absolute; z-index: 2; top: -13px; left: 50%; width: clamp(70px, 9vw, 110px); height: 26px; translate: -50% 0; rotate: -4deg; background: rgba(255, 247, 240, 0.78); box-shadow: 0 2px 6px rgba(20, 23, 43, 0.18); }
@@ -11,73 +11,33 @@
 .eq-grupo .stk.s2 { width: 16%; left: -2%; right: auto; bottom: 4%; top: auto; }
 .eq-grupo .stk.s3 { display: block; width: 11%; right: -2%; bottom: 30%; top: auto; }
 
+/* bloco escuro contínuo: o manifesto termina na ficha e a coordenação começa logo em seguida */
+.eq-escuro.scene { min-height: 0; align-content: start; padding-bottom: 0; } /* a .scene ocupa a tela toda; aqui a altura é a do conteúdo */
+.eq-cp { background: var(--ink); color: #fff6ef; padding-block: clamp(64px, 7vw, 104px) clamp(90px, 10vw, 140px); }
+.eq-cp .eq-marca { color: var(--ink); }
+.eq-cp .eq-papel { color: var(--ink); }
 
-/* coordenação: dentro da faixa aberta, a foto colada e a função */
-.eq-faixas .fx-name { min-width: 0; }
-.eq-faixas .fx-band:not([data-on]) .fx-name button { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.eq-faixas .fx-band[data-on] .fx-name { text-wrap: balance; }
-.eq-fx { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(20px, 3vw, 44px); }
-.eq-fx-foto { position: relative; margin: 0; padding: 8px 8px 26px; background: #fff; rotate: var(--r); box-shadow: 0 22px 30px -18px rgba(20, 23, 43, 0.6); }
-.eq-fx-img { position: relative; display: block; height: clamp(150px, 34vh, 330px); aspect-ratio: 4 / 5; overflow: hidden; background: #eee; }
-.eq-fx-img img { object-fit: cover; }
-.eq-fx-txt { display: grid; gap: 14px; justify-items: start; }
-
-/* voluntáries: papéis com fita sobre o quadriculado creme */
-.eq-vol { padding-block: clamp(90px, 10vw, 140px); background-color: #fff7f0;
-  background-image: linear-gradient(rgba(65, 33, 38, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(65, 33, 38, 0.06) 1px, transparent 1px); background-size: 28px 28px; }
-.eq-vol-cab { display: grid; gap: 16px; margin-bottom: clamp(48px, 6vw, 80px); }
-.eq-vol h2 { font: 800 clamp(2.4rem, 5.4vw, 4.8rem)/1 var(--font-syne), sans-serif; letter-spacing: -0.04em; }
+/* cabeçalhos de seção */
+.eq-cab { display: grid; gap: 16px; margin-bottom: clamp(48px, 6vw, 80px); }
+.eq h2:not(.mf-h) { font: 800 clamp(2.4rem, 5.4vw, 4.8rem)/1 var(--font-syne), sans-serif; letter-spacing: -0.04em; }
+.eq-cp .eyebrow { color: var(--pink); }
 .eq-marca { display: inline-block; padding: 0.02em 0.16em 0.08em; border-radius: 0.12em; background: var(--pink); rotate: -2.5deg; }
-.eq-papeis { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px); align-items: start; }
-.eq-papel { position: relative; display: grid; gap: 10px; justify-items: start; padding: 12px 12px 18px; background: #fff; rotate: var(--r); box-shadow: 0 26px 32px -22px rgba(20, 23, 43, 0.5); }
-.eq-papel:nth-child(even) { margin-top: clamp(0px, 4vw, 56px); }
+
+/* papéis com fita (coordenação em 3 colunas, voluntáries em 4) */
+.eq-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(48px, 5vw, 80px) clamp(28px, 3.4vw, 56px); align-items: start; }
+.eq-lista-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.eq-lista-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.eq-lista-3 > :nth-child(3n + 2), .eq-lista-4 > :nth-child(even) { margin-top: clamp(0px, 5vw, 72px); }
+.eq-papel { position: relative; display: grid; gap: 10px; justify-items: start; padding: 14px 14px 20px; background: #fff; color: var(--ink); rotate: var(--r); box-shadow: 0 26px 32px -22px rgba(20, 23, 43, 0.5); }
 .eq-papel-foto { position: relative; justify-self: stretch; aspect-ratio: 4 / 5; overflow: hidden; background: #eee; }
 .eq-papel-foto img { object-fit: cover; }
-.eq-papel h3 { font: 800 1.35rem/1.05 var(--font-syne), sans-serif; letter-spacing: -0.02em; }
-.eq-ig { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--rose); text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.eq-convite { align-self: stretch; align-content: center; gap: 14px; padding: 30px 24px; background: var(--blue); }
-.eq-convite-t { font: 800 clamp(1.8rem, 2.6vw, 2.4rem)/0.95 var(--font-syne), sans-serif; letter-spacing: -0.035em; }
-.eq-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: #fff6ef; font-weight: 700; text-decoration: none; }
-.eq-cta span { transition: translate 300ms var(--ease); }
-.eq-cta:hover span { translate: 5px 0; }
-
-@media (max-width: 960px) { .eq-papeis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 860px) {
-  .eq-fx { gap: 16px; }
-  .eq-fx-img { height: clamp(110px, 22vh, 190px); }
-  .eq-faixas .fx-name { font-size: 1.25rem; }
-}
-@media (max-width: 600px) {
-  .eq-papeis { grid-template-columns: minmax(0, 1fr); max-width: 340px; margin-inline: auto; }
-  .eq-papel:nth-child(even) { margin-top: 0; }
-}
-html.still .eq-fx-img { height: clamp(150px, 30vw, 300px); }
-#eq-coord, #eq-voluntaries, #eq-somar { scroll-margin-top: 90px; }
-
-/* PROTÓTIPO · coordenação em papéis (B colagem, C recortes, D carimbos) */
-.eq-cp { padding-block: clamp(90px, 10vw, 140px); overflow: clip; }
-.eq-cp h2 { font: 800 clamp(2.4rem, 5.4vw, 4.8rem)/1 var(--font-syne), sans-serif; letter-spacing: -0.04em; }
-.eq-cp-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(56px, 6vw, 96px) clamp(32px, 4vw, 64px); align-items: start; }
-.eq-cp-item { position: relative; }
-.eq-cp-item:nth-child(3n + 2) { margin-top: clamp(0px, 6vw, 90px); }
-.eq-cp-item .eq-papel { position: relative; z-index: 1; padding: 14px 14px 22px; gap: 12px; }
-.eq-cp-item h3 { font-size: clamp(1.4rem, 1.9vw, 1.8rem); }
+.eq-nome { font: 700 1rem/1.3 var(--font-jetbrains), monospace; letter-spacing: 0.02em; }
 .eq-tarja { padding: 5px 10px; background: var(--pink); font: 700 0.78rem/1.35 var(--font-jetbrains), monospace; letter-spacing: 0.06em; text-transform: uppercase; rotate: -1.5deg; }
-.eq-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.eq-confirmar { padding: 3px 8px; border: 1.5px dashed var(--rose); color: var(--rose); font: 700 0.7rem/1.2 var(--font-jetbrains), monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+.eq-ig { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--rose); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
-/* B · colagem: campo azul, o primeiro nome gigante e vazado atrás de cada papel */
-.eq-cp-B { background: var(--blue); }
-.eq-cp-B .eq-marca { background: #fff; }
-.eq-eco { position: absolute; z-index: 0; left: 50%; top: 30%; translate: -50% -50%; rotate: -9deg; white-space: nowrap; pointer-events: none;
-  font: 800 clamp(5.5rem, 12.5vw, 12rem)/0.8 var(--font-syne), sans-serif; letter-spacing: -0.06em; text-transform: uppercase; color: #fff; }
-.eq-cp-B .eq-cp-item:nth-child(even) .eq-eco { rotate: 7deg; top: 62%; color: var(--pink); }
-.eq-cp-B .eq-cp-item:nth-child(3n) .eq-eco { color: var(--ink); opacity: 0.9; }
-
-/* C · recortes: campo vinho, o primeiro nome em letras de bilhete coladas sobre a foto */
-.eq-cp-C { background: var(--ink); color: #fff6ef; }
-.eq-cp-C .eq-papel { color: var(--ink); }
-.eq-cp-C .eq-marca { color: var(--ink); }
-.eq-ransom { display: flex; flex-wrap: wrap; margin: -46px 0 0 -6px; font-size: clamp(2rem, 3.2vw, 2.8rem); line-height: 0.95; position: relative; z-index: 2; filter: drop-shadow(0 8px 10px rgba(20, 23, 43, 0.25)); }
+/* o primeiro nome em letras recortadas, coladas na borda da foto */
+.eq-ransom { position: relative; z-index: 2; display: flex; flex-wrap: wrap; margin: -44px 0 0 -6px; font-size: clamp(1.9rem, 2.9vw, 2.7rem); line-height: 0.95; filter: drop-shadow(0 8px 10px rgba(20, 23, 43, 0.25)); }
 .eq-ransom .L { display: inline-block; padding: 0.02em 0.09em 0.04em; margin-right: 0.04em; color: var(--ink); box-shadow: 0 3px 6px rgba(20, 23, 43, 0.22); }
 .eq-ransom .L0 { font-family: var(--font-anton), sans-serif; background: var(--ink); color: #fff; rotate: -3deg; }
 .eq-ransom .L1 { font-family: var(--font-shrikhand), cursive; background: var(--pink); rotate: 2deg; }
@@ -85,34 +45,34 @@ html.still .eq-fx-img { height: clamp(150px, 30vw, 300px); }
 .eq-ransom .L3 { font-family: var(--font-syne), sans-serif; font-weight: 800; background: var(--blue); rotate: 3deg; }
 .eq-ransom .L4 { font-family: var(--font-jetbrains), monospace; font-weight: 700; background: #fff; box-shadow: inset 0 0 0 2px var(--ink), 0 3px 6px rgba(20, 23, 43, 0.22); rotate: -2.5deg; }
 .eq-ransom .L5 { font-family: var(--font-anton), sans-serif; background: var(--pink); rotate: 1.5deg; }
-.eq .eq-nome, .eq-cp-C .eq-cp-item h3 { font: 700 1.02rem/1.3 var(--font-jetbrains), monospace; letter-spacing: 0.02em; }
 
-/* D · carimbos: campo rosa, a função no anel de um carimbo estampado sobre a foto */
-.eq-cp-D { background: var(--pink); }
-.eq-cp-D .eq-marca { background: #fff; }
-.eq-selo { position: absolute; z-index: 3; right: -34px; bottom: -34px; width: clamp(150px, 13vw, 190px); color: var(--rose); rotate: -14deg; opacity: 0.94; pointer-events: none; filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.6)); }
-.eq-cp-item:nth-child(even) .eq-selo { right: auto; left: -34px; rotate: 10deg; color: var(--ink); }
-.eq-selo circle { stroke-width: 8px; }
-.eq-selo circle + circle { stroke-width: 4px; }
-.eq-selo-arc { font: 800 17px var(--font-jetbrains), monospace; letter-spacing: 0.02em; text-transform: uppercase; fill: currentColor; }
-.eq-selo-n { font: 800 52px var(--font-syne), sans-serif; fill: currentColor; }
+/* voluntáries: quadriculado creme e o cartão-convite */
+.eq-vol { padding-block: clamp(90px, 10vw, 140px); background-color: #fff7f0;
+  background-image: linear-gradient(rgba(65, 33, 38, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(65, 33, 38, 0.06) 1px, transparent 1px); background-size: 28px 28px; }
+.eq-convite { align-self: stretch; align-content: center; gap: 14px; padding: 30px 24px; background: var(--blue); }
+.eq-convite-t { font: 800 clamp(1.8rem, 2.6vw, 2.4rem)/0.95 var(--font-syne), sans-serif; letter-spacing: -0.035em; }
+.eq-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: #fff6ef; font-weight: 700; text-decoration: none; }
+.eq-cta span { transition: translate 300ms var(--ease); }
+.eq-cta:hover span { translate: 5px 0; }
 
-@media (max-width: 960px) { .eq-cp-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } .eq-cp-item:nth-child(3n + 2) { margin-top: 0; } .eq-cp-item:nth-child(even) { margin-top: clamp(0px, 6vw, 60px); } }
-@media (max-width: 600px) {
-  .eq-cp-lista { grid-template-columns: minmax(0, 1fr); max-width: 340px; margin-inline: auto; }
-  .eq-cp-item:nth-child(even) { margin-top: 0; }
-  .eq-selo { right: -12px; width: 116px; }
-  .eq-cp-item:nth-child(even) .eq-selo { left: -12px; }
+#eq-coord, #eq-voluntaries, #eq-somar { scroll-margin-top: 90px; }
+
+@media (max-width: 960px) {
+  .eq-lista-3, .eq-lista-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eq-lista > * { margin-top: 0 !important; }
+  .eq-lista > :nth-child(even) { margin-top: clamp(0px, 6vw, 56px) !important; }
 }
-
-/* barra de versões (fora da produção) */
-.eq-sw { position: fixed; z-index: 300; left: 50%; bottom: 92px; translate: -50% 0; display: flex; align-items: center; gap: 4px; max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none; padding: 6px; border-radius: 999px; background: #000; color: #fff; font: 600 0.8rem var(--font-jetbrains), monospace; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
-.eq-sw span { padding-inline: 10px; }
-.eq-sw a { display: inline-grid; place-items: center; min-height: 36px; padding-inline: 10px; border-radius: 999px; color: #fff; text-decoration: none; white-space: nowrap; }
-.eq-sw a[aria-current="page"] { background: #fff; color: #000; }
-@media (max-width: 760px) { .eq-sw { bottom: 96px; font-size: 0.72rem; } .eq-sw span { display: none; } }
-
-/* nomes em recorte também nas voluntáries */
-.eq-papel .eq-ransom { margin-top: -40px; font-size: clamp(1.8rem, 2.6vw, 2.4rem); }
-.eq-papel .eq-nome { font: 700 0.98rem/1.3 var(--font-jetbrains), monospace; letter-spacing: 0.02em; }
-.eq-confirmar { padding: 3px 8px; border: 1.5px dashed var(--rose); color: var(--rose); font: 700 0.7rem/1.2 var(--font-jetbrains), monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+@media (max-width: 600px) {
+  /* duas colunas desencontradas, como colagem: uma coluna só virava 6 telas de fotos seguidas */
+  .eq-lista { gap: 30px 14px; }
+  .eq-lista > :nth-child(even) { margin-top: 40px !important; }
+  .eq-papel { gap: 7px; padding: 8px 8px 12px; }
+  .eq-fita { width: 56px; height: 18px; top: -9px; }
+  .eq-ransom { margin: -28px 0 0 -4px; font-size: 1.35rem; }
+  .eq-nome { font-size: 0.74rem; }
+  .eq-tarja { padding: 3px 6px; font-size: 0.6rem; }
+  .eq-confirmar { padding: 2px 5px; font-size: 0.56rem; }
+  .eq-ig { min-height: 32px; max-width: 100%; font-size: 0.78rem; overflow-wrap: anywhere; }
+  .eq-convite { grid-column: 1 / -1; margin-top: 0 !important; padding: 24px 20px; }
+}
+html.still .eq-papel { rotate: 0deg; }
