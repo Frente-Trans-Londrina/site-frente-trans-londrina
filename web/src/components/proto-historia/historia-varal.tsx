@@ -4,6 +4,7 @@
 import { comSigla } from "@/components/sigla";
 import type { Marco } from "@/content/historia";
 import { ANOS, PRIMEIRO, ULTIMO, quandoDe } from "./dados";
+import { AberturaFita } from "./abertura-fita";
 import { FitaVaral } from "./fita-varal";
 
 const TITULO = `Nossa trajetória, de ${PRIMEIRO} a ${ULTIMO}.`;
@@ -46,7 +47,7 @@ export function HistoriaVaral() {
     <div className="hh hv">
       <FitaVaral />
 
-      <section className="hv-hero">
+      <AberturaFita>
         <div className="in hv-hero-in">
           <h1 aria-label={TITULO}>
             {["NOSSA", "TRAJETÓRIA"].map((w, li) => (
@@ -55,13 +56,15 @@ export function HistoriaVaral() {
               </span>
             ))}
           </h1>
-          <p className="hv-sub" aria-hidden="true">de {PRIMEIRO} a {ULTIMO}</p>
-          <p className="hv-lead">{LEAD}</p>
-          <nav className="hv-idx" aria-label="Ir para o ano">
-            {ANOS.map((a) => <a key={a.ano} href={`#ano-${a.ano}`}>{a.ano}</a>)}
-          </nav>
+          <div className="hv-depois">
+            <p className="hv-sub" aria-hidden="true">de {PRIMEIRO} a {ULTIMO}</p>
+            <p className="hv-lead">{LEAD}</p>
+            <nav className="hv-idx" aria-label="Ir para o ano">
+              {ANOS.map((a) => <a key={a.ano} href={`#ano-${a.ano}`}>{a.ano}</a>)}
+            </nav>
+          </div>
         </div>
-      </section>
+      </AberturaFita>
 
       {ANOS.map((a, ai) => (
         <section key={a.ano} className={`hv-row c${ai % 4}`} id={`ano-${a.ano}`} aria-labelledby={`hv-${a.ano}`}>

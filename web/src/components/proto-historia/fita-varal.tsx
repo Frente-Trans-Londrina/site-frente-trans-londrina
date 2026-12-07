@@ -8,16 +8,18 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 type P = { x: number; y: number };
 
-function caminho(rows: P[][], lane: (lado: 1 | -1) => number, fim: number): string {
+function caminho(rows: P[][], lane: (lado: 1 | -1) => number, fim: number, topo: number): string {
   if (!rows.length) return "";
-  const sag = (a: P, b: P) => Math.min(42, Math.max(5, Math.abs(b.x - a.x) * 0.09));
+  const sag = (a: P, b: P) => Math.min(42, Math.max(0, (Math.abs(b.x - a.x) - 60) * 0.1));
   const ceder = (a: P, b: P) => {
     const dx = b.x - a.x;
     const y = Math.max(a.y, b.y) + sag(a, b);
     return ` C ${a.x + dx / 3} ${y}, ${b.x - dx / 3} ${y}, ${b.x} ${b.y}`;
   };
   const p0 = rows[0][0];
-  let d = `M -60 ${p0.y - 40}` + ceder({ x: -60, y: p0.y - 40 }, p0);
+  const L0 = lane(-1);
+  // entra pela margem esquerda, vindo da abertura, e desce até o primeiro prendedor
+  let d = `M ${L0} ${topo} C ${L0} ${topo + (p0.y - topo) * 0.6}, ${p0.x - (p0.x - L0) * 0.7} ${p0.y + 20}, ${p0.x} ${p0.y}`;
   rows.forEach((row, k) => {
     for (let i = 1; i < row.length; i++) d += ceder(row[i - 1], row[i]);
     const a = row[row.length - 1];
@@ -49,7 +51,7 @@ export function FitaVaral() {
     const medir = () => {
       const B = box.getBoundingClientRect();
       const W = box.clientWidth;
-      const pins = [...box.querySelectorAll<HTMLElement>("[data-pin]")].map((el) => {
+      const pins = [...box.querySelectorAll<HTMLElement>(".hv-row [data-pin], .hv-coda [data-pin]")].map((el) => {
         const r = el.getBoundingClientRect();
         return { x: r.left - B.left + r.width / 2, y: r.top - B.top + r.height * 0.32 };
       });
@@ -68,7 +70,7 @@ export function FitaVaral() {
         const m = Math.min(90, Math.max(12, margem * 0.55));
         return lado > 0 ? W - m : m;
       };
-      setGeo({ w: W, h: box.scrollHeight, d: caminho(rows, lane, box.scrollHeight) });
+      setGeo({ w: W, h: box.scrollHeight, d: caminho(rows, lane, box.scrollHeight, (box.querySelector(".hv-stage")?.getBoundingClientRect().bottom ?? B.top) - B.top) });
     };
     const agendar = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(medir); };
     medir();
