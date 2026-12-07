@@ -7,6 +7,7 @@ export const VARIANTES = [
   { k: "A", nome: "Cartaz" },
   { k: "B", nome: "Fichário" },
   { k: "C", nome: "Programação" },
+  { k: "D", nome: "Programa ilustrado" },
 ];
 
 export function VarianteSwitcher({ atual }: { atual: string }) {

@@ -250,3 +250,39 @@ html:not(.still) .pB-pasta[data-js] .pB-folha:not([hidden]) .pB-papel { animatio
   .pC-corpo { padding: 26px 20px; }
   .pB-cab { padding-right: 100px; }
 }
+
+/* ---------- D · Programa ilustrado (C + arte do Cartaz no canhoto) ---------- */
+.pD .pC-ing { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+.pD-arte { align-content: center; justify-items: stretch; padding: clamp(32px, 4vw, 56px) clamp(24px, 3.4vw, 48px); overflow: hidden; }
+.pD-arte > * { width: 100%; }
+.pD .pA-jornada { padding: clamp(22px, 3vw, 36px); }
+.pD .pA-jornada .pp-ransom { font-size: clamp(2rem, 4vw, 3.4rem); }
+.pD .pA-vaga { aspect-ratio: 4 / 5; max-height: 520px; }
+.pD .pA-vaga-nome { font-size: clamp(2.8rem, 5.4vw, 4.6rem); }
+.pD .pA-livro { width: min(86%, 330px); margin-bottom: 8%; }
+.pD .pA-letreiro-t { font-size: clamp(3.6rem, 8vw, 6.4rem); }
+.pD .pA-uel { margin-top: clamp(30px, 4vw, 48px); }
+@media (max-width: 900px) {
+  .pD .pC-ing { grid-template-columns: minmax(0, 1fr); }
+  .pD-arte { grid-row: 1; display: grid; padding: 32px 22px 28px; }
+  .pD .pC-canhoto.pD-arte::before { top: auto; bottom: -1px; }
+  .pD .pA-vaga { aspect-ratio: 5 / 4; }
+}
+/* o ingresso tem drop-shadow + máscara: nada animado dentro dele (repintaria o filtro a cada quadro no celular) */
+.pD .pA-vaga i { animation: none !important; }
+.pD .pC-nome { font-size: clamp(1.9rem, 3.5vw, 3.2rem); }
+.pD-arte { padding-inline: clamp(28px, 3.6vw, 52px); } /* longe dos furos do ingresso */
+.pD .pA-conselhos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.pD .pA-carimbo b { font-size: clamp(1.05rem, 1.8vw, 1.6rem); }
+.pD .pA-carimbo span { font-size: clamp(0.62rem, 0.8vw, 0.76rem); }
+.pD .pA-carimbo em { font-size: clamp(0.7rem, 0.9vw, 0.86rem); }
+@media (max-width: 900px) {
+  .pD .pC-canhoto.pD-arte { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .pD .pA-jornada, .pD .pA-vaga, .pD .pA-conselhos, .pD .pA-letreiro { width: 100%; }
+  .pD .pA-livro { width: min(62%, 260px); }
+}
+@media (max-width: 600px) {
+  .pD .pA-carimbo { padding: 14%; }
+  .pD .pA-carimbo b { font-size: 0.92rem; }
+  .pD .pA-carimbo span { font-size: 0.56rem; }
+}
