@@ -1,6 +1,4 @@
-// PROTÓTIPO (descartável): peças compartilhadas pelas variantes do Início.
-import Link from "next/link";
-import { CANAIS } from "@/content/links";
+// PROTÓTIPO: peças do Início (carimbo com a fonte e link da fonte).
 import type { Credencial } from "./dados";
 
 // Carimbo circular: texto em volta, duas linhas no miolo. Desenhado em SVG (não é ícone de sistema).
@@ -27,38 +25,5 @@ export function Fonte({ c }: { c: Credencial }) {
     <a className="pi-src" href={c.fonte.url} target="_blank" rel="noopener noreferrer">
       Fonte: {c.fonte.label} <span aria-hidden="true">↗</span>
     </a>
-  );
-}
-
-export function Gancho({ c }: { c: Credencial }) {
-  return <Link className="pi-hook" href={c.gancho.href}>{c.gancho.label} <span aria-hidden="true">→</span></Link>;
-}
-
-const INSTAGRAM = CANAIS.find((x) => x.url.includes("instagram.com"))?.url ?? "https://www.instagram.com/frentetranslondrina/";
-
-// Fecho com os dois caminhos (mesmo do Quem somos, para o protótipo).
-export function Fecho() {
-  return (
-    <section className="qc scene" aria-labelledby="pi-qc-h">
-      <h2 id="pi-qc-h" className="sr-only">Como participar</h2>
-      <div className="qc-side qc-com">
-        <p className="qc-who">Sou da comunidade</p>
-        <h3>Precisa de apoio?</h3>
-        <p>O Projeto Vagalumes garante atendimento psicológico em condições acessíveis. E é pelo Instagram que a Frente compartilha suas ações.</p>
-        <div className="qc-acts">
-          <Link className="pillbig" href="/projetos#vagalumes">Conhecer o Vagalumes <span aria-hidden="true">→</span></Link>
-          <a className="pillbig alt" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Seguir no Instagram <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div className="qc-side qc-ins">
-        <p className="qc-who">Represento uma instituição</p>
-        <h3>Vamos construir juntos?</h3>
-        <p>A Frente desenvolve projetos com instituições públicas, universidades, sociedade civil, profissionais, empresas e agentes culturais.</p>
-        <div className="qc-acts">
-          <Link className="pillbig inv" href="/contatos">Falar com a Frente <span aria-hidden="true">→</span></Link>
-          <Link className="pillbig ghost" href="/projetos">Ver os projetos <span aria-hidden="true">→</span></Link>
-        </div>
-      </div>
-    </section>
   );
 }
