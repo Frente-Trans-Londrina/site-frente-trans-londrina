@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# fotos de pessoas: ficam no Vercel Blob, nunca no Git
+/public/equipe/

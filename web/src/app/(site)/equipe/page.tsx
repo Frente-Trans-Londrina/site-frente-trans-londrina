@@ -1,39 +1,35 @@
+// PROTÓTIPO: Equipe em três propostas (?v=A mural, B varal, C carteirinhas) para a Frente escolher.
+// Conteúdo: src/content/equipe.ts (documento da Úrsula, 07/12/2026). A barra de propostas só aparece fora da produção.
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageFx } from "@/components/page-fx";
-import { Words } from "@/components/words";
+import { EquipeProto, type Variante } from "@/components/equipe/equipe";
+import "@/components/equipe/equipe.css";
 
-export const metadata: Metadata = { title: "Equipe" };
+export const metadata: Metadata = {
+  title: "Equipe",
+  description: "A coordenação e as pessoas voluntárias do Coletivo Travestigênere Frente Trans de Londrina.",
+};
 
-export default function Equipe() {
+// lê ?v= a cada visita (o projeto usa prerender por padrão)
+export const instant = false;
+
+const NOMES: Record<Variante, string> = { A: "Mural", B: "Varal", C: "Carteirinhas" };
+
+export default async function Equipe({ searchParams }: PageProps<"/equipe">) {
+  const q = (await searchParams).v;
+  const v: Variante = q === "B" || q === "C" ? q : "A";
+  const mostrarBarra = process.env.VERCEL_ENV !== "production";
   return (
     <>
-      <section className="phero stripes">
-        <PageFx kind="coracoes" />
-        <div className="in hero-in">
-          <span className="eyebrow">Equipe</span>
-          <h1><Words text="Equipe." /></h1>
-          <p className="lead">As pessoas que conduzem a Frente Trans de Londrina e seus projetos.</p>
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="in twocol">
-          <div style={{ display: "grid", gap: 16, alignContent: "start" }}>
-            <span className="kick">Apresentação da equipe</span>
-            <h2>Nomes e funções, com autorização de cada pessoa.</h2>
-            <p className="sub">
-              A página será publicada com as pessoas que confirmarem nome, função e foto. Enquanto isso, a atuação
-              da Frente está documentada em <Link className="textlink" href="/historia">Nossa trajetória</Link> e em{" "}
-              <Link className="textlink" href="/projetos">Projetos</Link>.
-            </p>
-          </div>
-          <div className="join">
-            <span className="hand">quer participar?</span>
-            <Link className="pillbig" href="/contatos">Falar com a Frente <span aria-hidden="true">→</span></Link>
-          </div>
-        </div>
-      </section>
+      <EquipeProto v={v} />
+      {mostrarBarra ? (
+        <nav className="eq-sw" aria-label="Propostas da página de Equipe">
+          <span>Proposta</span>
+          {(Object.keys(NOMES) as Variante[]).map((k) => (
+            <Link key={k} href={`/equipe?v=${k}`} aria-current={k === v ? "page" : undefined} scroll={false}>{k} · {NOMES[k]}</Link>
+          ))}
+        </nav>
+      ) : null}
     </>
   );
 }

@@ -1,0 +1,79 @@
+/* PROTÓTIPO: Equipe (prefixo eq). Três propostas por data-v: A mural, B varal, C carteirinhas. */
+.eq { --cream: #fff7f0; overflow-x: clip; color: var(--ink); }
+.eq h1 { font: 800 clamp(2.7rem, 7vw, 6rem)/0.95 var(--font-syne), sans-serif; letter-spacing: -0.035em; max-width: 9ch; }
+.eq h2 { font: 800 clamp(2rem, 4.4vw, 3.6rem)/1 var(--font-syne), sans-serif; letter-spacing: -0.03em; }
+.eq :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* herói: azul, a foto de grupo como polaroid colada */
+.eq-hero { background: var(--blue); padding-block: clamp(120px, 14vw, 180px) clamp(70px, 9vw, 120px); }
+.eq-hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.eq-lead { margin-top: 22px; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.5; max-width: 34ch; }
+.eq-grupo { position: relative; margin: 0; padding: 14px 14px 54px; background: var(--cream); rotate: 2deg; box-shadow: 0 28px 34px -22px rgba(20, 23, 43, 0.6); justify-self: end; max-width: 560px; }
+.eq-grupo img { display: block; width: 100%; height: auto; }
+
+/* fita adesiva (papel translúcido) */
+.eq-tape { position: absolute; z-index: 2; top: -14px; left: 50%; width: 110px; height: 30px; translate: -50% 0; rotate: -4deg; background: rgba(255, 247, 240, 0.72); box-shadow: 0 2px 6px rgba(20, 23, 43, 0.18); }
+
+/* seções */
+.eq-sec { padding-block: clamp(80px, 9vw, 130px); }
+.eq-coord { background: var(--cream); }
+.eq-vol { background: var(--pink); }
+.eq-sec h2 { margin-bottom: clamp(48px, 6vw, 80px); }
+.eq-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: clamp(48px, 5vw, 72px) clamp(24px, 3vw, 44px); }
+
+/* cartão base (A e B): polaroid de papel */
+.eq-card { position: relative; display: grid; gap: 14px; align-content: start; padding: 12px 12px 22px; background: #fff; rotate: var(--r); transform-origin: 50% -20px; box-shadow: 0 24px 30px -20px rgba(20, 23, 43, 0.55); }
+.eq-foto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #e9e2dc; }
+.eq-foto img { object-fit: cover; }
+.eq-txt { display: grid; gap: 6px; justify-items: start; padding-inline: 4px; }
+.eq-card h3 { font: 700 1.25rem/1.15 var(--font-syne), sans-serif; letter-spacing: -0.015em; }
+.eq-funcao { font: 700 0.78rem/1.35 var(--font-jetbrains), monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rose); }
+.eq-ig { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; font-size: 0.95rem; color: inherit; text-decoration: underline; text-decoration-color: var(--rose); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.eq-ig:hover { text-decoration-thickness: 3px; }
+
+/* B · varal: a fita da bandeira de borda a borda, polaroids presas por prendedor */
+.eq-varal { position: relative; }
+.eq-corda { display: none; }
+.eq[data-v="B"] .eq-corda { display: block; position: absolute; z-index: 1; left: -6vw; right: -6vw; top: -34px; width: calc(100% + 12vw); height: 70px; overflow: visible; fill: none; stroke-linecap: round; }
+.eq-corda .o { stroke: var(--ink); stroke-width: 34px; }
+.eq-corda .b { stroke: var(--blue); stroke-width: 29px; }
+.eq-corda .p { stroke: var(--pink); stroke-width: 17.4px; }
+.eq-corda .w { stroke: #fff; stroke-width: 5.8px; }
+.eq-vol .eq-corda .p { stroke: var(--cream); } /* no fundo rosa, a listra rosa da fita vira creme para aparecer */
+.eq[data-v="B"] .eq-list { position: relative; z-index: 2; padding-top: 12px; }
+.eq-pin { position: absolute; z-index: 3; top: -28px; left: 50%; width: 16px; height: 40px; margin-left: -8px; filter: drop-shadow(0 3px 3px rgba(20, 23, 43, 0.35)); }
+.eq-pin .m { fill: #d9b98a; } .eq-pin .g { fill: #a88452; } .eq-pin .s { fill: #6f6f78; }
+
+/* C · carteirinhas: carteira de militante, horizontal, com carimbo */
+.eq[data-v="C"] .eq-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
+.eq[data-v="C"] .eq-card { grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: 18px; padding: 16px 18px; background: var(--cream); border-top: 10px solid var(--blue); rotate: calc(var(--r) * 0.5); overflow: hidden; }
+.eq[data-v="C"] .eq-vol .eq-card { border-top-color: var(--ink); }
+.eq[data-v="C"] .eq-foto { aspect-ratio: 3 / 4; }
+.eq-stamp { display: none; }
+.eq[data-v="C"] .eq-stamp { display: block; position: absolute; right: -18px; bottom: -22px; width: 104px; color: var(--rose); opacity: 0.55; rotate: -14deg; pointer-events: none; }
+.eq-stamp .arc { font: 700 15px var(--font-jetbrains), monospace; letter-spacing: 0.06em; text-transform: uppercase; fill: currentColor; }
+.eq-stamp .mid { font: 800 26px var(--font-syne), sans-serif; fill: currentColor; }
+
+/* fecho */
+.eq-fim { background: var(--ink); color: var(--cream); padding-block: clamp(80px, 9vw, 120px); }
+.eq-fim-in { display: grid; gap: 18px; justify-items: start; }
+.eq-fim p { max-width: 44ch; font-size: 1.15rem; line-height: 1.5; }
+.eq-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; background: var(--cream); color: var(--ink); font: 800 1rem var(--font-syne), sans-serif; text-decoration: none; rotate: -1.5deg; }
+.eq-cta:hover { rotate: 0deg; }
+
+@media (max-width: 760px) {
+  .eq-hero-in { grid-template-columns: minmax(0, 1fr); }
+  .eq-grupo { justify-self: center; rotate: 1.5deg; }
+  .eq-list { grid-template-columns: minmax(0, 1fr); max-width: 340px; margin-inline: auto; }
+  .eq[data-v="C"] .eq-list { max-width: none; }
+  .eq[data-v="C"] .eq-card { grid-template-columns: 96px minmax(0, 1fr); }
+  .eq[data-v="B"] .eq-corda { display: none; } /* no celular, uma coluna: o prendedor basta (a corda atravessaria só a primeira foto) */
+}
+html.still .eq-card { rotate: 0deg; }
+
+/* barra de propostas (fora da produção) */
+.eq-sw { position: fixed; z-index: 300; left: 50%; bottom: 92px; translate: -50% 0; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: #000; color: #fff; font: 600 0.8rem var(--font-jetbrains), monospace; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+.eq-sw span { padding-inline: 10px; }
+.eq-sw a { display: inline-grid; place-items: center; min-width: 44px; min-height: 36px; padding-inline: 10px; border-radius: 999px; color: #fff; text-decoration: none; }
+.eq-sw a[aria-current="page"] { background: #fff; color: #000; }
+@media (max-width: 760px) { .eq-sw { bottom: 96px; font-size: 0.72rem; } .eq-sw span { display: none; } .eq-sw a { white-space: nowrap; padding-inline: 8px; } }
