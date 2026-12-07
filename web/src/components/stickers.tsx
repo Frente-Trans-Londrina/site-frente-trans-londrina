@@ -28,3 +28,18 @@ export function Stickers() {
     </div>
   );
 }
+
+// Um adesivo avulso (borboleta, coração ou estrela listrados), para colar em outras composições.
+export function Adesivo({ uid, forma, className, style }: { uid: string; forma: "borboleta" | "coracao" | "estrela"; className?: string; style?: React.CSSProperties }) {
+  const s = STICKERS[forma === "borboleta" ? 0 : forma === "coracao" ? 1 : 2];
+  const id = `${s.id}-${uid}`; // id único por adesivo na página
+  return (
+    <svg className={className} style={style} viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+      <defs><clipPath id={id}><path d={s.d} transform={s.transform} /></clipPath></defs>
+      <path d={s.d} transform={s.transform} fill="#fff" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" />
+      <g clipPath={`url(#${id})`}>
+        {COLORS.map((c, i) => <rect key={i} x="0" y={s.y + i * s.h} width="256" height={s.h + 0.5} fill={c} />)}
+      </g>
+    </svg>
+  );
+}

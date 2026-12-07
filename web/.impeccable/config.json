@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/components/proto-inicio/proto-inicio.css"
+        ],
+        "createdAt": "2026-12-07T18:28:32.813Z",
+        "reason": "Claude: falso positivo; .pp-banner.white tem listras azuis em cima E embaixo (borda da bandeira trans numa faixa de passeata), não é aba lateral de cartão"
+      }
+    ]
+  }
+}
