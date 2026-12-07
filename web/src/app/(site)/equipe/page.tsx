@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageFx } from "@/components/page-fx";
+import { Words } from "@/components/words";
 
 export const metadata: Metadata = { title: "Equipe" };
 
@@ -11,7 +12,7 @@ export default function Equipe() {
         <PageFx kind="coracoes" />
         <div className="in hero-in">
           <span className="eyebrow">Equipe</span>
-          <h1>Equipe.</h1>
+          <h1><Words text="Equipe." /></h1>
           <p className="lead">As pessoas que conduzem a Frente Trans de Londrina e seus projetos.</p>
         </div>
       </section>

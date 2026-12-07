@@ -1,134 +1,74 @@
 import Link from "next/link";
-import { CountUp } from "@/components/count-up";
 import { FlagCanvas } from "@/components/flag-canvas";
 import { FlagMarquee } from "@/components/flag-marquee";
+import { PageFx } from "@/components/page-fx";
 import { Reveal } from "@/components/reveal";
-import { AREAS, ASSENTOS, DESTAQUES_IMPRENSA, NUMEROS, PARCEIROS, VEICULOS } from "@/content/home";
+import { Stickers } from "@/components/stickers";
+import { Words } from "@/components/words";
+import { ASSENTOS, NUMEROS } from "@/content/home";
 
-// Estrutura pensada para a leitura de 6 segundos: quem somos e onde atuamos (herói),
-// prova em números, resultado por área, reconhecimento institucional, imprensa e contato.
+// Mesma sequência do protótipo aprovado: herói da bandeira, faixa de frases, manifesto com palavras
+// que levam às páginas, bandeiras da comunidade e chamada final. O resto vive em Quem somos.
+const FAIXA = ["Saúde", "Educação", "Cultura", "Participação política", "Londrina e região", "Desde 2021"];
+const PROJETOS = NUMEROS.find((n) => n.rotulo === "projetos em andamento")?.valor ?? 0;
+
 export default function Inicio() {
   return (
     <>
       <section className="phero big stripes">
         <FlagCanvas />
+        <Stickers />
         <div className="in hero-in">
-          <span className="eyebrow">Coletivo Tranvestigênere · Londrina, Paraná · desde janeiro de 2021</span>
-          <h1>Frente Trans de Londrina</h1>
-          <p className="hero-lead">
-            Organização de pessoas trans, travestis, transmasculinas e não binárias que atua em{" "}
-            <b>saúde</b>, <b>educação</b>, <b>cultura</b> e <b>participação política</b>, em Londrina e região.
+          <span className="eyebrow">Frente Trans de Londrina · Londrina, Paraná</span>
+          <h1><Words text="Londrina também é trans." /></h1>
+          <p className="lead">
+            Organização de pessoas trans, travestis, transmasculinas e não binárias que atua em saúde, educação,
+            cultura e participação política desde 2021.
           </p>
           <div className="cta">
             <Link className="btn main" href="/projetos">Conhecer os projetos</Link>
-            <Link className="btn ghost" href="/links">Ver a trajetória</Link>
-            <Link className="btn ghost" href="/contatos">Falar com a Frente</Link>
-          </div>
-          <span className="hand hero-hand" aria-hidden="true">Londrina também é trans ♥</span>
-        </div>
-      </section>
-
-      <section className="statband" aria-label="A Frente em números">
-        <div className="in stats">
-          {NUMEROS.map((n, i) => (
-            <Reveal key={n.rotulo} delay={i * 90} className="stat">
-              <b className="num">{n.valor > 1000 ? n.valor : <CountUp to={n.valor} />}</b>
-              <span className="lab">{n.rotulo}</span>
-              <span className="det">{n.detalhe}</span>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="sec" id="atuacao">
-        <div className="in">
-          <Reveal className="sechead">
-            <span className="kick">Atuação</span>
-            <h2>O que a Frente entrega, por área.</h2>
-            <p className="sub">Quatro frentes permanentes, cada uma com projeto, parceria ou instância formal por trás.</p>
-          </Reveal>
-          <div className="areas">
-            {AREAS.map((a, i) => (
-              <Reveal as="article" key={a.titulo} delay={i * 80} className="area">
-                <span className="kick">{a.area}</span>
-                <h3>{a.titulo}</h3>
-                <p>{a.resultado}</p>
-                <Link className="more" href={a.href}>Ver o projeto <span aria-hidden="true">→</span></Link>
-              </Reveal>
-            ))}
+            <Link className="btn ghost" href="/quem-somos">Quem somos</Link>
           </div>
         </div>
       </section>
 
-      <section className="bsec blue" id="reconhecimento">
+      <div className="band" aria-hidden="true">
+        <div className="row">{[...FAIXA, ...FAIXA].map((t, i) => <span key={i}>{t}</span>)}</div>
+      </div>
+
+      <section className="mani">
         <div className="in">
-          <Reveal className="sechead">
-            <span className="kick">Reconhecimento institucional</span>
-            <h2>Onde a Frente tem assento.</h2>
-            <p className="sub">Participação formal na construção de políticas públicas, com fonte oficial para conferir.</p>
-          </Reveal>
-          <div className="seats">
-            {ASSENTOS.map((s, i) => (
-              <Reveal as="article" key={s.nome} delay={i * 100} className="seat">
-                <span className="tagk">{s.esfera}</span>
-                <h3>{s.nome}</h3>
-                <p>{s.detalhe}</p>
-                <a className="src" href={s.fonte.url} target="_blank" rel="noopener noreferrer">
-                  Fonte oficial: {s.fonte.label} <span aria-hidden="true">↗</span>
-                </a>
-              </Reveal>
-            ))}
-          </div>
+          <p className="manip">
+            Desde 2021, a Frente atua em <Link href="/projetos#vagalumes">saúde</Link>,{" "}
+            <Link href="/projetos#incidencia">educação</Link>, <Link href="/projetos#travessias">cultura</Link> e{" "}
+            <Link href="/quem-somos#qs-reconhecimento">participação política</Link>. São {PROJETOS} projetos em
+            andamento e {ASSENTOS.length} assentos em conselhos. <Link href="/quem-somos">Conheça quem somos.</Link>
+          </p>
         </div>
       </section>
 
-      <section className="sec" id="parcerias">
+      <section className="flagsec" aria-labelledby="flh">
         <div className="in">
-          <Reveal className="sechead">
-            <span className="kick">Parcerias e interlocução</span>
-            <h2>Com quem a Frente trabalha.</h2>
+          <Reveal className="head">
+            <span className="eyebrow">Comunidade</span>
+            <h2 id="flh">Bandeiras que caminham juntas</h2>
+            <p>Cada identidade tem a sua. A Frente caminha com todas.</p>
           </Reveal>
         </div>
-        <div className="partners" aria-label="Instituições parceiras e interlocutoras">
-          {PARCEIROS.map((p) => <span key={p}>{p}</span>)}
-        </div>
-      </section>
-
-      <section className="sec" id="imprensa">
-        <div className="in">
-          <Reveal className="sechead">
-            <span className="kick">Na imprensa</span>
-            <h2>Cobertura recente.</h2>
-          </Reveal>
-          <ul className="acervo">
-            {DESTAQUES_IMPRENSA.map((it, i) => (
-              <Reveal as="li" key={it.url} delay={i * 80}>
-                <a href={it.url} target="_blank" rel="noopener noreferrer">
-                  <span className="meta"><b>{it.source}</b> · {it.date}</span>
-                  <span className="ttl">{it.title}</span>
-                  {it.note ? <span className="note-l">{it.note}</span> : null}
-                </a>
-              </Reveal>
-            ))}
-          </ul>
-          <Link className="textlink" href="/links#midia">Ver todo o acervo de registros →</Link>
-        </div>
-        <div className="outlets" aria-hidden="true">
-          <div className="row">{[...VEICULOS, ...VEICULOS].map((v, i) => <span key={i}>{v}</span>)}</div>
-        </div>
-      </section>
-
-      <section className="flagsec" aria-label="Bandeiras da comunidade">
         <FlagMarquee />
       </section>
 
       <div className="cband">
+        <PageFx kind="coracoes" />
         <div className="in">
           <Reveal className="sechead center">
-            <h2>Parcerias, imprensa e participação.</h2>
-            <p className="sub">Para propor uma parceria institucional, pedir uma entrevista ou participar das atividades, fale com a Frente.</p>
+            <h2>Vem conversar com a Frente.</h2>
+            <p className="sub">Para propor uma parceria, pedir uma entrevista ou participar das atividades.</p>
           </Reveal>
-          <Link className="btn main" href="/contatos">Ir para contatos</Link>
+          <div className="cta">
+            <Link className="btn grad" href="/contatos">Falar com a Frente</Link>
+            <Link className="btn ghost" href="/projetos">Ver os projetos</Link>
+          </div>
         </div>
       </div>
     </>

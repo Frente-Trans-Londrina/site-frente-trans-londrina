@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageFx } from "@/components/page-fx";
 import { CANAIS } from "@/content/links";
+import { Words } from "@/components/words";
 
 export const metadata: Metadata = {
   title: "Contatos",
@@ -14,7 +15,7 @@ export default function Contatos() {
         <PageFx kind="aurora" />
         <div className="in hero-in">
           <span className="eyebrow">Contatos</span>
-          <h1>Contatos.</h1>
+          <h1><Words text="Contatos." /></h1>
           <p className="lead">Canais oficiais para parcerias institucionais, imprensa e participação nas atividades.</p>
         </div>
       </section>

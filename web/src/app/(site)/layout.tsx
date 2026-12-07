@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Caveat, Hanken_Grotesk, JetBrains_Mono, Syne } from "next/font/google";
+import { MotionToggle } from "@/components/motion-toggle";
+import { PageWipe } from "@/components/page-wipe";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./site.css";
 
-const syne = Syne({ variable: "--font-syne", subsets: ["latin"], weight: ["700", "800"] });
+const syne = Syne({ variable: "--font-syne", subsets: ["latin"], weight: ["500", "700", "800"] });
 const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["500", "700"] });
 const hand = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: "700" });
@@ -20,9 +22,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <a className="skip" href="#conteudo">Pular para o conteúdo</a>
         <div className="stripe5" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+        <PageWipe />
         <SiteHeader />
         <main id="conteudo">{children}</main>
         <SiteFooter />
+        <MotionToggle />
       </body>
     </html>
   );

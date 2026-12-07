@@ -1,5 +1,6 @@
 "use client";
 
+import { isStill } from "@/lib/motion";
 import { useEffect, useRef } from "react";
 import { FX, HEAD, type FxKind } from "./fx-shaders";
 
@@ -41,7 +42,6 @@ export function PageFx({ kind }: { kind: FxKind }) {
     const uT = gl.getUniformLocation(prog, "T");
     const uM = gl.getUniformLocation(prog, "M");
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const offset = Math.random() * 40;
     let mx = 0.5, my = 0.5, mz = 0, target = 0;
     let visible = true, raf = 0, clock = 0, last = performance.now();
@@ -66,7 +66,7 @@ export function PageFx({ kind }: { kind: FxKind }) {
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.1);
       last = now;
-      if (visible && !reduce.matches) {
+      if (visible && !isStill()) {
         clock += dt;
         mz += (target - mz) * 0.1;
         draw();
@@ -97,7 +97,6 @@ export function PageFx({ kind }: { kind: FxKind }) {
       io.disconnect();
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
   }, [kind]);
 

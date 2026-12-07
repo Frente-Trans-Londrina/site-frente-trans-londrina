@@ -41,6 +41,39 @@ export function SiteHeader() {
           ))}
         </nav>
       </div>
+      <TabBar pathname={pathname} open={open} onMenu={() => setOpen((o) => !o)} />
     </header>
+  );
+}
+
+// Ícones de traço, como no protótipo: uma barra no rodapé, ao alcance do polegar, no celular.
+const ICONS: Record<string, string> = {
+  "/inicio": "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",
+  "/quem-somos": "M12 21s-7.5-4.6-9.5-9.2C1.2 8.2 3.3 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.7 0 5.8 3.7 4.5 7.3C19.5 16.4 12 21 12 21z",
+  "/projetos": "M4 5h16v14H4zM4 10h16M9 5v14",
+  "/links": "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
+  "/contatos": "M4 6h16v12H4zM4 7l8 6 8-6",
+};
+const TABS = [
+  { href: "/inicio", label: "Início" },
+  { href: "/quem-somos", label: "Quem somos" },
+  { href: "/projetos", label: "Projetos" },
+  { href: "/links", label: "Links" },
+];
+
+function TabBar({ pathname, open, onMenu }: { pathname: string; open: boolean; onMenu: () => void }) {
+  return (
+    <nav className={`tabbar${open ? " hide" : ""}`} aria-label="Atalhos">
+      {TABS.map((t) => (
+        <Link key={t.href} href={t.href} aria-current={pathname === t.href ? "page" : undefined}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[t.href]} /></svg>
+          <span>{t.label}</span>
+        </Link>
+      ))}
+      <button type="button" onClick={onMenu} aria-label="Abrir menu completo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <span>Menu</span>
+      </button>
+    </nav>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { isStill, MOTION_EVENT } from "@/lib/motion";
 import { useEffect, useRef } from "react";
 
 const VERT = `#version 300 es
@@ -88,7 +89,7 @@ export function FlagCanvas({ className }: { className?: string }) {
       canvas.height = Math.round(canvas.clientHeight * dpr);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(uRes, canvas.width, canvas.height);
-      if (reduce.matches) draw(2.0);
+      if (isStill()) draw(2.0);
     };
 
     const loop = (now: number) => {
@@ -98,7 +99,7 @@ export function FlagCanvas({ className }: { className?: string }) {
 
     const sync = () => {
       cancelAnimationFrame(raf);
-      if (reduce.matches) draw(2.0);
+      if (isStill()) draw(2.0);
       else raf = requestAnimationFrame(loop);
     };
 
@@ -107,11 +108,13 @@ export function FlagCanvas({ className }: { className?: string }) {
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
     reduce.addEventListener("change", sync);
+    window.addEventListener(MOTION_EVENT, sync);
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       reduce.removeEventListener("change", sync);
+      window.removeEventListener(MOTION_EVENT, sync);
     };
   }, []);
 

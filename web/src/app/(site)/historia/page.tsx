@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageFx } from "@/components/page-fx";
 import { Reveal } from "@/components/reveal";
 import { MARCOS } from "@/content/historia";
+import { Words } from "@/components/words";
 
 export const metadata: Metadata = {
   title: "História",
@@ -15,7 +16,7 @@ export default function Historia() {
         <PageFx kind="pulso" />
         <div className="in hero-in">
           <span className="eyebrow">História</span>
-          <h1>Nossa trajetória, de 2021 a 2026.</h1>
+          <h1><Words text="Nossa trajetória, de 2021 a 2026." /></h1>
           <p className="lead">Marcos da atuação da Frente, cada um com a fonte pública para conferir.</p>
         </div>
       </section>

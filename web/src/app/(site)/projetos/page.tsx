@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { PageFx } from "@/components/page-fx";
+import { Words } from "@/components/words";
 
 export const metadata: Metadata = {
   title: "Projetos",
@@ -37,7 +38,7 @@ export default function Projetos() {
         <PageFx kind="aurora" />
         <div className="in hero-in">
           <span className="eyebrow">Projetos</span>
-          <h1>Projetos e parcerias.</h1>
+          <h1><Words text="Projetos e parcerias." /></h1>
           <p className="lead">Iniciativas próprias e em parceria, a partir das demandas da população trans de Londrina e região.</p>
         </div>
       </section>

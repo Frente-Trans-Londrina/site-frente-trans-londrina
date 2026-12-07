@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageFx } from "@/components/page-fx";
 import { Phi } from "@/components/placeholders";
 import { ACADEMICO, CANAIS, INTRO, MIDIA, REGISTROS, REGISTROS_INTRO, type Item } from "@/content/links";
+import { Words } from "@/components/words";
 
 export const metadata: Metadata = {
   title: "Links",
@@ -34,7 +35,7 @@ export default function Links() {
         <PageFx kind="gelatina" />
         <div className="in hero-in">
           <span className="eyebrow">Links</span>
-          <h1>A nossa trajetória em links.</h1>
+          <h1><Words text="A nossa trajetória em links." /></h1>
           <p className="lead">Reportagens, entrevistas, registros e pesquisas desde a fundação, em janeiro de 2021.</p>
         </div>
       </section>
