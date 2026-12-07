@@ -53,3 +53,61 @@
 }
 html.still .eq-fx-img { height: clamp(150px, 30vw, 300px); }
 #eq-coord, #eq-voluntaries, #eq-somar { scroll-margin-top: 90px; }
+
+/* PROTÓTIPO · coordenação em papéis (B colagem, C recortes, D carimbos) */
+.eq-cp { padding-block: clamp(90px, 10vw, 140px); overflow: clip; }
+.eq-cp h2 { font: 800 clamp(2.4rem, 5.4vw, 4.8rem)/1 var(--font-syne), sans-serif; letter-spacing: -0.04em; }
+.eq-cp-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(56px, 6vw, 96px) clamp(32px, 4vw, 64px); align-items: start; }
+.eq-cp-item { position: relative; }
+.eq-cp-item:nth-child(3n + 2) { margin-top: clamp(0px, 6vw, 90px); }
+.eq-cp-item .eq-papel { position: relative; z-index: 1; padding: 14px 14px 22px; gap: 12px; }
+.eq-cp-item h3 { font-size: clamp(1.4rem, 1.9vw, 1.8rem); }
+.eq-tarja { padding: 5px 10px; background: var(--pink); font: 700 0.78rem/1.35 var(--font-jetbrains), monospace; letter-spacing: 0.06em; text-transform: uppercase; rotate: -1.5deg; }
+.eq-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* B · colagem: campo azul, o primeiro nome gigante e vazado atrás de cada papel */
+.eq-cp-B { background: var(--blue); }
+.eq-cp-B .eq-marca { background: #fff; }
+.eq-eco { position: absolute; z-index: 0; left: 50%; top: 30%; translate: -50% -50%; rotate: -9deg; white-space: nowrap; pointer-events: none;
+  font: 800 clamp(5.5rem, 12.5vw, 12rem)/0.8 var(--font-syne), sans-serif; letter-spacing: -0.06em; text-transform: uppercase; color: #fff; }
+.eq-cp-B .eq-cp-item:nth-child(even) .eq-eco { rotate: 7deg; top: 62%; color: var(--pink); }
+.eq-cp-B .eq-cp-item:nth-child(3n) .eq-eco { color: var(--ink); opacity: 0.9; }
+
+/* C · recortes: campo vinho, o primeiro nome em letras de bilhete coladas sobre a foto */
+.eq-cp-C { background: var(--ink); color: #fff6ef; }
+.eq-cp-C .eq-papel { color: var(--ink); }
+.eq-cp-C .eq-marca { color: var(--ink); }
+.eq-ransom { display: flex; flex-wrap: wrap; margin: -46px 0 0 -6px; font-size: clamp(2rem, 3.2vw, 2.8rem); line-height: 0.95; position: relative; z-index: 2; filter: drop-shadow(0 8px 10px rgba(20, 23, 43, 0.25)); }
+.eq-ransom .L { display: inline-block; padding: 0.02em 0.09em 0.04em; margin-right: 0.04em; color: var(--ink); box-shadow: 0 3px 6px rgba(20, 23, 43, 0.22); }
+.eq-ransom .L0 { font-family: var(--font-anton), sans-serif; background: var(--ink); color: #fff; rotate: -3deg; }
+.eq-ransom .L1 { font-family: var(--font-shrikhand), cursive; background: var(--pink); rotate: 2deg; }
+.eq-ransom .L2 { font-family: var(--font-serif), Georgia, serif; font-weight: 800; background: #fff; rotate: -1.5deg; }
+.eq-ransom .L3 { font-family: var(--font-syne), sans-serif; font-weight: 800; background: var(--blue); rotate: 3deg; }
+.eq-ransom .L4 { font-family: var(--font-jetbrains), monospace; font-weight: 700; background: #fff; box-shadow: inset 0 0 0 2px var(--ink), 0 3px 6px rgba(20, 23, 43, 0.22); rotate: -2.5deg; }
+.eq-ransom .L5 { font-family: var(--font-anton), sans-serif; background: var(--pink); rotate: 1.5deg; }
+.eq-cp-C .eq-cp-item h3 { font-size: 1.05rem; font-family: var(--font-jetbrains), monospace; font-weight: 700; letter-spacing: 0.02em; }
+
+/* D · carimbos: campo rosa, a função no anel de um carimbo estampado sobre a foto */
+.eq-cp-D { background: var(--pink); }
+.eq-cp-D .eq-marca { background: #fff; }
+.eq-selo { position: absolute; z-index: 3; right: -34px; bottom: -34px; width: clamp(150px, 13vw, 190px); color: var(--rose); rotate: -14deg; opacity: 0.94; pointer-events: none; filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.6)); }
+.eq-cp-item:nth-child(even) .eq-selo { right: auto; left: -34px; rotate: 10deg; color: var(--ink); }
+.eq-selo circle { stroke-width: 8px; }
+.eq-selo circle + circle { stroke-width: 4px; }
+.eq-selo-arc { font: 800 17px var(--font-jetbrains), monospace; letter-spacing: 0.02em; text-transform: uppercase; fill: currentColor; }
+.eq-selo-n { font: 800 52px var(--font-syne), sans-serif; fill: currentColor; }
+
+@media (max-width: 960px) { .eq-cp-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } .eq-cp-item:nth-child(3n + 2) { margin-top: 0; } .eq-cp-item:nth-child(even) { margin-top: clamp(0px, 6vw, 60px); } }
+@media (max-width: 600px) {
+  .eq-cp-lista { grid-template-columns: minmax(0, 1fr); max-width: 340px; margin-inline: auto; }
+  .eq-cp-item:nth-child(even) { margin-top: 0; }
+  .eq-selo { right: -12px; width: 116px; }
+  .eq-cp-item:nth-child(even) .eq-selo { left: -12px; }
+}
+
+/* barra de versões (fora da produção) */
+.eq-sw { position: fixed; z-index: 300; left: 50%; bottom: 92px; translate: -50% 0; display: flex; align-items: center; gap: 4px; max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none; padding: 6px; border-radius: 999px; background: #000; color: #fff; font: 600 0.8rem var(--font-jetbrains), monospace; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+.eq-sw span { padding-inline: 10px; }
+.eq-sw a { display: inline-grid; place-items: center; min-height: 36px; padding-inline: 10px; border-radius: 999px; color: #fff; text-decoration: none; white-space: nowrap; }
+.eq-sw a[aria-current="page"] { background: #fff; color: #000; }
+@media (max-width: 760px) { .eq-sw { bottom: 96px; font-size: 0.72rem; } .eq-sw span { display: none; } }

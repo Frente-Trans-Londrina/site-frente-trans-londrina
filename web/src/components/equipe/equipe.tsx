@@ -11,6 +11,16 @@ import { FaixasPresas, type Faixa } from "@/components/faixas-presas";
 import { Reveal } from "@/components/reveal";
 import { Stickers } from "@/components/stickers";
 import { Words } from "@/components/words";
+import { Anton, Shrikhand, Source_Serif_4 } from "next/font/google";
+
+// PROTÓTIPO: a coordenação tem quatro versões, alternadas por ?v= (barra só fora da produção).
+export type Variante = "A" | "B" | "C" | "D";
+export const VARIANTES: Record<Variante, string> = { A: "Faixas", B: "Colagem", C: "Recortes", D: "Carimbos" };
+
+// fontes do bilhete recortado (as mesmas do título do Início)
+const anton = Anton({ variable: "--font-anton", subsets: ["latin"], weight: "400" });
+const shri = Shrikhand({ variable: "--font-shrikhand", subsets: ["latin"], weight: "400" });
+const serif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"], weight: "800" });
 
 // as listras da bandeira, na ordem, e o vinho fechando (como no "O que fazemos")
 const CORES = [
@@ -54,7 +64,61 @@ function faixa(p: Pessoa, i: number): Faixa {
   };
 }
 
-export function Equipe() {
+// B, C e D: a coordenação em papéis com fita, como as voluntáries, cada uma com sua ousadia
+function Recorte({ texto }: { texto: string }) {
+  return (
+    <span className="eq-ransom" aria-hidden="true">
+      {[...texto.toUpperCase()].map((ch, i) => <span key={i} className={`L L${(i * 5 + texto.length) % 6}`}>{ch}</span>)}
+    </span>
+  );
+}
+
+function Selo({ texto, n }: { texto: string; n: number }) {
+  const id = `eq-arc-${n}`;
+  return (
+    <svg className="eq-selo" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id={id} d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" /></defs>
+      <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" strokeWidth="5" />
+      <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" strokeWidth="2.5" />
+      <text className="eq-selo-arc"><textPath href={`#${id}`} textLength="470" lengthAdjust="spacing">{`${texto} · Frente Trans · `}</textPath></text>
+      <text x="100" y="116" textAnchor="middle" className="eq-selo-n">{String(n).padStart(2, "0")}</text>
+    </svg>
+  );
+}
+
+function CoordPapeis({ v }: { v: Exclude<Variante, "A"> }) {
+  return (
+    <section className={`eq-cp eq-cp-${v} ${v === "C" ? `${anton.variable} ${shri.variable} ${serif.variable}` : ""}`} id="eq-coord" aria-labelledby="eq-cp-h">
+      <div className="in">
+        <div className="eq-vol-cab">
+          <span className="eyebrow">Coordenação</span>
+          <h2 id="eq-cp-h">Quem puxa a <span className="eq-marca">fila.</span></h2>
+        </div>
+        <ul className="eq-cp-lista">
+          {COORDENACAO.map((p, i) => (
+            <li key={p.slug} className="eq-cp-item" style={{ "--r": `${GIRO[i % GIRO.length] * 0.8}deg` } as React.CSSProperties}>
+              {v === "B" ? <span className="eq-eco" aria-hidden="true">{p.nome.split(" ")[0]}</span> : null}
+              <div className="eq-papel">
+                <span className="eq-fita" aria-hidden="true" />
+                <span className="eq-papel-foto">
+                  <Image src={p.foto} alt={`Foto de ${p.nome}`} fill sizes="(max-width: 760px) 86vw, 400px" />
+                </span>
+                {v === "C" ? <Recorte texto={p.nome.split(" ")[0]} /> : null}
+                <h3>{p.nome}</h3>
+                {p.funcao && v !== "D" ? <p className="eq-tarja">{p.funcao}</p> : null}
+                {p.funcao && v === "D" ? <p className="eq-sr">{p.funcao}</p> : null}
+                <Instagram u={p.instagram} />
+                {v === "D" && p.funcao ? <Selo texto={p.funcao} n={i + 1} /> : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Equipe({ v = "A" }: { v?: Variante }) {
   return (
     <>
       <section className="qshero scene eq-hero">
@@ -102,7 +166,7 @@ export function Equipe() {
         </div>
       </section>
 
-      <FaixasPresas id="eq-coord" titulo="Coordenação" faixas={COORDENACAO.map(faixa)} className="eq-faixas" />
+      {v === "A" ? <FaixasPresas id="eq-coord" titulo="Coordenação" faixas={COORDENACAO.map(faixa)} className="eq-faixas" /> : <CoordPapeis v={v} />}
 
       <section className="eq-vol" id="eq-voluntaries" aria-labelledby="eq-vol-h">
         <div className="in">
