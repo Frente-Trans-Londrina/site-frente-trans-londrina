@@ -38,7 +38,7 @@
 .hv-flag.big { width: clamp(52px, 6vw, 84px); font-size: clamp(2.6rem, 4.6vw, 4.2rem); }
 
 /* abertura: cena presa à rolagem (a página "não desce" enquanto a fita dança) */
-.hv-stage { position: relative; height: 340svh; background: var(--blue); }
+.hv-stage { position: relative; height: 380svh; background: var(--cream); } /* creme: as cinco listras da fita aparecem */
 .hv-tela { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; align-items: center; }
 .hv-danca { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .hv-danca path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -108,6 +108,8 @@ html.still .hv-depois > * { transition: none; }
   .hv-fita .o { stroke-width: 26px; } .hv-fita .b { stroke-width: 22px; } .hv-fita .p { stroke-width: 13.2px; } .hv-fita .w { stroke-width: 4.4px; }
   .hv-word { gap: 3px; }
   .hv-flag { width: calc((100vw - 60px - 27px) / 10); font-size: clamp(1.3rem, 6vw, 1.8rem); }
+  .hv-tela .in { padding-inline: 42px 30px; } /* faixa livre à esquerda para a corda descer sem encostar no "T" */
+  .hv-tela .hv-flag { width: calc((100vw - 72px - 27px) / 10); }
   .hv-flag.big { width: 52px; font-size: 2.4rem; }
   .hv-tela h1 { gap: 50px; }
   .hv-danca .o { stroke-width: 28px; } .hv-danca .b { stroke-width: 24px; } .hv-danca .p { stroke-width: 14.4px; } .hv-danca .w { stroke-width: 4.8px; }
