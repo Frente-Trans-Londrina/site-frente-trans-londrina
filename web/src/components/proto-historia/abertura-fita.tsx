@@ -38,7 +38,8 @@ const T_SYM = 0.4, VARAL = 0.5, FIM_VARAL = 0.96, FLOR = 0.18;
 
 // prédio: silhueta (um ou mais polígonos), antenas e faixas de varanda; janelas no intervalo [j0, j1)
 type Predio = { x: number; w: number; formas: P[][]; antenas: [number, number, number][]; varandas: [number, number, number][]; j0: number; j1: number };
-type Camada = { z: number; tinta: "azul" | "rosa"; predios: Predio[] };
+// img: a camada impressa uma vez (retícula, registro, antenas, furos de janelas e varandas), redesenhada só se a paleta muda
+type Camada = { z: number; tinta: "azul" | "rosa"; predios: Predio[]; img?: HTMLCanvasElement; chave?: string; caixa?: [number, number, number, number] };
 type Cena = {
   W: number; H: number; base: number; larg: number; zoom: number; chao: number;
   pts: P[]; acc: number[];
@@ -66,8 +67,6 @@ const rgbDe = (hex: string): RGB => {
   const n = parseInt(h.length === 3 ? [...h].map((ch) => ch + ch).join("") : h.slice(0, 6), 16);
   return Number.isNaN(n) ? [20, 23, 43] : [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 };
-const mistura = (a: RGB, b: RGB, k: number) =>
-  `rgb(${Math.round(lerp(a[0], b[0], k))},${Math.round(lerp(a[1], b[1], k))},${Math.round(lerp(a[2], b[2], k))})`;
 
 // Catmull-Rom centrípeta: curva redonda, "à mão", que passa por todos os pontos sem laçadas falsas
 function spline(c: P[], por = 18): P[] {
@@ -155,12 +154,11 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
   const tela = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const cidade = useRef<HTMLCanvasElement>(null);
-  const logo = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const st = stage.current, el = tela.current, cv = canvas.current, cdv = cidade.current, lg = logo.current;
+    const st = stage.current, el = tela.current, cv = canvas.current, cdv = cidade.current;
     const ctx = cv?.getContext("2d"), cx = cdv?.getContext("2d");
-    if (!st || !el || !cv || !cdv || !lg || !ctx || !cx) return;
+    if (!st || !el || !cv || !cdv || !ctx || !cx) return;
     // texturas geradas uma vez: grão do papel (sobre a cena) e falhas de tinta do carimbo (máscara da logo)
     const textura = (tam: number, pinta: (d: Uint8ClampedArray, i: number, r: number) => void) => {
       const k = document.createElement("canvas"); k.width = k.height = tam;
@@ -170,22 +168,79 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
       return `url(${k.toDataURL()})`;
     };
     el.style.setProperty("--grao", textura(160, (d, i, r) => { const v = r > 0.5 ? 255 : 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = Math.round(Math.abs(r - 0.5) * 2 * 34); }));
-    el.style.setProperty("--falhas", textura(140, (d, i, r) => { d[i] = d[i + 1] = d[i + 2] = 0; d[i + 3] = r < 0.13 ? 0 : 255; }));
+    // a logo real é IMPRESSA uma vez numa imagem (listras da bandeira, falhas de tinta de carimbo, contorno de adesivo e
+    // sombra) e depois só reposicionada. Medido num celular em 07/12: como elemento com filtro e máscara, o Chrome
+    // refazia o filtro a cada quadro do pulso/recuo e a cena caía de ~40 para ~3 quadros/s.
+    const logoPng = new Image();
+    logoPng.src = "/logo-frente-trans-sem-fundo.png";
+    let logoImg: HTMLCanvasElement | null = null, logoChave = "";
+    const imprimirLogo = (K: Cores, u: number) => {
+      const S = dpr * 1.25; // folga para o pulso e o carimbo, que passam um pouco do tamanho
+      const w = Math.ceil(LOGO.w * u * S), h = Math.ceil(LOGO.h * u * S), m = Math.round(40 * u * S); // margem (40 px da logo) para a sombra
+      const tela2 = (ww: number, hh: number) => { const k = document.createElement("canvas"); k.width = ww; k.height = hh; return [k, k.getContext("2d")!] as const; };
+      // listras recortadas pela logo, com falhas de tinta
+      const [lis, gl] = tela2(w, h);
+      [K.azul, K.rosa, "#ffffff", K.rosa, K.azul].forEach((cor, i) => { gl.fillStyle = cor; gl.fillRect(0, (i * h) / 5, w, h / 5 + 1); });
+      gl.globalCompositeOperation = "destination-in"; gl.drawImage(logoPng, 0, 0, w, h);
+      gl.globalCompositeOperation = "destination-out"; gl.fillStyle = "#000";
+      for (let i = 0; i < (w * h) / 90; i++) { const r = 0.6 + Math.random() * 1.1 * S; gl.fillRect(Math.random() * w, Math.random() * h, r, r); }
+      // silhueta em tinta (para o contorno e a sombra)
+      const [sil, gs] = tela2(w, h);
+      gs.fillStyle = K.tinta; gs.fillRect(0, 0, w, h);
+      gs.globalCompositeOperation = "destination-in"; gs.drawImage(logoPng, 0, 0, w, h);
+      const [fin, gf] = tela2(w + 2 * m, h + 2 * m);
+      gf.shadowColor = "rgba(20,23,43,0.35)"; gf.shadowBlur = 24 * S; gf.shadowOffsetY = 18 * S;
+      gf.drawImage(sil, m, m);
+      gf.shadowColor = "transparent";
+      const o = 2 * S;
+      for (const [dx, dy] of [[o, 0], [-o, 0], [0, o], [0, -o]]) gf.drawImage(sil, m + dx, m + dy);
+      gf.drawImage(lis, m, m);
+      logoImg = fin;
+    };
     // retículas: um padrão de pontos por tinta e tom (cache pela cor, que muda com a paleta)
-    const padroes = new Map<string, CanvasPattern>();
-    const reticula = (cor: string, cel: number, raio: number) => {
-      const chave = `${cor}|${cel}|${raio}`;
-      let p = padroes.get(chave);
-      if (!p) {
-        const k = document.createElement("canvas"); k.width = k.height = cel * 2;
-        const g = k.getContext("2d")!;
-        g.fillStyle = cor;
-        // grade a 45° (dois pontos por célula dupla), como na retícula de impressão
-        for (const [a, b] of [[0.5, 0.5], [1.5, 1.5]]) { g.beginPath(); g.arc(a * cel, b * cel, raio, 0, 6.283); g.fill(); }
-        p = cx.createPattern(k, "repeat")!;
-        padroes.set(chave, p);
+    const reticula = (g: CanvasRenderingContext2D, cor: string, cel: number, raio: number) => {
+      const k = document.createElement("canvas"); k.width = k.height = cel * 2;
+      const t = k.getContext("2d")!;
+      t.fillStyle = cor;
+      // grade a 45° (dois pontos por célula dupla), como na retícula de impressão
+      for (const [a, b] of [[0.5, 0.5], [1.5, 1.5]]) { t.beginPath(); t.arc(a * cel, b * cel, raio, 0, 6.283); t.fill(); }
+      return g.createPattern(k, "repeat")!;
+    };
+    // imprime uma camada da cidade uma vez numa imagem: no quadro a quadro, só se cola a imagem e se pintam as janelas
+    // acesas (medido num celular em 07/12: redesenhar a cidade a cada quadro derrubava a cena para ~3 quadros/s)
+    const imprimir = (camada: Camada, ci: number, K: Cores, chao: number) => {
+      const ps = camada.predios;
+      const x0 = Math.min(...ps.map((p) => p.x)) - 8, x1 = Math.max(...ps.map((p) => p.x + p.w)) + 8;
+      const y0 = Math.min(...ps.flatMap((p) => [...p.formas.flat().map((q) => q.y), ...p.antenas.map((a) => a[2])])) - 6;
+      const S = Math.min(dpr * 1.15, 8000 / (x1 - x0));
+      const img = camada.img ?? document.createElement("canvas");
+      img.width = Math.ceil((x1 - x0) * S); img.height = Math.ceil((chao - y0) * S);
+      const g = img.getContext("2d")!;
+      g.setTransform(S, 0, 0, S, -x0 * S, -y0 * S);
+      g.clearRect(x0, y0, x1 - x0, chao - y0);
+      const tinta = camada.tinta === "azul" ? K.azul : K.rosa, outra = camada.tinta === "azul" ? K.rosa : K.azul;
+      const silhuetas = (dx: number, dy: number) => {
+        g.beginPath();
+        for (const p of ps) for (const f of p.formas) { g.moveTo(f[0].x + dx, f[0].y + dy); for (let i = 1; i < f.length; i++) g.lineTo(f[i].x + dx, f[i].y + dy); g.closePath(); }
+      };
+      // desencontro de registro: a outra tinta, chapada e clara, um pouco deslocada por baixo
+      g.globalAlpha = ci ? 0.3 : 0.16; g.fillStyle = outra; silhuetas(ci ? -2.5 : 2, ci ? 1.5 : -1); g.fill();
+      // a tinta da camada em retícula, e uma camada chapada leve por cima para dar corpo
+      g.globalAlpha = 1; g.fillStyle = camada.tinta === "azul" ? reticula(g, tinta, 5, 1.9) : reticula(g, tinta, 6, 1.45); silhuetas(0, 0); g.fill();
+      g.globalAlpha = ci ? 0.32 : 0.14; g.fillStyle = tinta; g.fill();
+      // antenas e caixas d'água: traço fino de tinta
+      g.globalAlpha = 0.9; g.strokeStyle = tinta; g.lineWidth = 1.6; g.beginPath();
+      for (const p of ps) for (const [x, ya, yb] of p.antenas) { g.moveTo(x, ya); g.lineTo(x, yb); }
+      g.stroke();
+      // varandas e janelas: furos de verdade na tinta (o papel por baixo aparece, de noite e de dia)
+      g.globalCompositeOperation = "destination-out"; g.globalAlpha = 0.8; g.fillStyle = "#000";
+      const J = cena!.jan;
+      for (const p of ps) {
+        for (const [x, y, w] of p.varandas) g.fillRect(x, y, w, 2.2);
+        for (let i = p.j0; i < p.j1; i++) g.fillRect(J.x[i], J.y[i], J.w, J.h);
       }
-      return p;
+      g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
+      camada.img = img; camada.caixa = [x0, y0, x1 - x0, chao - y0];
     };
     let cena: Cena | null = null;
     let raf = 0;
@@ -195,7 +250,8 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
 
     const montar = () => {
       const W = el.clientWidth, H = el.clientHeight;
-      dpr = Math.min(2, devicePixelRatio || 1);
+      // no celular, densidade 1,5 basta para traço e retícula (a tela de 2,8 custava quase 4× os pixels)
+      dpr = Math.min(W <= 700 ? 1.5 : 2, devicePixelRatio || 1);
       for (const k of [cv, cdv]) { k.width = Math.round(W * dpr); k.height = Math.round(H * dpr); }
       const deitada = W > H;
       const base = W <= 700 ? 22 : 34; // a largura do azul na fita da linha do tempo
@@ -210,9 +266,6 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
       const c = { x: W * (deitada ? 0.62 : 0.5), y: H * (deitada ? 0.5 : 0.44) };
       const r = LOGO.anel * u;
       // a logo é rasterizada no tamanho final (o filtro de contorno roda uma vez; o pulso só mexe no transform)
-      lg.style.width = `${(LOGO.w * u).toFixed(1)}px`;
-      lg.style.height = `${(LOGO.h * u).toFixed(1)}px`;
-      lg.style.transformOrigin = `${(LOGO.cx * u).toFixed(1)}px ${(LOGO.cy * u).toFixed(1)}px`;
       const Q = (x: number, y: number): P => ({ x: c.x + x * r, y: c.y + y * r });
       const pol = (deg: number, d: number) => Q(Math.cos((deg * Math.PI) / 180) * d, Math.sin((deg * Math.PI) / 180) * d);
       const desl = (p: P, deg: number, d: number) => ({ x: p.x + Math.cos((deg * Math.PI) / 180) * d * r, y: p.y + Math.sin((deg * Math.PI) / 180) * d * r });
@@ -528,8 +581,6 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
       // ---- canvas da cidade (atrás da logo): papel, estrelas, lua, prédios, ondas ----
       cx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cx.clearRect(0, 0, c.W, c.H);
-      // o papel muda de tinta escura para creme no amanhecer: furos (janelas apagadas, varandas) usam a cor do papel
-      const papel = mistura(K.rgb.noite, K.rgb.creme, iris);
       if (vistaCidade > 0.01) {
         // estrelas: pontos mínimos de tinta, sem brilho
         if (escuro > 0.01) {
@@ -563,58 +614,30 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
         const lt = c.lua.width * Zl0;
         cx.drawImage(c.lua, lx0 - lt / 2 + tranco.x * lz, ly0 - lt / 2 + tranco.y * lz, lt, lt);
         cx.globalCompositeOperation = "source-over";
-        // prédios: à noite, tinta clara sobre papel escuro (screen); de dia, tinta sobre papel claro (multiply)
+        // prédios: a camada impressa (cache) colada com a câmera; por cima, só as janelas acesas
         const corJan = [K.creme, K.azul, K.rosa];
+        const chave = `${K.azul}|${K.rosa}|${dpr}`;
         c.camadas.forEach((camada, ci) => {
+          if (camada.chave !== chave || !camada.img) { imprimir(camada, ci, K, c.chao); camada.chave = chave; }
           const Zl = 1 + (Z - 1) * camada.z;
           const lx = c.W / 2 + (cam.x - c.W / 2) * camada.z, ly = c.H / 2 + (cam.y - c.H / 2) * camada.z;
           const tx = c.W / 2 - lx * Zl + tranco.x * camada.z, ty = c.H / 2 - ly * Zl + tranco.y * camada.z;
           cx.setTransform(dpr * Zl, 0, 0, dpr * Zl, dpr * tx, dpr * ty);
-          const tintaCor = camada.tinta === "azul" ? K.azul : K.rosa, outra = camada.tinta === "azul" ? K.rosa : K.azul;
-          const ret = camada.tinta === "azul" ? reticula(tintaCor, 5, 1.9) : reticula(tintaCor, 6, 1.45);
-          const visiveis = camada.predios.filter((p) => (p.x + p.w) * Zl + tx > -20 && p.x * Zl + tx < c.W + 20);
-          const silhuetas = (dx: number, dy: number) => {
-            cx.beginPath();
-            for (const p of visiveis) for (const f of p.formas) { cx.moveTo(f[0].x + dx, f[0].y + dy); for (let i = 1; i < f.length; i++) cx.lineTo(f[i].x + dx, f[i].y + dy); cx.closePath(); }
-          };
-          for (const [modo, a] of [["screen", escuro], ["multiply", iris]] as const) {
-            if (a <= 0.01) continue;
-            cx.globalCompositeOperation = modo;
-            // desencontro de registro: a outra tinta, chapada e clara, sai um pouco deslocada por baixo
-            cx.globalAlpha = a * vistaCidade * (ci ? 0.3 : 0.16);
-            cx.fillStyle = outra;
-            silhuetas(ci ? -2.5 : 2, ci ? 1.5 : -1);
-            cx.fill();
-            // a tinta da camada em retícula, e uma camada chapada leve por cima para dar corpo
-            cx.globalAlpha = a * vistaCidade;
-            cx.fillStyle = ret;
-            silhuetas(0, 0);
-            cx.fill();
-            cx.globalAlpha = a * vistaCidade * (ci ? 0.32 : 0.14);
-            cx.fillStyle = tintaCor;
-            cx.fill();
-            // antenas e caixas d'água: traço fino de tinta
-            cx.globalAlpha = a * vistaCidade * 0.9;
-            cx.strokeStyle = tintaCor;
-            cx.lineWidth = 1.6;
-            cx.beginPath();
-            for (const p of visiveis) for (const [x, y0, y1] of p.antenas) { cx.moveTo(x, y0); cx.lineTo(x, y1); }
-            cx.stroke();
-          }
-          cx.globalCompositeOperation = "source-over";
-          // varandas e janelas apagadas: furos na tinta (a cor do papel)
-          cx.globalAlpha = 0.78 * vistaCidade;
-          cx.fillStyle = papel;
-          for (const p of visiveis) for (const [x, y, w] of p.varandas) cx.fillRect(x, y, w, 2.2);
-          for (const p of visiveis) for (let i = p.j0; i < p.j1; i++) if (J.luz[i] < 0.05 || escuro <= 0.01) cx.fillRect(J.x[i], J.y[i], J.w, J.h);
-          // janelas acesas: tinta chapada (creme, azul ou rosa)
-          if (escuro > 0.01) {
-            for (const p of visiveis) for (let i = p.j0; i < p.j1; i++) {
-              const l = Math.min(1, J.luz[i]);
-              if (l < 0.05) continue;
-              cx.globalAlpha = l * escuro * vistaCidade;
-              cx.fillStyle = corJan[J.cor[i]];
-              cx.fillRect(J.x[i], J.y[i], J.w, J.h);
+          const [bx0, by0, bw, bh] = camada.caixa!;
+          cx.globalAlpha = vistaCidade;
+          cx.drawImage(camada.img!, bx0, by0, bw, bh);
+          if (escuro <= 0.01) return;
+          for (let cor = 0; cor < 3; cor++) {
+            cx.fillStyle = corJan[cor];
+            for (const p of camada.predios) {
+              if (p.j1 === p.j0 || (p.x + p.w) * Zl + tx < -20 || p.x * Zl + tx > c.W + 20) continue;
+              for (let i = p.j0; i < p.j1; i++) {
+                if (J.cor[i] !== cor) continue;
+                const l = Math.min(1, J.luz[i]);
+                if (l < 0.05) continue;
+                cx.globalAlpha = l * escuro * vistaCidade;
+                cx.fillRect(J.x[i], J.y[i], J.w, J.h);
+              }
             }
           }
         });
@@ -628,7 +651,7 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
             cx.globalAlpha = a;
             cx.strokeStyle = tom;
             cx.lineWidth = c.base * lw;
-            cx.setLineDash([0.1, c.base * lw * 1.9]);
+            cx.setLineDash([0.1, c.base * lw * (c.W <= 700 ? 3.4 : 1.9)]); // no celular, menos pontos por anel
             cx.beginPath(); cx.arc(c.centro.x, c.centro.y, Math.max(1, o.raio + dr * c.r), 0, 6.283); cx.stroke();
           }
         }
@@ -636,10 +659,33 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
         cx.globalAlpha = 1;
       }
 
+      // ---- a logo: cai como carimbo (chega grande e inclinada, bate e assenta em 0,2 s), pulsa, recua e some.
+      // Desenhada no canvas da fita, por baixo dela ----
+      const pulsos = sc < 0 ? 0 : pulso(sc, C.pulso1, 0.08) + pulso(sc, C.pulso2, 0.13);
+      surgeS += ((sc < 0 || parado ? 0 : fase(sc, C.logo, C.logo + 0.2)) - surgeS) * (sc >= 0 || parado ? 1 : passo);
+      const surge = surgeS, bate = (1 - surge) ** 2;
+      if (!parado && sc >= C.logo + 0.2 && scAnt < C.logo + 0.2) tranco.vy += 1.6 * c.r; // a batida do carimbo
+      const recua = solta ? suave(fase(hC, c.Lsym + 1, c.Lsym + (c.Lvar - c.Lsym) * 0.85)) : 0;
+      const opLogo = parado ? 0 : Math.min(1, surge * 5) * (1 - recua);
+
       // ---- a fita ----
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, c.W, c.H);
       projeta(ctx, dpr);
+      if (opLogo > 0.005) {
+        const ch = `${K.azul}|${K.rosa}|${K.tinta}|${c.u}|${dpr}`;
+        if (logoChave !== ch && logoPng.complete && logoPng.naturalWidth) { imprimirLogo(K, c.u); logoChave = ch; }
+        if (logoImg) {
+          const e = (1 + 0.45 * bate + pulsos) * (1 - 0.35 * recua), m = 40;
+          ctx.save();
+          ctx.translate(c.centro.x, c.centro.y - recua * c.r * 0.8);
+          ctx.rotate((-9 * bate * Math.PI) / 180);
+          ctx.scale(e, e);
+          ctx.globalAlpha = opLogo;
+          ctx.drawImage(logoImg, -(LOGO.cx + m) * c.u, -(LOGO.cy + m) * c.u, (LOGO.w + 2 * m) * c.u, (LOGO.h + 2 * m) * c.u);
+          ctx.restore();
+        }
+      }
       someS += ((sc < 0 ? 1 : 1 - suave(fase(sc, C.logo, C.logo + 0.35))) - someS) * (sc >= 0 ? 1 : passo); // o traço do símbolo vira a logo
       const some = someS;
       const grupos: [number, number, number][] = [
@@ -677,7 +723,6 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
       ctx.globalAlpha = 1;
 
       // ---- clímax: clarão, faixas, fogos ----
-      const pulsos = sc < 0 ? 0 : pulso(sc, C.pulso1, 0.08) + pulso(sc, C.pulso2, 0.13);
       if (sc >= 0 && !parado) {
         // explosão de retícula (no lugar de um clarão de luz): anéis de pontos que nascem do centro e afinam ao abrir
         for (const [em, dur, alcance, tom] of [[0, 0.55, 2.8, K.creme], [C.pulso2, 0.6, 4.2, K.rosa]] as const) {
@@ -685,9 +730,10 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
           if (k <= 0 || k >= 1) continue;
           const R0 = saida(k) * alcance * c.r, cel = Math.max(9, c.r / 10);
           ctx.fillStyle = tom;
-          for (let anel = 1; anel <= 9; anel++) {
-            const rr = (R0 * anel) / 9, n = Math.max(6, Math.round((6.283 * rr) / cel));
-            const pt = cel * 0.42 * (1 - anel / 10) * (1 - k);
+          const aneis = c.W <= 700 ? 5 : 9; // menos pontos no celular
+          for (let anel = 1; anel <= aneis; anel++) {
+            const rr = (R0 * anel) / aneis, n = Math.max(6, Math.round((6.283 * rr) / (c.W <= 700 ? cel * 1.6 : cel)));
+            const pt = cel * 0.42 * (1 - anel / (aneis + 1)) * (1 - k);
             if (pt < 0.4) continue;
             ctx.beginPath();
             for (let q = 0; q < n; q++) { const ang = (q / n) * 6.283 + anel * 0.37; ctx.moveTo(c.centro.x + Math.cos(ang) * rr + pt, c.centro.y + Math.sin(ang) * rr); ctx.arc(c.centro.x + Math.cos(ang) * rr, c.centro.y + Math.sin(ang) * rr, pt, 0, 6.283); }
@@ -760,20 +806,6 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
         }
       }
 
-      // logo real (DOM, máscara listrada com falhas de tinta): cai como carimbo — chega grande e inclinada, bate e
-      // assenta em 0,2 s —, pulsa, depois recua e some
-      surgeS += ((sc < 0 || parado ? 0 : fase(sc, C.logo, C.logo + 0.2)) - surgeS) * (sc >= 0 || parado ? 1 : passo);
-      const surge = surgeS, bate = (1 - surge) ** 2;
-      if (!parado && sc >= C.logo + 0.2 && scAnt < C.logo + 0.2) tranco.vy += 1.6 * c.r; // a batida do carimbo
-      const recua = solta ? suave(fase(hC, c.Lsym + 1, c.Lsym + (c.Lvar - c.Lsym) * 0.85)) : 0;
-      const op = Math.min(1, surge * 5) * (1 - recua);
-      lg.style.opacity = op.toFixed(3);
-      lg.style.visibility = op > 0.005 ? "visible" : "hidden";
-      if (op > 0.005) {
-        const e = Z * (1 + 0.45 * bate + pulsos) * (1 - 0.35 * recua);
-        const px = c.centro.x * Z + ox, py = c.centro.y * Z + oy - recua * c.r * 0.8 * Z;
-        lg.style.transform = `translate(${(px - LOGO.cx * c.u).toFixed(1)}px, ${(py - LOGO.cy * c.u).toFixed(1)}px) scale(${e.toFixed(4)}) rotate(${(-9 * bate).toFixed(2)}deg)`;
-      }
 
       flags.forEach((f, j) => f.classList.toggle("on", head >= c.pinos[j] - 2));
       el.classList.toggle("fim", head >= c.Ltot - 4 || parado);
@@ -799,7 +831,6 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
       <div ref={tela} className="hv-tela">
         <div className="hv-luz" aria-hidden="true" />
         <canvas ref={cidade} className="hv-cidade" aria-hidden="true" />
-        <div ref={logo} className="hv-logo" aria-hidden="true"><b><i /></b></div>
         <canvas ref={canvas} className="hv-danca" aria-hidden="true" />
         <div className="hv-grao" aria-hidden="true" />
         {children}
