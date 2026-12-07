@@ -153,12 +153,14 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
   const stage = useRef<HTMLElement>(null);
   const tela = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const cidade = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const st = stage.current, el = tela.current, cv = canvas.current, cdv = cidade.current;
-    const ctx = cv?.getContext("2d"), cx = cdv?.getContext("2d");
-    if (!st || !el || !cv || !cdv || !ctx || !cx) return;
+    // UM canvas opaco desenha a cena inteira (papel, íris, céu, cidade, logo, fita). Medido num celular em 07/12: cinco
+    // camadas de tela cheia empilhadas (fundo, luz, cidade, fita, grão) limitavam a ~30 quadros/s; opaco, o navegador
+    // nem pinta o que está por baixo.
+    const st = stage.current, el = tela.current, cv = canvas.current;
+    const ctx = cv?.getContext("2d", { alpha: false }), cx = ctx;
+    if (!st || !el || !cv || !ctx || !cx) return;
     // texturas geradas uma vez: grão do papel (sobre a cena) e falhas de tinta do carimbo (máscara da logo)
     const textura = (tam: number, pinta: (d: Uint8ClampedArray, i: number, r: number) => void) => {
       const k = document.createElement("canvas"); k.width = k.height = tam;
@@ -252,7 +254,7 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
       const W = el.clientWidth, H = el.clientHeight;
       // no celular, densidade 1,5 basta para traço e retícula (a tela de 2,8 custava quase 4× os pixels)
       dpr = Math.min(W <= 700 ? 1.5 : 2, devicePixelRatio || 1);
-      for (const k of [cv, cdv]) { k.width = Math.round(W * dpr); k.height = Math.round(H * dpr); }
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       const deitada = W > H;
       const base = W <= 700 ? 22 : 34; // a largura do azul na fita da linha do tempo
       const R = el.getBoundingClientRect();
@@ -578,9 +580,16 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
         J.luz[i] = Math.max(J.piso[i], J.luz[i] - dt * 0.9);
       }
 
-      // ---- canvas da cidade (atrás da logo): papel, estrelas, lua, prédios, ondas ----
+      // ---- o papel: tinta escura; no amanhecer, o creme abre em íris a partir do centro do símbolo ----
       cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cx.clearRect(0, 0, c.W, c.H);
+      cx.globalAlpha = 1;
+      cx.fillStyle = K.noite;
+      cx.fillRect(0, 0, c.W, c.H);
+      const raioLuz = parado ? diag * 2 : iris * diag * 1.05 * Z;
+      if (raioLuz > 0.5) {
+        cx.fillStyle = K.creme;
+        cx.beginPath(); cx.arc(c.centro.x * Z + ox, c.centro.y * Z + oy, raioLuz, 0, 6.283); cx.fill();
+      }
       if (vistaCidade > 0.01) {
         // estrelas: pontos mínimos de tinta, sem brilho
         if (escuro > 0.01) {
@@ -668,9 +677,7 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
       const recua = solta ? suave(fase(hC, c.Lsym + 1, c.Lsym + (c.Lvar - c.Lsym) * 0.85)) : 0;
       const opLogo = parado ? 0 : Math.min(1, surge * 5) * (1 - recua);
 
-      // ---- a fita ----
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, c.W, c.H);
+      // ---- a fita (no mesmo canvas, por cima da cidade) ----
       projeta(ctx, dpr);
       if (opLogo > 0.005) {
         const ch = `${K.azul}|${K.rosa}|${K.tinta}|${c.u}|${dpr}`;
@@ -811,9 +818,6 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
       el.classList.toggle("fim", head >= c.Ltot - 4 || parado);
       // o texto de apoio (anos, subtítulo, frase) entra quando a última letra é presa, não no último milímetro da corda
       el.classList.toggle("texto", parado || head >= Math.max(...c.pinos) + 60);
-      el.style.setProperty("--luz", `${(parado ? diag * 2 : iris * diag * 1.05 * Z).toFixed(1)}px`);
-      el.style.setProperty("--luz-x", `${(c.centro.x * Z + ox).toFixed(1)}px`);
-      el.style.setProperty("--luz-y", `${(c.centro.y * Z + oy).toFixed(1)}px`);
     };
 
     montar();
@@ -829,8 +833,6 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
   return (
     <section ref={stage} className="hv-stage">
       <div ref={tela} className="hv-tela">
-        <div className="hv-luz" aria-hidden="true" />
-        <canvas ref={cidade} className="hv-cidade" aria-hidden="true" />
         <canvas ref={canvas} className="hv-danca" aria-hidden="true" />
         <div className="hv-grao" aria-hidden="true" />
         {children}

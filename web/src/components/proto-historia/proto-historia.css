@@ -44,12 +44,12 @@ html:has(.hh[data-paleta="B"]), html:has(.hh[data-paleta="C"]) { --ink: #412126;
 /* abertura: cena presa à rolagem (a página "não desce" enquanto a fita dança) */
 .hv-stage { position: relative; z-index: 2; height: 300svh; background: var(--noite); } /* por cima do começo da fita da linha do tempo */ /* começa escura: a fita brilha */
 /* a luz creme nasce do miolo do símbolo e se abre em íris até cobrir a tela */
-.hv-luz { position: absolute; z-index: 0; inset: 0; background: var(--cream); clip-path: circle(var(--luz, 0px) at var(--luz-x, 50%) var(--luz-y, 50%)); }
-html.still .hv-luz { clip-path: none; }
 .hv-tela { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; align-items: center; }
-.hv-danca, .hv-cidade { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hv-danca { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 /* grão do papel de impressão sobre a cena (textura gerada uma vez pelo script em --grao) */
 .hv-grao { position: absolute; z-index: 1; inset: 0; pointer-events: none; background: var(--grao, none) 0 0 / 160px 160px; opacity: 0.5; } /* sem modo de mistura: no celular ele recompunha a tela inteira a cada quadro */
+/* no celular, o grão sai: seria mais uma camada de tela cheia sobre a cena (medido em 07/12) */
+@media (hover: none), (max-width: 700px) { .hv-grao { display: none; } }
 /* a logo real no clímax: pintada com as listras da bandeira pela máscara, como no rodapé. Posição e escala vêm do script. */
 /* a logo do clímax é impressa uma vez e desenhada no canvas da fita (ver abertura-fita.tsx) */
 .hv-hero-in { display: grid; gap: 22px; justify-items: start; padding-top: 72px; }
