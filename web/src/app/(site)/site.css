@@ -515,7 +515,7 @@ html.still .irow::before, html.still .irow .go { transition: none; }
 }
 
 /* ===== Quem somos · O que fazemos: as frentes como faixas da bandeira (sanfona presa à rolagem) ===== */
-.fx { position: relative; height: 420svh; background: var(--ink); }
+.fx { position: relative; height: calc(var(--n, 4) * 105svh); background: var(--ink); }
 .fx-pin { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; padding-top: 74px; }
 .fx-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px max(20px, 4vw); color: #fff6ef; }
 .fx-top h2 { font: 700 clamp(1.1rem, 1.6vw, 1.45rem)/1 var(--font-syne), sans-serif; letter-spacing: -0.01em; }
