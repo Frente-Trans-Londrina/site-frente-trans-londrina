@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageFx } from "@/components/page-fx";
 import { Phi } from "@/components/placeholders";
 import { ACADEMICO, CANAIS, INTRO, MIDIA, REGISTROS, REGISTROS_INTRO, type Item } from "@/content/links";
+import { comSigla } from "@/components/sigla";
 import { Words } from "@/components/words";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ function Entries({ items }: { items: Item[] }) {
               <b>{it.source}</b> · {it.date}
               {it.kind ? ` · ${it.kind}` : ""}
             </span>
-            <span className="ttl">{it.title}</span>
+            <span className="ttl">{comSigla(it.title)}</span>
             {it.note ? <span className="note-l">{it.note}</span> : null}
           </a>
         </li>

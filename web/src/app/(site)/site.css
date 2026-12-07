@@ -671,3 +671,11 @@ html.still .fx-band, html.still .fx-band * { transition: none; }
   @keyframes sc-left { from { translate: -40% 0; } to { translate: 0 0; } }
   @keyframes sc-right { from { translate: 40% 0; } to { translate: 0 0; } }
 }
+
+/* Sigla LGBT: sublinhado fino com as seis cores do arco-íris (a letra mantém a cor do texto).
+   Com movimento ligado, o traço se desenha uma vez quando a frase entra na tela. */
+.lgbt { background: linear-gradient(90deg, #e40303 0 16.66%, #ff8c00 0 33.33%, #ffed00 0 50%, #008026 0 66.66%, #24408e 0 83.33%, #732982 0) left bottom / 100% 0.16em no-repeat; padding-bottom: 0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@supports (animation-timeline: view()) {
+  html:not(.still) .lgbt { animation: lgbt-draw linear both; animation-timeline: view(); animation-range: entry 40% cover 35%; }
+  @keyframes lgbt-draw { from { background-size: 0% 0.16em; } }
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageFx } from "@/components/page-fx";
 import { Reveal } from "@/components/reveal";
 import { MARCOS } from "@/content/historia";
+import { comSigla } from "@/components/sigla";
 import { Words } from "@/components/words";
 
 export const metadata: Metadata = {
@@ -32,7 +33,7 @@ export default function Historia() {
                   <div className="body">
                     <span className="meta">{m.quando ? `${m.quando} de ${m.ano}`.replace(/ de \d{4} de \d{4}/, ` de ${m.ano}`) : m.ano}</span>
                     <h3>{m.titulo}</h3>
-                    {m.texto ? <p>{m.texto}</p> : null}
+                    {m.texto ? <p>{comSigla(m.texto)}</p> : null}
                     {m.fonte ? (
                       <a className="src" href={m.fonte.url} target="_blank" rel="noopener noreferrer">
                         Fonte: {m.fonte.label} <span aria-hidden="true">↗</span>

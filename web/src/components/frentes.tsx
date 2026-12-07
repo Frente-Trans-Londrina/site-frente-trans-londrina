@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AREAS } from "@/content/home";
+import { comSigla } from "@/components/sigla";
 import { isStill, MOTION_EVENT } from "@/lib/motion";
 
 // "O que fazemos": as quatro frentes são as faixas da bandeira, empilhadas. A seção fica presa
@@ -88,7 +89,7 @@ export function Frentes() {
                 <p className="fx-peek" aria-hidden="true">{a.titulo}</p>
                 <div className="fx-body" id={`faixa-${i}-txt`}>
                   <p className="fx-title">{a.titulo}</p>
-                  <p className="fx-res">{a.resultado}</p>
+                  <p className="fx-res">{comSigla(a.resultado)}</p>
                   <Link className="fx-go" href={a.href}>
                     Ver o projeto <span aria-hidden="true">→</span>
                   </Link>

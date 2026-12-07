@@ -158,7 +158,7 @@ export default function Projetos() {
         </p>
         <p>
           A reivindicação vem sendo conduzida pelo coletivo desde novembro de 2024, quando foi apresentada na II
-          Conferência Municipal dos Direitos das Pessoas LGBTQIAPN+ de Londrina. Desde então, a Frente Trans tem
+          Conferência Municipal dos Direitos das Pessoas <span className="lgbt">LGBTQIAPN+</span> de Londrina. Desde então, a Frente Trans tem
           articulado estudantes, docentes, servidores, movimentos sociais e setores da administração universitária em
           torno da proposta.
         </p>
@@ -187,7 +187,7 @@ export default function Projetos() {
           No âmbito estadual, a organização foi eleita para compor, no biênio 2026–2028, o Comitê Intersetorial de
           Acompanhamento da Política de Promoção e Defesa dos Direitos de Lésbicas, Gays, Bissexuais, Travestis,
           Transexuais, Intersexuais e outras orientações sexuais, identidades e expressões de gênero do Estado do
-          Paraná (Comitê LGBTI+ PR).
+          Paraná (Comitê <span className="lgbt">LGBTI+</span> PR).
         </p>
         <p>
           A participação nesses espaços permite que as demandas da população trans sejam incorporadas aos processos de
@@ -196,7 +196,7 @@ export default function Projetos() {
         </p>
         <p>
           A Frente Trans mantém, ainda, relações de cooperação com outras organizações e iniciativas locais, como a ONG
-          DOCE, responsável pela realização da Parada LGBTI+ de Londrina, e o Front043, reconhecendo a importância da
+          DOCE, responsável pela realização da Parada <span className="lgbt">LGBTI+</span> de Londrina, e o Front043, reconhecendo a importância da
           atuação articulada entre movimentos sociais, coletivos e agentes culturais.
         </p>
       </Proj>

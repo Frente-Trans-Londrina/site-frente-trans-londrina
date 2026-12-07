@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Frentes } from "@/components/frentes";
 import { Reveal } from "@/components/reveal";
+import { comSigla } from "@/components/sigla";
 import { Stickers } from "@/components/stickers";
 import { Words } from "@/components/words";
 import { ASSENTOS, PARCEIROS, VEICULOS } from "@/content/home";
@@ -90,7 +91,7 @@ export default function QuemSomos() {
                 <p className="qv-place" aria-hidden="true">{a.esfera === "Municipal" ? "Londrina" : "Paraná"}</p>
                 <div className="qv-info">
                   <p className="qv-tag">{a.esfera}</p>
-                  <h3>{a.nome}</h3>
+                  <h3>{comSigla(a.nome)}</h3>
                   <p>{a.detalhe}</p>
                   <a href={a.fonte.url} target="_blank" rel="noopener noreferrer">
                     Fonte oficial: {a.fonte.label} <span aria-hidden="true">↗</span>
