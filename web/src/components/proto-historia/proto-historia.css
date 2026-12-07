@@ -1,5 +1,9 @@
 /* PROTÓTIPO: História "varal na fita" (prefixo hv). As variantes A/B/C estão na branch proto/historia-variantes. */
-.hh { --cream: #fff7f0; overflow-x: clip; color: var(--ink); }
+.hh { --cream: #fff7f0; --noite: #14172b; overflow-x: clip; color: var(--ink); }
+/* paletas (as mesmas do Início): A atual (marinho), B Luca (vinho + acentos), C Luca intensa (rosa forte) */
+html:has(.hh[data-paleta="B"]), html:has(.hh[data-paleta="C"]) { --ink: #412126; --fg: #412126; }
+.hh[data-paleta="B"] { --ink: #412126; --noite: #24101a; --pink: #f5a8b8; --blue: #5bcefa; }
+.hh[data-paleta="C"] { --ink: #412126; --noite: #2b1219; --pink: #e66f85; --blue: #5bcefa; }
 .hh .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hh h1 { font: 800 clamp(2.6rem, 6.4vw, 5.6rem)/0.95 var(--font-syne), sans-serif; letter-spacing: -0.035em; max-width: 14ch; }
 .hh h3 { font: 700 clamp(1.2rem, 1.8vw, 1.5rem)/1.18 var(--font-syne), sans-serif; letter-spacing: -0.015em; }
@@ -38,14 +42,27 @@
 .hv-flag.big { width: clamp(52px, 6vw, 84px); font-size: clamp(2.6rem, 4.6vw, 4.2rem); }
 
 /* abertura: cena presa à rolagem (a página "não desce" enquanto a fita dança) */
-.hv-stage { position: relative; height: 380svh; background: var(--ink); } /* começa escura: a fita brilha */
+.hv-stage { position: relative; z-index: 2; height: 380svh; background: var(--noite); } /* por cima do começo da fita da linha do tempo */ /* começa escura: a fita brilha */
 /* a luz creme nasce do miolo do símbolo e se abre em íris até cobrir a tela */
 .hv-luz { position: absolute; z-index: 0; inset: 0; background: var(--cream); clip-path: circle(var(--luz, 0px) at var(--luz-x, 50%) var(--luz-y, 50%)); }
-.hv-tela .hv-hint { color: var(--cream); }
 html.still .hv-luz { clip-path: none; }
 .hv-tela { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; align-items: center; }
-.hv-danca, .hv-fumaca { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hv-fumaca { opacity: 0.9; }
+.hv-danca, .hv-cidade { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* grão do papel de impressão sobre a cena (textura gerada uma vez pelo script em --grao) */
+.hv-grao { position: absolute; z-index: 1; inset: 0; pointer-events: none; background: var(--grao, none) 0 0 / 160px 160px; mix-blend-mode: overlay; opacity: 0.7; }
+/* a logo real no clímax: pintada com as listras da bandeira pela máscara, como no rodapé. Posição e escala vêm do script. */
+.hv-logo { position: absolute; z-index: 1; left: 0; top: 0; pointer-events: none; opacity: 0; visibility: hidden; will-change: transform, opacity; }
+/* contorno de adesivo em tinta: no creme, a listra branca continua com borda (filtro num filho estático: rasterizado uma vez) */
+.hv-logo b { display: block; width: 100%; height: 100%;
+  filter: drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink)) drop-shadow(0 18px 24px rgba(20, 23, 43, 0.35)); }
+.hv-logo i { display: block; width: 100%; height: 100%;
+  background: linear-gradient(var(--blue) 0 20%, var(--pink) 20% 40%, #fff 40% 60%, var(--pink) 60% 80%, var(--blue) 80%);
+  -webkit-mask: url(/logo-frente-trans-sem-fundo.png) center / contain no-repeat; mask: url(/logo-frente-trans-sem-fundo.png) center / contain no-repeat; }
+/* carimbo: a tinta falha em pontinhos (máscara de falhas em --falhas, cruzada com a da logo) */
+@supports (mask-composite: intersect) {
+  .hv-logo i { mask: url(/logo-frente-trans-sem-fundo.png) center / contain no-repeat, var(--falhas, linear-gradient(#000, #000)) 0 0 / 140px 140px; mask-composite: intersect; }
+}
+html.still .hv-logo { display: none; }
 .hv-hero-in { display: grid; gap: 22px; justify-items: start; padding-top: 72px; }
 .hv-tela h1 { max-width: none; display: grid; gap: clamp(56px, 6.4vw, 84px); font-size: inherit; }
 .hv-word { display: flex; gap: clamp(6px, 1vw, 14px); }
@@ -56,10 +73,14 @@ html.still .hv-luz { clip-path: none; }
 .hv-idx a { font: 800 1.1rem var(--font-syne), sans-serif; color: var(--ink); background: var(--cream); padding: 10px 18px; min-height: 44px; text-decoration: none; rotate: -1.5deg; box-shadow: 0 6px 10px -6px rgba(20, 23, 43, 0.5); transition: rotate 200ms var(--ease); }
 .hv-idx a:nth-child(even) { rotate: 1.5deg; background: var(--pink); }
 .hv-idx a:hover { rotate: 0deg; }
-.hv-hint { position: absolute; z-index: 2; left: max(24px, 20vw); bottom: 16vh; max-width: 14ch; text-align: left; display: grid; justify-items: start; gap: 4px; font: 700 clamp(1.8rem, 3vw, 2.4rem)/1 var(--font-caveat), cursive; color: var(--ink); transition: opacity 400ms, translate 400ms var(--ease); }
-.hv-hint span { font-family: var(--font-syne), sans-serif; font-size: 1.4rem; animation: hv-bob 1.6s ease-in-out infinite; }
-@keyframes hv-bob { 50% { translate: 0 8px; } }
-@media (max-width: 700px) { .hv-hint { bottom: auto; top: 50svh; left: 24px; } }
+/* "role": rótulo de papel (como as etiquetas do site), opaco e fora do caminho da dança, para ser lido de cara */
+.hv-hint { position: absolute; z-index: 3; left: max(24px, 7vw); bottom: 13svh; display: inline-flex; align-items: center; gap: 12px; margin: 0;
+  padding: 12px 18px 12px 20px; background: var(--cream); color: var(--ink); rotate: -2deg;
+  font: 800 clamp(1rem, 1.25vw, 1.15rem)/1.2 var(--font-syne), sans-serif; letter-spacing: -0.01em;
+  box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.55); transition: opacity 400ms, translate 400ms var(--ease); }
+.hv-hint svg { width: 14px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: hv-bob 1.6s ease-in-out infinite; }
+@keyframes hv-bob { 50% { translate: 0 4px; } }
+@media (max-width: 700px) { .hv-hint { top: 18svh; bottom: auto; left: 20px; max-width: calc(100vw - 40px); } }
 .hv-tela[data-t="on"] .hv-hint, .hv-tela.fim .hv-hint { opacity: 0; translate: 0 20px; pointer-events: none; }
 
 /* letras: escondidas até a fita passar pelo prendedor; aí chegam com mola e balançam até parar */
@@ -101,8 +122,12 @@ html.still .hv-depois > * { transition: none; }
 .hv-card p:not(.hh-when) { color: #2a2f4d; }
 .hv-card .hh-src { text-decoration-color: #b3294f; }
 
-.hv-coda { background: var(--ink); padding-block: 90px 70px; }
-.hv-note { position: relative; display: inline-block; margin-left: 30%; padding: 18px 24px 12px; background: var(--pink); color: var(--ink); font: 700 clamp(1.9rem, 3.4vw, 2.8rem)/1 var(--font-caveat), cursive; rotate: -4deg; transform-origin: 50% -20px; box-shadow: 0 18px 24px -16px rgba(0, 0, 0, 0.6); }
+.hv-coda { background: var(--ink); padding-block: clamp(110px, 12vw, 170px) clamp(150px, 16vw, 230px); }
+/* a assinatura: escrita à mão, revelada da esquerda para a direita junto com a ponta da fita (--rev, 0 a 1) */
+.hv-assinatura { position: relative; z-index: 2; display: inline-block; max-width: 13ch; margin-left: clamp(0px, 8vw, 140px); color: var(--cream);
+  font: 700 clamp(3.2rem, 8.4vw, 7.6rem)/0.92 var(--font-caveat), cursive; rotate: -3deg;
+  clip-path: inset(-30% calc((1 - var(--rev, 1)) * 100%) -30% -10%); }
+.hv-assinatura span { display: block; color: var(--pink); margin-left: 0.6em; }
 
 @media (max-width: 700px) {
   .hv .in { padding-inline: 30px; }
@@ -115,12 +140,22 @@ html.still .hv-depois > * { transition: none; }
   .hv-tela h1 { gap: 50px; }
   .hv-line { gap: 96px; }
   .hv-card { flex-basis: 100%; max-width: none; }
-  .hv-note { margin-left: 20%; }
 }
-@supports (animation-timeline: view()) {
-  html:not(.still) .hv-card, html:not(.still) .hv-flag.big { animation: hv-swing linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+/* linha do tempo: algarismos e cartões esperam a fita chegar ao prendedor e então caem presos e balançam até parar
+   (o mesmo gesto das letras do título). Só com o movimento ligado e o script ativo ([data-viva]); senão, visíveis. */
+.hv[data-viva] .hv-row .hv-flag, .hv[data-viva] .hv-row .hv-card { opacity: 0; translate: 0 -60px; rotate: -24deg; }
+.hv[data-viva] .hv-row .hv-flag.on { opacity: 1; translate: 0 0; rotate: var(--r); animation: hv-prende 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hv[data-viva] .hv-row .hv-card.on { opacity: 1; translate: 0 0; rotate: var(--r); animation: hv-cartao 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+/* foco pelo teclado num cartão que a fita ainda não alcançou: aparece na hora */
+.hv[data-viva] .hv-row .hv-card:focus-within { opacity: 1; translate: 0 0; rotate: var(--r); }
+/* cartão: tem texto, então balança menos e assenta antes (leitura e sensibilidade a movimento) */
+@keyframes hv-cartao {
+  0% { translate: 0 -60px; rotate: -14deg; opacity: 0; }
+  30% { translate: 0 6px; rotate: 7deg; opacity: 1; }
+  55% { translate: 0 -2px; rotate: -3deg; }
+  78% { rotate: 1.2deg; translate: 0 0; }
+  100% { rotate: var(--r); }
 }
-@keyframes hv-swing { from { rotate: calc(var(--r) * 5 + 6deg); } to { rotate: var(--r); } }
 
 /* barra do protótipo (só em dev) */
 .proto-sw { position: fixed; z-index: 300; top: 84px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; background: #000; color: #fff; font: 600 0.82rem var(--font-jetbrains), monospace; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }

@@ -1,5 +1,5 @@
 "use client";
-// PROTÓTIPO: barra para alternar a paleta do Início por ?paleta=. Só em desenvolvimento.
+// PROTÓTIPO: barra para alternar a paleta por ?paleta= (Início e História). Só em desenvolvimento.
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
@@ -25,7 +25,7 @@ export function PaletaSwitcher({ atual }: { atual: string }) {
   });
   if (process.env.NODE_ENV === "production") return null;
   return (
-    <div className="proto-sw" role="toolbar" aria-label="Protótipo: paletas do Início">
+    <div className="proto-sw" role="toolbar" aria-label="Protótipo: paletas">
       <button type="button" onClick={() => ir(-1)} aria-label="Paleta anterior">←</button>
       <span>{PALETAS[idx].k} · {PALETAS[idx].nome}</span>
       <button type="button" onClick={() => ir(1)} aria-label="Próxima paleta">→</button>

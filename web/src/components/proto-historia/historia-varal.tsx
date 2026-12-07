@@ -9,6 +9,8 @@ import { FitaVaral } from "./fita-varal";
 
 const TITULO = `Nossa trajetória, de ${PRIMEIRO} a ${ULTIMO}.`;
 const LEAD = "Marcos da atuação da Frente, cada um com a fonte pública para conferir.";
+// Frase de fechamento (escrita à mão pela fita). Sem afirmar fato; linguagem neutra.
+const FRASE = ["A gente segue.", "A história também."];
 
 // Prendedor de madeira (SVG próprio). data-pin marca o ponto por onde a fita passa.
 function Prendedor({ className = "hv-pin" }: { className?: string }) {
@@ -42,9 +44,9 @@ function Fonte({ m }: { m: Marco }) {
 
 const GIRO = [-1.6, 1.2, -0.7, 1.8, -1.2];
 
-export function HistoriaVaral() {
+export function HistoriaVaral({ paleta = "A" }: { paleta?: string }) {
   return (
-    <div className="hh hv">
+    <div className="hh hv" data-paleta={paleta}>
       <FitaVaral />
 
       <AberturaFita>
@@ -90,9 +92,10 @@ export function HistoriaVaral() {
         </section>
       ))}
 
-      <div className="hv-coda" aria-hidden="true">
+      {/* fecho: a fita sublinha a frase como uma assinatura e termina num coração */}
+      <div className="hv-coda">
         <div className="in">
-          <span className="hv-note"><Prendedor />e seguimos</span>
+          <p className="hv-assinatura" data-assinatura>{FRASE[0]} <span>{FRASE[1]}</span></p>
         </div>
       </div>
     </div>
