@@ -153,6 +153,50 @@
   .pf-clips { grid-template-columns: minmax(0, 1fr); }
   .pf-clip.k1 a, .pf-clip.k2 a { margin-top: 0; }
 }
+
+/* barra de protótipo (só em desenvolvimento) */
+.proto-sw { position: fixed; z-index: 300; top: 84px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; background: #000; color: #fff; font: 600 0.82rem var(--font-jetbrains), monospace; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+.proto-sw span { padding-inline: 10px; }
+.proto-sw button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #333; color: #fff; cursor: pointer; }
+
+/* destaques: marca-texto nas palavras-chave dos títulos e nos fatos mais fortes */
+.pf { --hl-on-pink: #fff; --hl-on-blue: #fff; --hl-on-white: var(--pink); }
+.pf-hl { color: inherit; background: linear-gradient(transparent 58%, var(--hl) 58% 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0.04em; }
+.pf-pink .pf-hl { --hl: var(--hl-on-pink); }
+.pf-blue .pf-hl, .pf-hero .pf-hl { --hl: var(--hl-on-blue); }
+.pf-white .pf-hl { --hl: var(--hl-on-white); }
+strong.pf-hl { font-weight: 800; }
+.pv-lead strong { font-weight: 700; }
+
+/* ===== paletas ===== */
+/* B · Luca: tinta vinho no lugar do marinho (em todo o site, para o cabeçalho e o rodapé acompanharem),
+   rosa e azul fortes como acento (marca-texto, carimbos, números). */
+html:has(.pf[data-paleta="B"]), html:has(.pf[data-paleta="C"]) { --ink: #412126; --fg: #412126; }
+.pf[data-paleta="B"] { --hl-on-pink: #feccd7; --hl-on-blue: #91e0ff; --hl-on-white: #f5a8b8; }
+.pf[data-paleta="B"] .pf-hl { background-image: linear-gradient(transparent 58%, var(--hl) 58% 94%, transparent 94%); }
+.pf[data-paleta="B"] .pf-pink .pf-hl { --hl: #fff7f0; }
+.pf[data-paleta="B"] .pf-blue .pf-hl { --hl: #feccd7; }
+.pf[data-paleta="B"] .pf-2021 { color: #0583b5; opacity: 1; }
+.pf[data-paleta="B"] .pf-num { color: #412126; text-shadow: 0.04em 0.04em 0 #e66f85; }
+.pf[data-paleta="B"] .pf-seal-img { color: #412126; }
+.pf[data-paleta="B"] .pf-seal.s1 .pf-seal-img { color: #0583b5; }
+.pf[data-paleta="B"] .pf-place { color: #412126; }
+.pf[data-paleta="B"] .pf-seam.blue { background: #0583b5; color: #fff7f0; }
+.pf[data-paleta="B"] .pi-hook { background: #412126; }
+/* C · Luca intensa: os capítulos rosa no tom forte, números e carimbos em vinho e azul fundo */
+.pf[data-paleta="C"] .pf-pink { background-color: #e66f85; }
+.pf[data-paleta="C"] .pf-blue { background-color: #5bcefa; }
+.pf[data-paleta="C"] .pf-white { background-color: #fff7f0; }
+.pf[data-paleta="C"] { --hl-on-pink: #feccd7; --hl-on-blue: #fff7f0; --hl-on-white: #91e0ff; }
+.pf[data-paleta="C"] .pf-2021 { color: #412126; opacity: 1; text-shadow: 0.035em 0.035em 0 #fff7f0; }
+.pf[data-paleta="C"] .pf-num { color: #fff7f0; text-shadow: 0.035em 0.035em 0 #412126; }
+.pf[data-paleta="C"] .pf-seal-img { color: #412126; }
+.pf[data-paleta="C"] .pf-seal.s1 .pf-seal-img { color: #fff7f0; }
+.pf[data-paleta="C"] .pf-seam.white { background: #412126; color: #feccd7; }
+.pf[data-paleta="C"] .pf-seam.blue { background: #0583b5; color: #fff7f0; }
+.pf[data-paleta="C"] .pv-ticket.pink { background: #e66f85; }
+.pf[data-paleta="C"] .pf-ribbon.a { background: #fff7f0; }
+
 /* ===== movimento preso à rolagem (só com o movimento ligado) ===== */
 @supports (animation-timeline: view()) {
   html:not(.still) .pv-cut { animation: pi-paste linear both; animation-timeline: view(); animation-range: entry 5% entry 80%; }

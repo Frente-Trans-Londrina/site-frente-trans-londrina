@@ -6,12 +6,13 @@ import { Anton, Shrikhand, Source_Serif_4 } from "next/font/google";
 import Image from "next/image";
 import { comSigla } from "@/components/sigla";
 import { Adesivo } from "@/components/stickers";
-import { VEICULOS } from "@/content/home";
+import { PARCEIROS, VEICULOS } from "@/content/home";
 import { CANAIS, MIDIA } from "@/content/links";
 import { BandeiraLogo } from "./bandeira-logo";
 import { CREDENCIAIS } from "./dados";
 import { Carimbo, Fonte } from "./partes";
 
+const EXTENSO: Record<number, string> = { 2: "duas", 3: "três", 4: "quatro", 5: "cinco", 6: "seis", 7: "sete", 8: "oito", 9: "nove", 10: "dez" };
 const C = Object.fromEntries(CREDENCIAIS.map((c) => [c.id, c]));
 
 // Fontes do bilhete recortado e dos recortes de jornal (vindas do protótipo Zine de 03/12), só nesta página.
@@ -47,10 +48,10 @@ function Gancho({ href, children }: { href: string; children: React.ReactNode })
   return <Link className="pi-hook" href={href}>{children} <span aria-hidden="true">→</span></Link>;
 }
 
-export function VarianteD() {
+export function VarianteD({ paleta = "A" }: { paleta?: string }) {
   const fitas = [VEICULOS.slice(0, Math.ceil(VEICULOS.length / 2)), VEICULOS.slice(Math.ceil(VEICULOS.length / 2))];
   return (
-    <div className={`pf ${anton.variable} ${shri.variable} ${serif.variable}`}>
+    <div className={`pf ${anton.variable} ${shri.variable} ${serif.variable}`} data-paleta={paleta}>
       {/* Abertura: a bandeira viva */}
       <section className="pf-hero">
         {/* Reserva sem WebGL (e texto alternativo da logo): fica embaixo do canvas, que a cobre quando funciona */}
@@ -70,8 +71,8 @@ export function VarianteD() {
           </h1>
           <p className="pf-fita">Frente Trans · desde 2021</p>
           <p className="pv-lead">
-            Organização de pessoas trans, travestis, transmasculinas e não binárias, desde 2021, em Londrina e região. O
-            que fazemos está registrado, com fonte.
+            Coletivo de pessoas trans, travestis, transmasculinas e não binárias que atua em{" "}
+            <strong>saúde, educação, cultura e participação política</strong> em Londrina e região.
           </p>
         </div>
       </section>
@@ -82,8 +83,8 @@ export function VarianteD() {
       <section className="pf-s pf-blue pf-rua" aria-labelledby="pf-rua-h">
         <p className="pf-2021" aria-hidden="true">2021</p>
         <div className="in pf-rua-in">
-          <h2 id="pf-rua-h">Em janeiro de 2021, começaram as mobilizações públicas.</h2>
-          <p>{C.desde.texto}</p>
+          <h2 id="pf-rua-h">Janeiro de 2021: as <mark className="pf-hl">primeiras mobilizações</mark> públicas.</h2>
+          <p>A imprensa local registra a atuação da Frente desde o começo.</p>
           <div className="pia-links"><Fonte c={C.desde} /><Gancho href="/historia">Ver a trajetória</Gancho></div>
           <p className="pf-hand" aria-hidden="true">e seguimos</p>
         </div>
@@ -94,13 +95,13 @@ export function VarianteD() {
       {/* Rosa · voz nas decisões públicas: dois carimbos, cidade e estado */}
       <section className="pf-s pf-pink" aria-labelledby="pf-voz-h">
         <div className="in pf-voz-in">
-          <h2 id="pf-voz-h" className="pf-h">Hoje, tem voz na cidade e no estado.</h2>
+          <h2 id="pf-voz-h" className="pf-h">Hoje, a Frente tem <mark className="pf-hl">voz</mark> na cidade e no estado.</h2>
           <ul className="pf-seals">
             {[C.conselho, C.comite].map((c, i) => (
               <li key={c.id} className={`pf-seal s${i}`}>
                 <div className="pf-seal-img"><Carimbo c={c} /></div>
                 <p className="pf-place" aria-hidden="true">{c.grande}</p>
-                <h3>{comSigla(c.titulo)}</h3>
+                <h3>{c.id === "comite" ? <><strong className="pf-hl">Eleita</strong>{comSigla(c.titulo.replace(/^Eleita/, ""))}</> : comSigla(c.titulo)}</h3>
                 <Fonte c={c} />
               </li>
             ))}
@@ -114,7 +115,7 @@ export function VarianteD() {
       {/* Branco · o centro da bandeira: universidade e cultura, dois recortes */}
       <section className="pf-s pf-white" aria-labelledby="pf-uni-h">
         <div className="in pf-uni-in">
-          <h2 id="pf-uni-h" className="pf-h">Na universidade e na cultura.</h2>
+          <h2 id="pf-uni-h" className="pf-h">Na <mark className="pf-hl">universidade</mark> e na <mark className="pf-hl">cultura</mark>.</h2>
           <div className="pf-cuts">
             {[C.uel, C.edital].map((c, i) => (
               <article key={c.id} className={`pv-cut pf-cut k${i}`} style={{ "--rot": `${i ? 2 : -2.2}deg` } as React.CSSProperties}>
@@ -138,8 +139,8 @@ export function VarianteD() {
         <div className="in pf-reg-in">
           <p className="pf-num" aria-hidden="true">{C.registros.numero}</p>
           <div className="pf-reg-txt">
-            <h2 id="pf-reg-h" className="pf-h">registros públicos, na imprensa e em fontes oficiais.</h2>
-            <p>{C.registros.texto}</p>
+            <h2 id="pf-reg-h" className="pf-h">registros públicos na imprensa e em fontes oficiais.</h2>
+            <p>Reportagens, entrevistas e publicações oficiais. E <strong className="pf-hl">{EXTENSO[PARCEIROS.length] ?? PARCEIROS.length} instituições</strong> têm projeto ou cooperação documentados com a Frente.</p>
             <Gancho href="/links">Abrir o acervo</Gancho>
           </div>
         </div>
@@ -175,8 +176,8 @@ export function VarianteD() {
             </div>
             <div className="pv-ticket cream">
               <p className="pv-who">Represento uma instituição</p>
-              <h3>Vamos construir juntos?</h3>
-              <p>Projetos com instituições públicas, universidades, sociedade civil, empresas e agentes culturais.</p>
+              <h3>Vamos construir junto?</h3>
+              <p>A Frente desenvolve projetos com instituições públicas, universidades, sociedade civil, empresas e agentes culturais.</p>
               <div className="pia-links">
                 <Gancho href="/contatos">Falar com a Frente</Gancho>
                 <Link className="pi-src" href="/projetos">Ver os projetos</Link>

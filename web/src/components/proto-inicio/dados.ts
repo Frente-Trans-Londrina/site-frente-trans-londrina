@@ -35,7 +35,7 @@ export const CREDENCIAIS: Credencial[] = [
   {
     id: "conselho",
     grande: "Conselho Municipal",
-    titulo: "Assento no Conselho Municipal dos Direitos das Mulheres de Londrina.",
+    titulo: "Dos Direitos das Mulheres de Londrina, gestão 2026–2030, com cadeira na Comissão Diretora.",
     texto: "Na gestão iniciada em 2026, a representante da Frente também integra a Comissão Diretora.",
     selo: ["Londrina", "2026–2030"],
     nota: "voz na cidade",
@@ -45,7 +45,7 @@ export const CREDENCIAIS: Credencial[] = [
   {
     id: "comite",
     grande: "Comitê Estadual",
-    titulo: "Eleita para o Comitê LGBTI+ do Estado do Paraná.",
+    titulo: "Eleita para o Comitê LGBTI+ do Paraná, biênio 2026–2028.",
     texto: "Entidade eleita para compor o Comitê no biênio 2026–2028.",
     selo: ["Paraná", "2026–2028"],
     nota: "voz no estado",
@@ -55,7 +55,7 @@ export const CREDENCIAIS: Credencial[] = [
   {
     id: "edital",
     grande: "Edital estadual",
-    titulo: "Obra coletiva de dez pessoas trans contemplada pela Cultura do Paraná.",
+    titulo: "Obra coletiva de dez pessoas trans contemplada pela Secretaria de Estado da Cultura do Paraná.",
     texto: "Travessias Encruzilhadas, no Edital Outras Palavras (Chamamento Público nº 014/2026).",
     selo: ["Edital", "014/2026"],
     nota: "dez pessoas trans!",
@@ -63,9 +63,9 @@ export const CREDENCIAIS: Credencial[] = [
   },
   {
     id: "uel",
-    grande: "Reitoria da UEL",
-    titulo: "No Grupo de Trabalho da Reitoria sobre ações afirmativas.",
-    texto: "A proposta de cotas trans na UEL tramita nas instâncias da universidade desde novembro de 2024.",
+    grande: "Cotas trans na UEL",
+    titulo: "A Frente está no Grupo de Trabalho da Reitoria sobre ações afirmativas.",
+    texto: "A proposta tramita nas instâncias da universidade desde novembro de 2024.",
     selo: ["UEL", "GT Reitoria"],
     nota: "na universidade",
     gancho: { label: "Ver na linha do tempo", href: "/historia" },

@@ -17,6 +17,7 @@ uniform float uT;
 uniform sampler2D uLogo;
 uniform vec3 uBox;    // centro x, centro y (0–1, y para cima) e altura da logo (fração da altura)
 uniform float uPrint; // 0 → 1: avanço do rodo da serigrafia
+uniform vec3 uInk;    // cor da tinta (a mesma --ink da página)
 out vec4 o;
 
 float hash(vec2 s) { return fract(sin(dot(s, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -35,7 +36,7 @@ void main() {
   vec3 blue = vec3(0.357, 0.808, 0.980);
   vec3 pink = vec3(0.961, 0.663, 0.722);
   vec3 white = vec3(1.0);
-  vec3 ink = vec3(0.078, 0.090, 0.169);
+  vec3 ink = uInk;
 
   float f = y * 5.0;
   vec3 c = blue;
@@ -100,6 +101,10 @@ export function BandeiraLogo({ className }: { className?: string }) {
     const uBox = gl.getUniformLocation(prog, "uBox");
     const uPrint = gl.getUniformLocation(prog, "uPrint");
     gl.uniform1f(uPrint, 0);
+    // tinta da logo = --ink da página (marinho ou vinho, conforme a paleta)
+    const uInk = gl.getUniformLocation(prog, "uInk");
+    const hex = getComputedStyle(canvas).getPropertyValue("--ink").trim().replace("#", "") || "14172b";
+    gl.uniform3f(uInk, ...([0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number]));
 
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
