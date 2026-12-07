@@ -1,13 +1,13 @@
 "use client";
-// Seletor de paleta do Início e da História (?paleta=A|B|C; a C, Luca intensa, é a padrão). Visível também no site
+// Seletor de paleta do Início e da História (?paleta=A|B|C; a C, rosa intenso, é a padrão). Visível também no site
 // publicado, para a Frente comparar; as setas do teclado só trocam a paleta em desenvolvimento.
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 const PALETAS = [
-  { k: "A", nome: "Atual (marinho)" },
-  { k: "B", nome: "Luca (vinho + acentos)" },
-  { k: "C", nome: "Luca intensa" },
+  { k: "A", nome: "Marinho" },
+  { k: "B", nome: "Vinho" },
+  { k: "C", nome: "Rosa intenso" },
 ];
 
 export function PaletaSwitcher({ atual }: { atual: string }) {
