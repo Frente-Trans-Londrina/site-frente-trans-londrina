@@ -214,24 +214,41 @@ img { max-width: 100%; }
 .refs { display: grid; gap: 10px; max-width: 640px; }
 
 /* Rodapé */
-.foot { padding-block: 60px 40px; border-top: 1px solid var(--line); background: #fff; margin-top: clamp(56px, 8vw, 110px); }
-.fbars { display: grid; grid-template-rows: repeat(5, 8px); border-radius: 6px; overflow: hidden; margin-bottom: 24px; }
-.fbars i { display: block; transform-origin: left; animation: breathe 5s ease-in-out infinite; }
-.fbars i:nth-child(1), .fbars i:nth-child(5) { background: var(--blue); }
-.fbars i:nth-child(2), .fbars i:nth-child(4) { background: var(--pink); }
-.fbars i:nth-child(3) { background: #fff; }
-.fbars i:nth-child(2) { animation-delay: -0.4s; } .fbars i:nth-child(3) { animation-delay: -0.8s; } .fbars i:nth-child(4) { animation-delay: -1.2s; } .fbars i:nth-child(5) { animation-delay: -1.6s; }
-@keyframes breathe { 0%, 100% { transform: scaleX(0.55); } 50% { transform: scaleX(1); } }
-.fgrid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; margin-bottom: 36px; }
-.foot h4 { font: 500 0.76rem var(--font-jetbrains), monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.foot a { text-decoration: none; color: #3b4160; }
-.foot a:hover { color: #d2506f; }
-.foot .fine { color: var(--muted); font-size: 0.8rem; }
+.foot { padding-top: clamp(64px, 8vw, 110px); background: var(--ink); color: #fff6ef; overflow: hidden; }
+/* Sem respiro branco antes do rodapé: a página emenda direto nele. Páginas que terminam num .sec
+   ganham o espaço por dentro, na própria cor. */
+main > .sec:last-child { padding-bottom: clamp(56px, 8vw, 110px); }
+.ftop { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: clamp(32px, 6vw, 96px); }
+/* Assinatura: logo + nome em três linhas; tudo medido em em do nome, para a logo acompanhar */
+.flock { display: inline-flex; align-items: center; gap: 0.32em; font-size: clamp(2.6rem, 4.4vw, 4.4rem); text-decoration: none; }
+.flogo { flex: none; height: 2.7em; aspect-ratio: 500 / 391; background: #fff6ef; -webkit-mask: url(/logo-frente-trans-sem-fundo.png) center / contain no-repeat; mask: url(/logo-frente-trans-sem-fundo.png) center / contain no-repeat; rotate: -6deg; }
+.fsign { display: grid; font: 800 1em/0.88 var(--font-syne), sans-serif; letter-spacing: -0.05em; }
+/* Cada palavra numa cor da bandeira trans: azul, branco e rosa */
+.fsign .fs-a { color: #5bcefa; } .fsign .fs-b { color: #fff; } .fsign .fs-c { color: #f5a9b8; }
+.flock:focus-visible { outline: 3px solid #f5a9b8; outline-offset: 8px; }
+.fcols { justify-self: end; display: grid; grid-template-columns: max-content max-content; gap: clamp(24px, 3vw, 48px); padding-bottom: 0.5rem; }
+.foot h4 { font: 700 0.95rem var(--font-hanken), sans-serif; color: #5bcefa; margin-bottom: 14px; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.foot .fnav { gap: 8px; }
+.foot a { color: #fff6ef; text-decoration: none; }
+.foot a:hover { color: #f5a9b8; text-decoration: underline; text-underline-offset: 4px; }
+.foot li { color: #c9c6da; }
+.foot :focus-visible { outline-color: #f5a9b8; }
+.foot .fine { margin-top: clamp(48px, 6vw, 80px); padding-block: 20px clamp(24px, 3vw, 36px); border-top: 1px solid rgba(255, 246, 239, 0.16); color: #a9a6bd; font-size: 0.85rem; }
+.fflag { display: grid; grid-template-rows: repeat(5, 7px); }
+.fflag i:nth-child(1), .fflag i:nth-child(5) { background: var(--blue); }
+.fflag i:nth-child(2), .fflag i:nth-child(4) { background: var(--pink); }
+.fflag i:nth-child(3) { background: #fff; }
+@media (max-width: 1099px) { .ftop { grid-template-columns: minmax(0, 1fr); align-items: start; } .fcols { justify-self: start; } }
+@media (max-width: 560px) {
+  .flock { flex-direction: column; align-items: flex-start; gap: 0.3em; font-size: clamp(2.2rem, 12.5vw, 3.2rem); }
+  .flogo { height: 2.2em; }
+  .foot .fnav { grid-template-columns: repeat(2, max-content); column-gap: 36px; }
+  .fcols { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media (max-width: 860px) {
   .summary, .origin, .twocol { grid-template-columns: minmax(0, 1fr); }
-  .fgrid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-play-state: paused !important; transition-duration: 1ms !important; }
@@ -409,7 +426,7 @@ html.still .manip a { animation: none !important; background-size: 100% 100%; }
 .cband h2, .cband .sub { text-shadow: 0 0 22px #fff, 0 0 8px #fff, 0 0 2px #fff; }
 
 /* Quem somos: herói todo rosa, corte diagonal e navegação da página */
-.qshero { position: relative; overflow: hidden; isolation: isolate; background: var(--pink); padding-block: clamp(130px, 18vh, 190px) clamp(90px, 12vw, 150px); clip-path: polygon(0 0, 100% 0, 100% calc(100% - clamp(28px, 5vw, 70px)), 0 100%); }
+.qshero { position: relative; overflow: hidden; isolation: isolate; background: var(--pink); padding-block: 110px 56px; }
 .qs-in { position: relative; display: grid; gap: 22px; max-width: 1240px; }
 .qshero .eyebrow { color: rgba(20, 23, 43, 0.8); }
 .qshero .lead { max-width: 46ch; }
@@ -471,4 +488,177 @@ html.still .irow::before, html.still .irow .go { transition: none; }
 @media (max-width: 959px) {
   .qs-seal { order: -1; justify-self: end; width: min(62vw, 340px); margin-right: max(8%, 24px); }
   .qs-in > .qs-copy { margin-top: calc(-1 * min(14vw, 70px)); }
+}
+
+/* ===== Quem somos · O que fazemos: as frentes como faixas da bandeira (sanfona presa à rolagem) ===== */
+.fx { position: relative; height: 420svh; background: var(--ink); }
+.fx-pin { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; padding-top: 74px; }
+.fx-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px max(20px, 4vw); color: #fff6ef; }
+.fx-top h2 { font: 700 clamp(1.1rem, 1.6vw, 1.45rem)/1 var(--font-syne), sans-serif; letter-spacing: -0.01em; }
+.fx-prog { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.fx-prog li { width: clamp(22px, 3vw, 40px); height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.18); transition: background 500ms; }
+.fx-prog li[data-on] { background: var(--c); }
+.fx-bands { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.fx-band { flex: 1 1 0; min-height: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); grid-template-areas: "name side"; align-items: center; column-gap: 4vw; padding-inline: max(20px, 4vw); background: var(--bg); color: var(--fg); transition: flex-grow 850ms var(--ease); }
+.fx-band[data-on] { flex-grow: 6; }
+.fx-name { grid-area: name; min-width: 0; font: 800 clamp(1.6rem, 5.2vh, 3.4rem)/0.92 var(--font-syne), sans-serif; letter-spacing: -0.045em; white-space: nowrap; transition: font-size 850ms var(--ease); }
+.fx-band[data-on] .fx-name { white-space: normal; font-size: clamp(3rem, min(12vh, 4.8vw), 7rem); }
+.fx-name button { font: inherit; letter-spacing: inherit; color: inherit; text-align: left; padding: 0; border: 0; background: none; cursor: pointer; }
+.fx-band[data-on] .fx-name button { cursor: default; }
+.fx-name button:focus-visible, .fx-go:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+/* Faixa fechada: o título da frente aparece à direita, como prévia */
+.fx-peek { grid-area: side; justify-self: end; display: inline-flex; align-items: center; gap: 14px; font: 600 clamp(0.9rem, 1.1vw, 1rem) var(--font-hanken), sans-serif; opacity: 0.85; transition: opacity 300ms; }
+.fx-peek::after { content: ""; width: 14px; height: 14px; flex: none; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; }
+.fx-band[data-on] .fx-peek { opacity: 0; visibility: hidden; }
+/* Faixa aberta: resultado e link */
+.fx-body { grid-area: side; display: grid; gap: 14px; justify-items: start; max-width: 50ch; opacity: 0; visibility: hidden; translate: 0 24px; transition: opacity 400ms, translate 600ms var(--ease), visibility 0s 400ms; }
+.fx-band[data-on] .fx-body { opacity: 1; visibility: visible; translate: none; transition: opacity 500ms 320ms, translate 700ms 320ms var(--ease), visibility 0s; }
+.fx-title { font: 700 clamp(1.3rem, 2.2vw, 2rem)/1.12 var(--font-syne), sans-serif; letter-spacing: -0.01em; text-wrap: balance; }
+.fx-res { font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.6; }
+.fx-go { display: inline-flex; gap: 8px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.fx-go span { transition: translate 300ms var(--ease); }
+.fx-go:hover span { translate: 5px 0; }
+/* A linha da grade tem a altura da faixa: o texto oculto não pode empurrar o nome para fora */
+@media (min-width: 860px) { .fx-band { grid-template-rows: minmax(0, 100%); } }
+html.still .fx-band { grid-template-rows: auto; }
+@media (max-width: 859px) {
+  .fx-pin { padding-bottom: 92px; }
+  .fx-top { padding-block: 12px; }
+  .fx-band { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "side"; align-content: center; row-gap: 12px; }
+  .fx-name { font-size: 1.5rem; }
+  .fx-band[data-on] .fx-name { font-size: clamp(2rem, 9.2vw, 3rem); }
+  .fx-peek { display: none; }
+  .fx-band:not([data-on]) .fx-body { display: none; }
+  .fx-body { gap: 10px; }
+  .fx-res { font-size: 0.98rem; line-height: 1.5; }
+}
+/* Movimento pausado: todas as faixas abertas, em lista */
+html.still .fx { height: auto; }
+html.still .fx-pin { position: static; height: auto; }
+html.still .fx-band { flex: none; padding-block: clamp(48px, 7vw, 96px); }
+html.still .fx-band .fx-name { white-space: normal; font-size: clamp(2.2rem, 6vw, 5.5rem); }
+html.still .fx-band, html.still .fx-band * { transition: none; }
+
+/* ===== Quem somos · capítulos ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Por que existimos: uma frase curta e uma ficha de três itens, para escanear */
+.mf { background: var(--ink); color: #fff6ef; padding-block: 110px 64px; }
+.mf { overflow: hidden; }
+.mf-in { display: grid; gap: clamp(24px, 3.4vw, 44px); justify-items: start; }
+.mf-h { font: 700 clamp(1.1rem, 1.6vw, 1.45rem)/1 var(--font-syne), sans-serif; color: #f5a9b8; }
+.mf-say { font: 800 clamp(2.2rem, 5vw, 4.7rem)/1 var(--font-syne), sans-serif; letter-spacing: -0.04em; max-width: 17ch; text-wrap: balance; }
+/* "projetos." como etiqueta de zine colada no título */
+.mf-say span { display: inline-block; margin-top: 0.08em; padding: 0.02em 0.16em 0.08em; border-radius: 0.12em; background: #f5a9b8; color: var(--ink); rotate: -2.5deg; box-shadow: 0 0.12em 0.3em -0.1em rgba(0, 0, 0, 0.45); }
+/* Faixa diagonal da bandeira atravessando a seção, entre a frase e a ficha */
+.mf-ribbon { display: grid; grid-template-rows: repeat(5, clamp(9px, 1.1vw, 15px)); width: 120%; margin: clamp(40px, 6vw, 80px) 0 clamp(36px, 5vw, 64px) -10%; rotate: -3.5deg; box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.6); }
+.mf-ribbon i:nth-child(1), .mf-ribbon i:nth-child(5) { background: #5bcefa; }
+.mf-ribbon i:nth-child(2), .mf-ribbon i:nth-child(4) { background: #f5a9b8; }
+.mf-ribbon i:nth-child(3) { background: #fff; }
+/* Ficha: três respostas curtas, sem cara de tabela */
+.mf-ficha { display: grid; grid-template-columns: auto auto minmax(0, 26ch); justify-content: start; gap: clamp(20px, 5vw, 80px); width: 100%; margin: 0; }
+.mf-ficha div { display: grid; gap: 8px; align-content: start; }
+.mf-ficha dt { font: 700 0.95rem var(--font-hanken), sans-serif; color: #5bcefa; }
+.mf-ficha div:nth-child(2) dt { color: #f5a9b8; }
+.mf-ficha div:nth-child(3) dt { color: #fff; }
+.mf-ficha dd { margin: 0; font: 800 clamp(1.25rem, 2vw, 1.75rem)/1.15 var(--font-syne), sans-serif; letter-spacing: -0.02em; }
+@media (max-width: 759px) { .mf-ficha { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
+.mf-link { font-weight: 700; color: #fff6ef; text-decoration: underline; text-decoration-color: #5bcefa; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+/* Da cidade ao estado: lugares que crescem de escala, ligados por um caminho tracejado */
+.qv { background: var(--blue); color: var(--ink); padding-block: 110px 64px; }
+.qv-head { display: grid; gap: 14px; max-width: 760px; }
+.qv-head h2 { font: 800 clamp(2.4rem, 6vw, 5.4rem)/0.95 var(--font-syne), sans-serif; letter-spacing: -0.04em; }
+.qv-head p { font-size: clamp(1.05rem, 1.4vw, 1.25rem); max-width: 48ch; }
+.qv-route { position: relative; list-style: none; margin: clamp(36px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(28px, 5vw, 80px); }
+.qv-route::before { content: ""; position: absolute; left: 0.6rem; right: 0; top: 0.55rem; border-top: 3px dashed rgba(20, 23, 43, 0.45); }
+.qv-stop { position: relative; display: grid; align-content: start; gap: clamp(14px, 2vw, 24px); padding-top: clamp(36px, 4vw, 52px); }
+.qv-stop::before { content: ""; position: absolute; left: 0; top: 0; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 6px var(--blue), 0 0 0 9px var(--ink); }
+.qv-place { font: 800 clamp(2.6rem, 5vw, 5.4rem)/0.85 var(--font-syne), sans-serif; letter-spacing: -0.05em; }
+.qv-stop + .qv-stop .qv-place { font-size: clamp(3.2rem, 7.6vw, 8.2rem); }
+.qv-info { display: grid; gap: 10px; justify-items: start; padding-bottom: 0.6rem; }
+.qv-tag { font: 700 0.85rem var(--font-hanken), sans-serif; padding: 5px 14px; border-radius: 999px; background: var(--ink); color: #fff; }
+.qv-info h3 { font: 700 clamp(1.2rem, 1.8vw, 1.6rem)/1.15 var(--font-syne), sans-serif; }
+.qv-info a { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+@media (max-width: 859px) { .qv-route { grid-template-columns: minmax(0, 1fr); } .qv-route::before { display: none; } .qv-place { font-size: clamp(2.6rem, 13vw, 4rem); } .qv-stop + .qv-stop .qv-place { font-size: clamp(3rem, 16vw, 5rem); } }
+
+/* Quem caminha junto: lista limpa em grade, fácil de escanear */
+.qr { background: #fff6ef; padding-block: 110px 0; }
+.qr-head { display: grid; gap: 14px; max-width: 760px; }
+.qr-head h2 { font: 800 clamp(2.2rem, 4.8vw, 4.4rem)/0.95 var(--font-syne), sans-serif; letter-spacing: -0.04em; }
+.qr-head p { font-size: clamp(1.05rem, 1.4vw, 1.2rem); color: #3a3f5c; max-width: 48ch; }
+.qr-list { list-style: none; margin: clamp(34px, 4.5vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 3px solid var(--ink); }
+.qr-list li { display: flex; align-items: flex-start; gap: 12px; padding: 20px 18px 22px 0; border-bottom: 1.5px solid rgba(20, 23, 43, 0.18); font: 700 clamp(1rem, 1.3vw, 1.15rem)/1.3 var(--font-syne), sans-serif; }
+.qr-list li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 0.4em; border-radius: 50%; background: var(--blue); }
+.qr-list li:nth-child(even)::before { background: var(--pink); }
+@media (max-width: 959px) { .qr-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.qr-press { margin-top: clamp(32px, 4vw, 56px); padding-bottom: 48px; display: grid; gap: 22px; }
+.qr-press-h { font: 700 clamp(1.1rem, 1.6vw, 1.45rem)/1 var(--font-syne), sans-serif; }
+.qr-press .outlets { margin-top: 0; }
+.qr-press > .in { width: 100%; }
+
+/* Fecho: dois caminhos lado a lado */
+.qc { grid-template-columns: 1fr 1fr; align-content: stretch; overflow: clip; background: linear-gradient(90deg, var(--pink) 50%, var(--ink) 50%); }
+.qc-side { display: grid; align-content: center; justify-items: start; gap: clamp(14px, 2vw, 22px); padding: 110px max(20px, 5vw) 64px; }
+.qc-com { background: var(--pink); color: var(--ink); }
+.qc-ins { background: var(--ink); color: #fff6ef; }
+.qc-who { font: 700 0.95rem var(--font-hanken), sans-serif; display: inline-flex; align-items: center; gap: 10px; }
+.qc-who::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: currentColor; }
+.qc-side h3 { font: 800 clamp(2.3rem, 4.6vw, 4.6rem)/0.95 var(--font-syne), sans-serif; letter-spacing: -0.04em; text-wrap: balance; }
+.qc-side > p:not(.qc-who) { max-width: 42ch; font-size: clamp(1.02rem, 1.3vw, 1.15rem); }
+.qc-ins > p:not(.qc-who) { color: #e3e0ee; }
+.qc-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.pillbig.inv { background: #fff6ef; color: var(--ink); }
+.pillbig.ghost { background: transparent; color: #fff6ef; box-shadow: inset 0 0 0 2.5px #fff6ef; }
+.qc-ins .pillbig:focus-visible { outline-color: #f5a9b8; }
+@media (max-width: 859px) { .qc { grid-template-columns: minmax(0, 1fr); background: linear-gradient(var(--pink) 50%, var(--ink) 50%); } }
+
+/* ===== Quem somos · cenas: cada capítulo ocupa uma tela; a rolagem anima o que está dentro =====
+   Tudo é "scrub": preso à posição da rolagem (vai e volta junto), sem nada tocando sozinho.
+   Só onde o navegador tem animação por rolagem e com o movimento ligado; sem isso, fica estático. */
+.anchor { display: block; height: 0; }
+.scene { min-height: 100svh; display: grid; align-content: center; view-timeline: --sc block; }
+.qc.scene { align-content: stretch; }
+
+@supports (animation-timeline: view()) {
+  /* Saída de cada cena: o conteúdo recua e esmaece enquanto a próxima chega */
+  html:not(.still) .qshero > .in, html:not(.still) .mf > *, html:not(.still) .qv > .in, html:not(.still) .qr > * {
+    animation: sc-out linear forwards; animation-timeline: --sc; animation-range: exit 10% exit 100%;
+  }
+  @keyframes sc-out { to { opacity: 0.15; scale: 0.94; translate: 0 -6vh; } }
+
+  /* Herói: o selo gira e cresce ao sair */
+  html:not(.still) .qs-seal { animation: sc-seal linear both; animation-timeline: --sc; animation-range: exit 0% exit 100%; }
+  @keyframes sc-seal { from { rotate: -6deg; scale: 1; } to { rotate: 14deg; scale: 1.25; } }
+
+  /* Por que existimos: frase sobe, faixa se desenha, "projetos." é colado, a ficha sobe item a item */
+  html:not(.still) .mf-say { animation: sc-rise linear both; animation-timeline: --sc; animation-range: entry 10% entry 70%; }
+  html:not(.still) .mf-ribbon { transform-origin: left center; animation: sc-draw linear both; animation-timeline: --sc; animation-range: entry 45% cover 45%; }
+  html:not(.still) .mf-say span { animation: sc-stick linear both; animation-timeline: --sc; animation-range: entry 55% entry 95%; }
+  html:not(.still) .mf-ficha div { animation: sc-rise linear both; animation-timeline: --sc; animation-range: entry 70% cover 50%; }
+  html:not(.still) .mf-ficha div:nth-child(2) { animation-range: entry 80% cover 55%; }
+  html:not(.still) .mf-ficha div:nth-child(3) { animation-range: entry 90% cover 60%; }
+  @keyframes sc-rise { from { opacity: 0; translate: 0 8vh; } to { opacity: 1; translate: 0 0; } }
+  @keyframes sc-draw { from { scale: 0 1; } to { scale: 1 1; } }
+  @keyframes sc-stick { from { opacity: 0; scale: 1.6; rotate: 14deg; } to { opacity: 1; scale: 1; rotate: -2.5deg; } }
+
+  /* Da cidade ao estado: o caminho se desenha de Londrina a Paraná, os pontos acendem, Paraná cresce */
+  html:not(.still) .qv-head { animation: sc-rise linear both; animation-timeline: --sc; animation-range: entry 10% entry 70%; }
+  html:not(.still) .qv-route::before { transform-origin: left center; animation: sc-draw linear both; animation-timeline: --sc; animation-range: entry 60% cover 50%; }
+  html:not(.still) .qv-stop::before { animation: sc-pop linear both; animation-timeline: --sc; animation-range: entry 60% entry 80%; }
+  html:not(.still) .qv-stop + .qv-stop::before { animation-range: cover 40% cover 50%; }
+  html:not(.still) .qv-stop + .qv-stop .qv-place { transform-origin: left bottom; animation: sc-grow linear both; animation-timeline: --sc; animation-range: entry 70% cover 55%; }
+  html:not(.still) .qv-info { animation: sc-rise linear both; animation-timeline: --sc; animation-range: entry 75% cover 50%; }
+  @keyframes sc-pop { from { scale: 0; } to { scale: 1; } }
+  @keyframes sc-grow { from { scale: 0.62; opacity: 0.4; } to { scale: 1; opacity: 1; } }
+
+  /* Quem caminha junto: os parceiros entram em cascata */
+  html:not(.still) .qr-head { animation: sc-rise linear both; animation-timeline: --sc; animation-range: entry 10% entry 70%; }
+  html:not(.still) .qr-list li { animation: sc-rise linear both; animation-timeline: --sc; animation-range: entry calc(50% + var(--k) * 5%) cover calc(30% + var(--k) * 3%); }
+
+  /* Fecho: as duas metades vêm uma de cada lado e se encontram */
+  html:not(.still) .qc-com { animation: sc-left linear both; animation-timeline: --sc; animation-range: entry 0% entry 85%; }
+  html:not(.still) .qc-ins { animation: sc-right linear both; animation-timeline: --sc; animation-range: entry 0% entry 85%; }
+  @keyframes sc-left { from { translate: -40% 0; } to { translate: 0 0; } }
+  @keyframes sc-right { from { translate: 40% 0; } to { translate: 0 0; } }
 }

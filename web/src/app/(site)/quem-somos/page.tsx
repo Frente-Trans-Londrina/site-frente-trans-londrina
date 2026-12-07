@@ -1,28 +1,24 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Frentes } from "@/components/frentes";
 import { Reveal } from "@/components/reveal";
 import { Stickers } from "@/components/stickers";
 import { Words } from "@/components/words";
-import { AREAS, ASSENTOS, FUNDACAO, PARCEIROS, VEICULOS } from "@/content/home";
+import { ASSENTOS, PARCEIROS, VEICULOS } from "@/content/home";
+import { CANAIS } from "@/content/links";
 
 export const metadata: Metadata = {
   title: "Quem somos",
   description: "Coletivo Tranvestigênere Frente Trans de Londrina, fundado em janeiro de 2021.",
 };
 
-const FATOS = [
-  { r: "Fundação", v: "Janeiro de 2021" },
-  { r: "Território", v: "Londrina e região, Paraná" },
-  { r: "Atuação", v: "Saúde, educação, cultura e participação política" },
-  { r: "Público", v: "Pessoas trans, travestis, transmasculinas e não binárias" },
-  { r: "Formato", v: "Projetos próprios e em parceria com instituições públicas, universidades, sociedade civil, profissionais, empresas e agentes culturais" },
-];
+const INSTAGRAM = CANAIS.find((c) => c.url.includes("instagram.com"))?.url ?? "https://www.instagram.com/frentetranslondrina/";
 
 export default function QuemSomos() {
   return (
     <>
-      <section className="qshero">
+      <section className="qshero scene">
         <div className="in qs-in">
           <div className="qs-copy">
             <span className="eyebrow">Quem somos</span>
@@ -50,121 +46,105 @@ export default function QuemSomos() {
           </div>
           <nav className="qsnav" aria-label="Nesta página">
             <span className="kick">Nesta página</span>
-            <a href="#qs-resumo">Em poucas palavras</a>
-            <a href="#qs-origem">Onde nasceu</a>
+            <a href="#qs-porque">Por que existimos</a>
             <a href="#qs-fazemos">O que fazemos</a>
-            <a href="#qs-reconhecimento">Reconhecimento</a>
+            <a href="#qs-reconhecimento">Onde temos voz</a>
+            <a href="#qs-caminhos">Como participar</a>
           </nav>
         </div>
       </section>
 
-      <section className="sec" id="qs-resumo">
-        <div className="in summary">
+      {/* Por que existimos: uma frase e uma ficha para ler num relance */}
+      <span id="qs-porque" className="anchor" />
+      <section className="mf scene" aria-labelledby="mf-h">
+        <div className="in mf-in">
+          <h2 id="mf-h" className="mf-h">Por que existimos</h2>
           <Reveal>
-            <h2 className="statement">
-              Desenvolvemos <span className="mk">projetos próprios e em parceria</span>, fundamentados nas demandas da
-              população que representamos.
-            </h2>
+            <p className="mf-say">Das demandas da população trans nascem os <span>projetos.</span></p>
           </Reveal>
-          <Reveal delay={120}>
-            <dl className="facts-dl">
-              {FATOS.map((f) => (
-                <div key={f.r}><dt>{f.r}</dt><dd>{f.v}</dd></div>
-              ))}
-            </dl>
+        </div>
+        <div className="mf-ribbon" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+        <div className="in mf-in">
+          <Reveal as="dl" className="mf-ficha" delay={120}>
+            <div><dt>Desde</dt><dd>Janeiro de 2021</dd></div>
+            <div><dt>Onde</dt><dd>Londrina e região</dd></div>
+            <div><dt>Quem</dt><dd>Pessoas trans, travestis, transmasculinas e não binárias</dd></div>
           </Reveal>
+          <Link className="mf-link" href="/historia">Ver a trajetória ano a ano <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 
-      <section className="bsec sky" id="qs-origem">
-        <div className="in origin2">
-          <Reveal className="otext">
-            <span className="kick">01 · Onde nasceu</span>
-            <h2 className="giant">De onde viemos.</h2>
-            <p className="sub">
-              {FUNDACAO.texto}, em Londrina, a partir das demandas da população trans da cidade e da região.
-            </p>
-            <Link className="textlink" href="/historia">Ver a trajetória ano a ano →</Link>
-          </Reveal>
-          <Reveal className="bigyear" delay={120}><span aria-hidden="true">{FUNDACAO.ano}</span></Reveal>
-        </div>
-      </section>
+      <Frentes />
 
-      <section className="sec" id="qs-fazemos">
+      {/* Da cidade ao estado: os assentos como uma escala que cresce, com fonte oficial */}
+      <span id="qs-reconhecimento" className="anchor" />
+      <section className="qv scene" aria-labelledby="qv-h">
         <div className="in">
-          <Reveal className="sechead">
-            <span className="kick">02 · O que fazemos</span>
-            <h2 className="giant">Quatro frentes, <span className="wv">com nome e fonte</span>.</h2>
+          <Reveal className="qv-head">
+            <h2 id="qv-h">Da cidade ao estado.</h2>
+            <p>Onde a Frente tem assento e voz nas decisões públicas, com fonte oficial para conferir.</p>
           </Reveal>
-          <div className="idx">
-            {AREAS.map((a, i) => (
-              <Reveal key={a.titulo} delay={i * 70}>
-                <Link className="irow" href={a.href} style={{ "--c": i % 2 ? "var(--pink)" : "var(--blue)" } as React.CSSProperties}>
-                  <span className="n" aria-hidden="true">0{i + 1}</span>
-                  <span className="rt">
-                    <span className="kick">{a.area}</span>
-                    <h3>{a.titulo}</h3>
-                    <span className="rp">{a.resultado}</span>
-                  </span>
-                  <span className="go" aria-hidden="true">→</span>
-                </Link>
+          <ol className="qv-route">
+            {ASSENTOS.map((a, i) => (
+              <Reveal as="li" key={a.nome} delay={i * 120} className="qv-stop">
+                <p className="qv-place" aria-hidden="true">{a.esfera === "Municipal" ? "Londrina" : "Paraná"}</p>
+                <div className="qv-info">
+                  <p className="qv-tag">{a.esfera}</p>
+                  <h3>{a.nome}</h3>
+                  <p>{a.detalhe}</p>
+                  <a href={a.fonte.url} target="_blank" rel="noopener noreferrer">
+                    Fonte oficial: {a.fonte.label} <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
               </Reveal>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section className="bsec blue" id="qs-reconhecimento">
+      {/* Quem caminha junto: os parceiros como um mural de etiquetas, a imprensa como faixa */}
+      <span id="qs-rede" className="anchor" />
+      <section className="qr scene" aria-labelledby="qr-h">
         <div className="in">
-          <Reveal className="sechead">
-            <span className="kick">03 · Reconhecimento</span>
-            <h2 className="giant">Onde a Frente tem assento.</h2>
-            <p className="sub">Participação formal em políticas públicas, com fonte oficial para conferir.</p>
+          <Reveal className="qr-head">
+            <h2 id="qr-h">Quem caminha junto.</h2>
+            <p>Instituições com projeto, edital ou cooperação documentados junto da Frente.</p>
           </Reveal>
-          <div className="seats">
-            {ASSENTOS.map((s, i) => (
-              <Reveal as="article" key={s.nome} delay={i * 100} className="seat">
-                <span className="tagk">{s.esfera}</span>
-                <h3>{s.nome}</h3>
-                <p>{s.detalhe}</p>
-                <a className="src" href={s.fonte.url} target="_blank" rel="noopener noreferrer">
-                  Fonte oficial: {s.fonte.label} <span aria-hidden="true">↗</span>
-                </a>
-              </Reveal>
-            ))}
+          <ul className="qr-list" aria-label="Parceiros e interlocutores">
+            {PARCEIROS.map((p, i) => <li key={p} style={{ "--k": i } as React.CSSProperties}>{p}</li>)}
+          </ul>
+        </div>
+        <div className="qr-press">
+          <p className="in qr-press-h">Saiu na imprensa</p>
+          <div className="outlets" aria-hidden="true">
+            <div className="row">{[...VEICULOS, ...VEICULOS].map((v, i) => <span key={i}>{v}</span>)}</div>
+          </div>
+          <div className="in">
+            <Link className="textlink" href="/links#midia">Ver o acervo de registros na imprensa →</Link>
           </div>
         </div>
       </section>
 
-      <section className="sec">
-        <div className="in">
-          <Reveal className="sechead">
-            <span className="kick">Com quem trabalhamos</span>
-            <h2 className="giant">Parcerias e interlocução.</h2>
-          </Reveal>
-        </div>
-        <div className="partners" aria-label="Instituições parceiras e interlocutoras">
-          {PARCEIROS.map((p) => <span key={p}>{p}</span>)}
-        </div>
-        <div className="outlets" aria-hidden="true">
-          <div className="row">{[...VEICULOS, ...VEICULOS].map((v, i) => <span key={i}>{v}</span>)}</div>
-        </div>
-        <div className="in" style={{ marginTop: 22 }}>
-          <Link className="textlink" href="/links#midia">Ver o acervo de registros na imprensa →</Link>
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="in twocol">
-          <div style={{ display: "grid", gap: 16 }}>
-            <span className="kick">Continue</span>
-            <h2 className="giant">Quer saber mais?</h2>
+      {/* Fecho: dois caminhos, cada um com a sua ação */}
+      <span id="qs-caminhos" className="anchor" />
+      <section className="qc scene" aria-labelledby="qc-h">
+        <h2 id="qc-h" className="sr-only">Como participar</h2>
+        <div className="qc-side qc-com">
+          <p className="qc-who">Sou da comunidade</p>
+          <h3>Precisa de apoio?</h3>
+          <p>O Projeto Vagalumes garante atendimento psicológico em condições acessíveis. E é pelo Instagram que a Frente compartilha suas ações.</p>
+          <div className="qc-acts">
+            <Link className="pillbig" href="/projetos#vagalumes">Conhecer o Vagalumes <span aria-hidden="true">→</span></Link>
+            <a className="pillbig alt" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Seguir no Instagram <span aria-hidden="true">↗</span></a>
           </div>
-          <div className="join">
-            <Link className="pillbig" href="/historia">Nossa trajetória <span aria-hidden="true">→</span></Link>
-            <Link className="pillbig alt" href="/projetos">Projetos <span aria-hidden="true">→</span></Link>
-            <Link className="pillbig alt" href="/equipe">Equipe <span aria-hidden="true">→</span></Link>
-            <Link className="pillbig alt" href="/contatos">Contatos <span aria-hidden="true">→</span></Link>
+        </div>
+        <div className="qc-side qc-ins">
+          <p className="qc-who">Represento uma instituição</p>
+          <h3>Vamos construir juntos?</h3>
+          <p>A Frente desenvolve projetos com instituições públicas, universidades, sociedade civil, profissionais, empresas e agentes culturais.</p>
+          <div className="qc-acts">
+            <Link className="pillbig inv" href="/contatos">Falar com a Frente <span aria-hidden="true">→</span></Link>
+            <Link className="pillbig ghost" href="/projetos">Ver os projetos <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>
