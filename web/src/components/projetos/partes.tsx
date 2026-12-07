@@ -1,4 +1,4 @@
-// PROTÓTIPO: peças comuns às três versões da página Projetos.
+// Peças comuns da página Projetos.
 import { Fragment, type ReactNode } from "react";
 import { comSigla } from "@/components/sigla";
 import type { Fonte, Projeto } from "@/content/projetos";

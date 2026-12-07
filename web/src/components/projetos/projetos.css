@@ -1,0 +1,168 @@
+/* Página Projetos: o programa de um festival. Capa com a lista dos projetos, fita da bandeira e um ingresso por
+ * projeto; no canhoto, a arte tirada do conteúdo de cada um (artes.tsx). pp = peças comuns (partes.tsx), pj = página.
+ * As outras versões estudadas (Cartaz, Fichário, Programação sem arte) estão na branch proto/projetos-variantes. */
+
+/* ---------- comum ---------- */
+.pp { --papel: #fff7f0; --vinho: #412126; }
+.pp ::selection { background: var(--pink); color: var(--ink); }
+
+.pp-ficha { display: grid; gap: 14px; margin: 0; }
+.pp-ficha div { display: grid; gap: 3px; }
+.pp-ficha dt { font: 700 0.82rem/1.2 var(--font-hanken), sans-serif; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.78; }
+.pp-ficha dd { margin: 0; font: 600 1.06rem/1.4 var(--font-hanken), sans-serif; text-wrap: pretty; }
+
+.pp-credito { margin: 0; padding: 12px 14px; border: 1.5px solid currentColor; font: 700 0.72rem/1.5 var(--font-hanken), sans-serif; letter-spacing: 0.04em; max-width: 62ch; }
+
+.pp-fontes { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.pp-fontes a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: inherit; font-weight: 700; font-size: 0.98rem; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.pp-fontes a:hover { text-decoration-color: currentColor; }
+
+.pp-full { width: 100%; max-width: 68ch; }
+.pp-full summary { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: #fff6ef; font: 700 1rem var(--font-hanken), sans-serif; cursor: pointer; list-style: none; transition: transform 200ms var(--ease); }
+.pp-full summary::-webkit-details-marker { display: none; }
+.pp-full summary:hover { transform: translateY(-2px); }
+.pp-full summary svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: rotate 250ms var(--ease); }
+.pp-full[open] summary svg { rotate: 180deg; }
+.pp-full-fecha, .pp-full[open] .pp-full-abre { display: none; }
+.pp-full[open] .pp-full-fecha { display: inline; }
+.pp-full-txt { display: grid; gap: 1em; padding-top: 24px; font-size: 1.06rem; line-height: 1.65; }
+.pp-full-txt p { margin: 0; text-wrap: pretty; }
+.pp-full-txt h3 { margin-top: 0.8em; font: 800 1.35rem/1.15 var(--font-syne), sans-serif; letter-spacing: -0.02em; }
+
+.pp-selo { display: block; width: 100%; height: auto; overflow: visible; }
+.pp-selo-arc { font: 700 12.5px var(--font-jetbrains), monospace; letter-spacing: 0.1em; text-transform: uppercase; fill: currentColor; }
+.pp-selo-a { font: 800 22px var(--font-syne), sans-serif; fill: currentColor; letter-spacing: -0.02em; }
+.pp-selo-b { font: 700 17px var(--font-jetbrains), monospace; fill: currentColor; }
+
+.pp-ransom { display: flex; flex-wrap: wrap; gap: 0.08em 0.32em; line-height: 0.95; filter: drop-shadow(0 8px 10px rgba(20, 23, 43, 0.25)); }
+.pp-ransom-w { display: inline-flex; }
+.pp-ransom .L { display: inline-block; padding: 0.02em 0.09em 0.04em; margin-right: 0.04em; color: var(--ink); box-shadow: 0 3px 6px rgba(20, 23, 43, 0.22); }
+.pp-ransom .L0 { font-family: var(--font-anton), sans-serif; background: var(--ink); color: #fff; rotate: -3deg; }
+.pp-ransom .L1 { font-family: var(--font-shrikhand), cursive; background: var(--pink); rotate: 2deg; }
+.pp-ransom .L2 { font-family: var(--font-serif), Georgia, serif; font-weight: 800; background: #fff; rotate: -1.5deg; }
+.pp-ransom .L3 { font-family: var(--font-syne), sans-serif; font-weight: 800; background: var(--blue); rotate: 3deg; }
+.pp-ransom .L4 { font-family: var(--font-jetbrains), monospace; font-weight: 700; background: #fff; box-shadow: inset 0 0 0 2px var(--ink), 0 3px 6px rgba(20, 23, 43, 0.22); rotate: -2.5deg; }
+.pp-ransom .L5 { font-family: var(--font-anton), sans-serif; background: var(--pink); rotate: 1.5deg; }
+html.still .pp-ransom .L { rotate: 0deg; }
+
+.pp [id] { scroll-margin-top: 80px; }
+
+/* ---------- artes do canhoto ---------- */
+/* Jornada: o nome recortado e as datas em tiras de papel */
+.pj-jornada { position: relative; display: grid; gap: 18px; justify-items: start; padding: clamp(28px, 4vw, 48px); background: #fff; rotate: -2deg; box-shadow: 0 30px 40px -24px rgba(20, 23, 43, 0.55); }
+.pj-jornada .pp-ransom { font-size: clamp(2.6rem, 6vw, 5rem); margin-bottom: 8px; }
+.pj-tira { margin: 0; padding: 6px 14px; background: var(--ink); color: #fff6ef; font: 600 clamp(1.1rem, 1.8vw, 1.5rem)/1.1 var(--font-hanken), sans-serif; rotate: 1.5deg; }
+.pj-tira b { font: 800 1.5em/1 var(--font-syne), sans-serif; letter-spacing: -0.03em; margin-right: 0.2em; color: var(--blue); }
+.pj-tira-2 { rotate: -1.8deg; background: var(--pink); color: var(--ink); }
+.pj-tira-2 b { color: var(--ink); }
+.pj-gratis { margin: 6px 0 0; font: 700 clamp(1.6rem, 2.8vw, 2.3rem) var(--font-caveat), cursive; color: var(--rose); rotate: -3deg; }
+/* Vagalumes: ver o bloco no fim */
+/* Incidência: carimbos dos conselhos e a tira da UEL */
+.pj-conselhos { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 26px); align-items: center; }
+.pj-carimbo { display: grid; place-content: center; justify-items: center; gap: 4px; aspect-ratio: 1; border: 5px solid var(--ink); border-radius: 50%; box-shadow: inset 0 0 0 9px var(--pink), inset 0 0 0 11px var(--ink); text-align: center; padding: 18%; mask: radial-gradient(circle at 30% 70%, transparent 0 3px, #000 4px) 0 0 / 23px 19px; }
+.pj-carimbo b { font: 800 clamp(1.3rem, 2.6vw, 2.2rem)/1 var(--font-syne), sans-serif; letter-spacing: -0.03em; }
+.pj-carimbo span { font: 700 clamp(0.72rem, 1vw, 0.9rem)/1.2 var(--font-hanken), sans-serif; text-transform: uppercase; letter-spacing: 0.06em; }
+.pj-carimbo em { font: 700 clamp(0.8rem, 1.1vw, 1rem) var(--font-jetbrains), monospace; font-style: normal; }
+.pj-c1 { rotate: -8deg; }
+.pj-c2 { rotate: 6deg; translate: 0 18%; color: var(--rose); border-color: var(--rose); box-shadow: inset 0 0 0 9px var(--pink), inset 0 0 0 11px var(--rose); }
+.pj-uel { grid-column: 1 / -1; justify-self: start; display: grid; margin: clamp(26px, 4vw, 48px) 0 0; padding: 14px 20px; background: #fff; font: 800 clamp(1.5rem, 2.8vw, 2.3rem)/1 var(--font-syne), sans-serif; letter-spacing: -0.03em; rotate: -2deg; box-shadow: 0 22px 28px -18px rgba(20, 23, 43, 0.5); }
+.pj-uel span { margin-top: 6px; font: 600 1rem var(--font-hanken), sans-serif; letter-spacing: 0; color: var(--rose); }
+/* Travessias: a capa do livro */
+.pj-livro { position: relative; justify-self: center; width: min(100%, 420px); }
+.pj-livro-capa { position: relative; display: grid; align-content: space-between; aspect-ratio: 2 / 3; padding: 28px 26px 26px 38px; background: linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 10px, transparent 10px 14px), linear-gradient(160deg, var(--blue) 0 34%, var(--pink) 34% 66%, #fff 66%); color: var(--ink); rotate: 3deg; box-shadow: 14px 26px 40px -18px rgba(20, 23, 43, 0.55); }
+.pj-livro-capa-selo { font: 700 0.78rem var(--font-hanken), sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
+.pj-livro-capa-t { font: 600 clamp(2rem, 4vw, 3rem)/0.98 var(--font-serif), Georgia, serif; font-style: italic; letter-spacing: -0.02em; }
+.pj-livro-capa-n { font: 600 1.05rem var(--font-hanken), sans-serif; }
+.pj-livro-capa-n b { display: block; font: 800 clamp(4rem, 9vw, 6rem)/0.85 var(--font-syne), sans-serif; letter-spacing: -0.05em; }
+.pj-livro-selo { position: absolute; width: 44%; right: -14%; bottom: -8%; color: var(--rose); rotate: -14deg; }
+/* TRAVA: letreiro de cinema com lâmpadas */
+.pj-letreiro { display: grid; gap: 16px; justify-items: center; padding: clamp(28px, 4vw, 46px) clamp(20px, 3vw, 36px); border-radius: 10px; background: #1b0b10; text-align: center;
+  box-shadow: inset 0 0 0 4px #2d151b, 0 30px 40px -24px rgba(0, 0, 0, 0.8);
+  background-image: radial-gradient(circle, #ffe7a6 0 3.5px, transparent 4.5px), radial-gradient(circle, #ffe7a6 0 3.5px, transparent 4.5px);
+  background-size: 26px 26px, 26px 26px; background-position: 0 0, 0 100%; background-repeat: repeat-x; }
+.pj-letreiro-t { margin: 0; font: 400 clamp(4.4rem, 12vw, 9rem)/0.9 var(--font-anton), sans-serif; letter-spacing: 0.04em; color: var(--pink); text-shadow: 0 0 22px rgba(245, 169, 184, 0.55); }
+.pj-letreiro-s { margin: 0; font: 700 clamp(0.9rem, 1.4vw, 1.1rem)/1.4 var(--font-hanken), sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
+
+
+/* ---------- capa, fita e ingressos ---------- */
+.pj-capa { background: var(--blue); color: var(--ink); padding-block: 120px clamp(70px, 8vw, 110px); }
+.pj-capa-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
+.pj-capa-txt { display: grid; gap: 22px; }
+.pj-sobre { margin: 0; justify-self: start; padding: 6px 12px; border: 2px solid var(--ink); border-radius: 999px; font: 700 0.86rem var(--font-hanken), sans-serif; }
+.pj-titulo { display: grid; }
+.pj-t1 { font: 500 clamp(1.6rem, 3.6vw, 2.8rem)/1.05 var(--font-syne), sans-serif; letter-spacing: -0.02em; }
+.pj-t2 { font: 800 clamp(3rem, 9vw, 6rem)/0.92 var(--font-syne), sans-serif; letter-spacing: -0.045em; }
+.pj-lead { max-width: 42ch; font-size: clamp(1.12rem, 1.7vw, 1.35rem); line-height: 1.5; margin: 0; }
+.pj-lineup ol { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); }
+.pj-lineup li { border-bottom: 3px solid var(--ink); }
+.pj-lineup a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; min-height: 56px; padding: 12px 4px; color: inherit; text-decoration: none; transition: background 200ms; }
+.pj-lineup a > * { transition: translate 250ms var(--ease); }
+.pj-lineup a:hover, .pj-lineup a:focus-visible { background: #fff; }
+.pj-lineup a:hover .pj-lu-nome, .pj-lineup a:focus-visible .pj-lu-nome { translate: 10px 0; }
+.pj-lineup a:hover .pj-lu-area, .pj-lineup a:focus-visible .pj-lu-area { translate: -10px 0; }
+.pj-lu-nome { font: 800 clamp(1.3rem, 2.3vw, 1.9rem)/1.05 var(--font-syne), sans-serif; letter-spacing: -0.03em; }
+.pj-lu-area { flex: none; font: 700 0.8rem var(--font-hanken), sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.pj-fita { position: relative; z-index: 2; display: grid; grid-template-rows: repeat(5, clamp(9px, 1.1vw, 15px)); width: 120%; margin: calc(-1 * clamp(22px, 3vw, 38px)) 0 calc(-1 * clamp(22px, 3vw, 38px)) -10%; rotate: -2.5deg; box-shadow: 0 -2px 0 var(--ink), 0 2px 0 var(--ink), 0 18px 30px -18px rgba(0, 0, 0, 0.6); }
+.pj-fita i:nth-child(1), .pj-fita i:nth-child(5) { background: var(--blue); }
+.pj-fita i:nth-child(2), .pj-fita i:nth-child(4) { background: var(--pink); }
+.pj-fita i:nth-child(3) { background: #fff; }
+.pj-ingressos { overflow: hidden; background: var(--noite); padding-block: clamp(90px, 10vw, 140px); }
+.pj { overflow-x: clip; }
+.pj-lista { display: grid; gap: clamp(36px, 5vw, 64px); }
+.pj-ing { --furo: 16px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 24vw, 290px); color: var(--ink); rotate: var(--r); filter: drop-shadow(0 26px 24px rgba(0, 0, 0, 0.45));
+  mask: radial-gradient(circle at 0 50%, transparent var(--furo), #000 calc(var(--furo) + 1px)) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent var(--furo), #000 calc(var(--furo) + 1px)) right / 51% 100% no-repeat; }
+.pj-azul { --c: var(--blue); } .pj-rosa { --c: var(--pink); } .pj-papel { --c: var(--papel); }
+.pj-corpo { display: grid; gap: 20px; justify-items: start; padding: clamp(28px, 4vw, 52px) clamp(28px, 4vw, 56px); background: var(--c); }
+.pj-area { margin: 0; font: 700 0.86rem var(--font-hanken), sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+.pj-nome { font: 800 clamp(2rem, 4.4vw, 3.8rem)/0.98 var(--font-syne), sans-serif; letter-spacing: -0.04em; }
+.pj-resumo { margin: 0; font: 600 clamp(1.15rem, 1.8vw, 1.45rem)/1.38 var(--font-hanken), sans-serif; max-width: 40ch; text-wrap: pretty; }
+.pj-ficha { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px 28px; width: 100%; padding-top: 18px; border-top: 2px solid var(--ink); }
+.pj-canhoto { position: relative; display: grid; align-content: start; gap: 16px; padding: clamp(28px, 3.4vw, 44px) clamp(20px, 2.4vw, 32px); background: color-mix(in srgb, var(--c) 72%, #fff);
+ }
+.pj-canhoto::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 3px; background: repeating-linear-gradient(180deg, var(--ink) 0 8px, transparent 8px 16px); opacity: 0.7; }
+.pj-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+@media (max-width: 900px) {
+  .pj-capa-in { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .pj-ing { grid-template-columns: minmax(0, 1fr); rotate: 0deg; mask: none; }
+  .pj-canhoto::before { top: -1px; bottom: auto; left: 0; right: 0; width: auto; height: 3px; background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 16px); }
+  .pj-lu-area { display: none; }
+}
+
+/* o canhoto de cada ingresso traz a arte do projeto */
+.pj-ing { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+.pj-nome { font-size: clamp(1.9rem, 3.5vw, 3.2rem); }
+.pj-arte { align-content: center; justify-items: stretch; padding: clamp(32px, 4vw, 56px) clamp(28px, 3.6vw, 52px); overflow: hidden; } /* longe dos furos */
+.pj-arte > * { width: 100%; }
+.pj-arte .pj-jornada { padding: clamp(22px, 3vw, 36px); }
+.pj-arte .pj-jornada .pp-ransom { font-size: clamp(2rem, 4vw, 3.4rem); }
+.pj-arte .pj-livro { width: min(86%, 330px); margin-bottom: 8%; }
+.pj-arte .pj-letreiro-t { font-size: clamp(3.6rem, 8vw, 6.4rem); }
+.pj-arte .pj-uel { margin-top: clamp(30px, 4vw, 48px); }
+.pj-arte .pj-conselhos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.pj-arte .pj-carimbo b { font-size: clamp(1.05rem, 1.8vw, 1.6rem); }
+.pj-arte .pj-carimbo span { font-size: clamp(0.62rem, 0.8vw, 0.76rem); }
+.pj-arte .pj-carimbo em { font-size: clamp(0.7rem, 0.9vw, 0.86rem); }
+@media (max-width: 900px) {
+  .pj-ing { grid-template-columns: minmax(0, 1fr); }
+  .pj-arte { grid-row: 1; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 32px 22px 28px; }
+  .pj-canhoto.pj-arte::before { top: auto; bottom: -1px; }
+  .pj-arte .pj-livro { width: min(62%, 260px); }
+}
+@media (max-width: 600px) {
+  .pj-nome { font-size: clamp(1.6rem, 7.6vw, 2.2rem); }
+  .pj-corpo { padding: 26px 20px; }
+  .pj-arte .pj-carimbo { padding: 14%; }
+  .pj-arte .pj-carimbo b { font-size: 0.92rem; }
+  .pj-arte .pj-carimbo span { font-size: 0.56rem; }
+}
+
+/* Vagalumes: cartaz de noite no mato, com rastros de voo em longa exposição (SVG em artes.tsx).
+   Estático de propósito: o ingresso tem drop-shadow + máscara, e animar algo dentro dele repintaria o filtro
+   a cada quadro no celular. O brilho é gradiente no próprio SVG, sem filtro. */
+.pj-vaga { position: relative; display: grid; align-content: end; justify-items: start; aspect-ratio: 4 / 5; max-height: 540px; padding: clamp(22px, 3.4vw, 38px); overflow: hidden; border-radius: 4px; background: #12070d; color: #ffe9a8; box-shadow: 0 30px 40px -24px rgba(0, 0, 0, 0.7); rotate: 1.5deg; }
+.pj-vaga svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pj-vaga-nome { position: relative; margin: 0; font: 800 clamp(2.8rem, 5.4vw, 4.6rem)/0.84 var(--font-syne), sans-serif; letter-spacing: -0.045em; text-shadow: 0 0 28px rgba(255, 214, 110, 0.55), 0 0 2px rgba(255, 233, 168, 0.9); }
+.pj-vaga-sub { position: relative; margin: 14px 0 0; padding: 5px 12px; background: var(--pink); color: var(--ink); font: 700 0.9rem var(--font-hanken), sans-serif; letter-spacing: 0.06em; text-transform: uppercase; rotate: -2deg; }
+@media (max-width: 900px) { .pj-vaga { aspect-ratio: 5 / 4; } }
