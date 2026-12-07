@@ -29,7 +29,12 @@ import { alisar, bezier, reamostrar, type P } from "./curva";
 const LOGO = { w: 500, h: 391, cx: 259, cy: 178, anel: 93 };
 const NE = -42.6, NO = 222.4;
 // Clímax, em segundos desde que o símbolo fecha
-const C = { logo: 0.12, pulso1: 0.55, pulso2: 0.95, iris: 1.75, irisDur: 1.0, solta: 2.6 };
+// (curto o bastante para caber entre duas roladas/dedadas: medido em 07/12, 2,6 s era atropelado no celular)
+const C = { logo: 0.12, pulso1: 0.45, pulso2: 0.8, iris: 1.3, irisDur: 0.8, solta: 1.9 };
+// Ritmo da rolagem (fração da cena): o símbolo se desenha até T_SYM; o clímax segura até VARAL; a corda do varal vai
+// de VARAL a FIM_VARAL. O trecho em que a fita viaja fora da tela (da logo até a borda) recebe só FLOR da rolagem do
+// varal, para nenhuma rolada passar sem mudar nada.
+const T_SYM = 0.4, VARAL = 0.5, FIM_VARAL = 0.96, FLOR = 0.18;
 
 // prédio: silhueta (um ou mais polígonos), antenas e faixas de varanda; janelas no intervalo [j0, j1)
 type Predio = { x: number; w: number; formas: P[][]; antenas: [number, number, number][]; varandas: [number, number, number][]; j0: number; j1: number };
@@ -360,7 +365,7 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
       }));
       const primeira = !cena;
       cena = {
-        W, H, base, larg: 0.24 * r, zoom: deitada ? 2.2 : 1.8, chao, centro: c, r, u, pts, acc, pinos, estrelas, camadas, jan, lua: null, luaCor: "", repouso: pts[iRest],
+        W, H, base, larg: 0.24 * r, zoom: deitada ? 1.7 : 1.5, chao, centro: c, r, u, pts, acc, pinos, estrelas, camadas, jan, lua: null, luaCor: "", repouso: pts[iRest],
         Lrest: acc[iRest], Lcirc: acc[iCirc], Lsym: acc[iSym], Lvar: acc[iVar], Ltot: acc.at(-1)!,
       };
       if (primeira) cam = { x: pts[iRest].x, y: pts[iRest].y, z: cena.zoom, vx: 0, vy: 0, vz: 0 };
@@ -398,7 +403,12 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
         cam = { x: c.W / 2, y: c.H / 2, z: 1, vx: 0, vy: 0, vz: 0 }; irisS = 1; someS = 0; faixas = []; fogos = [];
       };
       const alvoAgora = clamp(-R.top / Math.max(1, R.height - innerHeight));
-      if (!visto) { visto = true; if (!parado && alvoAgora > 0.55) { finalizar(c.Lsym + fase(alvoAgora, 0.6, 0.92) * (c.Ltot - c.Lsym)); T = alvoAgora; } }
+      // onde a corda do varal está para uma fração t da cena
+      const cordaEm = (t: number) => {
+        const u = fase(t, VARAL, FIM_VARAL);
+        return u < FLOR ? c.Lsym + (u / FLOR) * (c.Lvar - c.Lsym) : c.Lvar + ((u - FLOR) / (1 - FLOR)) * (c.Ltot - c.Lvar);
+      };
+      if (!visto) { visto = true; if (!parado && alvoAgora > VARAL) { finalizar(cordaEm(alvoAgora)); T = alvoAgora; } }
       if (!parado && R.bottom < innerHeight - 2 && (sc < C.solta || hC < c.Ltot - 4)) finalizar();
       const dt = Math.min(0.05, (agora - ultimo) / 1000);
       ultimo = agora;
@@ -417,19 +427,18 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
       const K = cor;
 
       // ---- quanto do traço já foi desenhado ----
-      const T_SYM = 0.46;
       let head = c.Lrest + fase(t, 0, T_SYM) * (c.Lsym - c.Lrest);
       scAnt = sc;
       if (parado) { sc = 99; hC = c.Ltot; vC = 0; }
       else if (sc < 0 && head >= c.Lsym - 1) sc = 0;
       else if (sc >= 0 && alvo < T_SYM - 0.05) { sc = -1; faixas = []; fogos = []; c.jan.piso.fill(0); } // voltou: a cena se refaz
-      else if (sc >= 0) sc += dt * (alvo > 0.62 ? 3.5 : 1); // já rolando para o varal: o clímax se apressa
+      else if (sc >= 0) sc += dt * (alvo > VARAL + 0.04 ? 2.5 : 1); // já rolando para o varal: o clímax se apressa
       const solta = sc >= C.solta;
-      const alvoC = c.Lsym + fase(t, 0.6, 0.92) * (c.Ltot - c.Lsym);
+      const alvoC = cordaEm(t);
       if (!parado) {
         if (!solta) { hC = c.Lsym; vC = 0; }
         else {
-          const k = alvo > 0.9 ? 140 : 38; // perto do fim da cena, a corda alcança a rolagem depressa
+          const k = alvo > FIM_VARAL - 0.04 ? 140 : 38; // perto do fim da cena, a corda alcança a rolagem depressa
           vC += (k * (alvoC - hC) - 1.8 * Math.sqrt(k) * vC) * dt; hC += vC * dt; hC = clamp(hC, c.Lsym, c.Ltot);
         }
       }
@@ -768,6 +777,8 @@ export function AberturaFita({ children }: { children: React.ReactNode }) {
 
       flags.forEach((f, j) => f.classList.toggle("on", head >= c.pinos[j] - 2));
       el.classList.toggle("fim", head >= c.Ltot - 4 || parado);
+      // o texto de apoio (anos, subtítulo, frase) entra quando a última letra é presa, não no último milímetro da corda
+      el.classList.toggle("texto", parado || head >= Math.max(...c.pinos) + 60);
       el.style.setProperty("--luz", `${(parado ? diag * 2 : iris * diag * 1.05 * Z).toFixed(1)}px`);
       el.style.setProperty("--luz-x", `${(c.centro.x * Z + ox).toFixed(1)}px`);
       el.style.setProperty("--luz-y", `${(c.centro.y * Z + oy).toFixed(1)}px`);

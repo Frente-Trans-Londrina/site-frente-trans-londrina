@@ -9,9 +9,14 @@ import { NAV } from "./site-nav";
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [rota, setRota] = useState(pathname);
 
-  // Fecha o menu ao trocar de rota e trava a rolagem do fundo enquanto ele cobre a tela.
-  useEffect(() => setOpen(false), [pathname]);
+  // Fecha o menu ao trocar de rota (ajuste de estado no render, sem efeito em cascata) e trava a rolagem do fundo
+  // enquanto ele cobre a tela.
+  if (rota !== pathname) {
+    setRota(pathname);
+    setOpen(false);
+  }
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };

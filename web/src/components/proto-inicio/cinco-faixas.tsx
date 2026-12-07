@@ -48,7 +48,7 @@ function Gancho({ href, children }: { href: string; children: React.ReactNode })
   return <Link className="pi-hook" href={href}>{children} <span aria-hidden="true">→</span></Link>;
 }
 
-export function VarianteD({ paleta = "A" }: { paleta?: string }) {
+export function VarianteD({ paleta = "C" }: { paleta?: string }) {
   const fitas = [VEICULOS.slice(0, Math.ceil(VEICULOS.length / 2)), VEICULOS.slice(Math.ceil(VEICULOS.length / 2))];
   return (
     <div className={`pf ${anton.variable} ${shri.variable} ${serif.variable}`} data-paleta={paleta}>

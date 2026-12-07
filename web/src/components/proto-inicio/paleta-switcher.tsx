@@ -1,5 +1,6 @@
 "use client";
-// PROTÓTIPO: barra para alternar a paleta por ?paleta= (Início e História). Só em desenvolvimento.
+// Seletor de paleta do Início e da História (?paleta=A|B|C; a C, Luca intensa, é a padrão). Visível também no site
+// publicado, para a Frente comparar; as setas do teclado só trocam a paleta em desenvolvimento.
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
@@ -15,6 +16,7 @@ export function PaletaSwitcher({ atual }: { atual: string }) {
   const idx = Math.max(0, PALETAS.findIndex((v) => v.k === atual));
   const ir = (d: number) => router.replace(`${path}?paleta=${PALETAS[(idx + d + PALETAS.length) % PALETAS.length].k}`, { scroll: false });
   useEffect(() => {
+    if (process.env.NODE_ENV === "production") return;
     const k = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest("input, textarea, [contenteditable]")) return;
       if (e.key === "ArrowLeft") ir(-1);
@@ -23,9 +25,8 @@ export function PaletaSwitcher({ atual }: { atual: string }) {
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   });
-  if (process.env.NODE_ENV === "production") return null;
   return (
-    <div className="proto-sw" role="toolbar" aria-label="Protótipo: paletas">
+    <div className="proto-sw" role="toolbar" aria-label="Paleta de cores">
       <button type="button" onClick={() => ir(-1)} aria-label="Paleta anterior">←</button>
       <span>{PALETAS[idx].k} · {PALETAS[idx].nome}</span>
       <button type="button" onClick={() => ir(1)} aria-label="Próxima paleta">→</button>

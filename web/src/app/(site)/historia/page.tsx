@@ -1,4 +1,4 @@
-// PROTÓTIPO em evolução: a História como varal de memória na fita da bandeira (mistura das variantes Fita e
+// a História como varal de memória na fita da bandeira (mistura das variantes Fita e
 // Varal), com paletas alternáveis por ?paleta=A|B|C (as mesmas do Início). As variantes A/B/C da página estão na
 // branch proto/historia-variantes; a linha do tempo simples, no c27cbfe.
 import type { Metadata } from "next";
@@ -16,7 +16,7 @@ export const instant = false;
 
 export default async function Historia({ searchParams }: PageProps<"/historia">) {
   const p = (await searchParams).paleta;
-  const paleta = typeof p === "string" && ["A", "B", "C"].includes(p) ? p : "A";
+  const paleta = typeof p === "string" && ["A", "B", "C"].includes(p) ? p : "C";
   return (
     <>
       <HistoriaVaral paleta={paleta} />

@@ -44,7 +44,7 @@ function Fonte({ m }: { m: Marco }) {
 
 const GIRO = [-1.6, 1.2, -0.7, 1.8, -1.2];
 
-export function HistoriaVaral({ paleta = "A" }: { paleta?: string }) {
+export function HistoriaVaral({ paleta = "C" }: { paleta?: string }) {
   return (
     <div className="hh hv" data-paleta={paleta}>
       <FitaVaral />
