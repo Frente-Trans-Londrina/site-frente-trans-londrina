@@ -395,7 +395,7 @@ html.still .wipe { display: none; }
 .tabbar { display: none; }
 @media (max-width: 1020px) {
   body { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
-  .tabbar { display: grid; position: fixed; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom, 0px)); z-index: 105; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 6px; border-radius: 28px; background: rgba(255, 255, 255, 0.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(20, 23, 43, 0.55); transition: transform 420ms var(--ease); }
+  .tabbar { display: grid; position: fixed; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom, 0px)); z-index: 105; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 6px; border-radius: 28px; background: rgba(255, 255, 255, 0.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(20, 23, 43, 0.55); transition: transform 420ms var(--ease); }
   .tabbar.hide { transform: translateY(calc(100% + 28px)); }
   .tabbar a, .tabbar button { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 54px; padding: 6px 1px; border-radius: 22px; border: 0; background: transparent; color: #3b4160; font: 700 0.64rem var(--font-jetbrains), monospace; letter-spacing: 0; white-space: nowrap; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background 250ms, transform 200ms var(--ease); }
   .tabbar a:active, .tabbar button:active { transform: scale(0.94); }
