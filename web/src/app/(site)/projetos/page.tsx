@@ -5,7 +5,7 @@ import { Words } from "@/components/words";
 
 export const metadata: Metadata = {
   title: "Projetos",
-  description: "Projetos e parcerias do Coletivo Tranvestigênere Frente Trans de Londrina.",
+  description: "Projetos e parcerias do Coletivo Travestigênere Frente Trans de Londrina.",
 };
 
 const INDEX = [
@@ -46,7 +46,7 @@ export default function Projetos() {
       <section className="sec">
         <div className="in">
           <p className="sub">
-            O Coletivo Tranvestigênere Frente Trans de Londrina desenvolve projetos próprios e em parceria com
+            O Coletivo Travestigênere Frente Trans de Londrina desenvolve projetos próprios e em parceria com
             instituições públicas, organizações da sociedade civil, universidades, profissionais, empresas e agentes
             culturais. Suas iniciativas estão fundamentadas nas demandas da população trans, travesti, transmasculina e
             não binária de Londrina e região, compreendendo diferentes campos de atuação, como a educação, a saúde, a

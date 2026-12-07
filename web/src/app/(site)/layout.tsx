@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Caveat, Hanken_Grotesk, JetBrains_Mono, Syne } from "next/font/google";
 import { MotionToggle } from "@/components/motion-toggle";
+import { SCRIPT_PALETA } from "@/components/paleta-rodape";
 import { PageWipe } from "@/components/page-wipe";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -18,8 +19,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${syne.variable} ${hanken.variable} ${mono.variable} ${hand.variable}`}>
+    // data-paleta muda no navegador antes da hidratação (escolha salva no aparelho): por isso suppressHydrationWarning
+    <html lang="pt-BR" data-paleta="C" className={`${syne.variable} ${hanken.variable} ${mono.variable} ${hand.variable}`} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_PALETA }} />
         <a className="skip" href="#conteudo">Pular para o conteúdo</a>
         <div className="stripe5" aria-hidden="true"><i /><i /><i /><i /><i /></div>
         <PageWipe />

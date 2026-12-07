@@ -1,9 +1,9 @@
 /* PROTÓTIPO: História "varal na fita" (prefixo hv). As variantes A/B/C estão na branch proto/historia-variantes. */
-.hh { --cream: #fff7f0; --noite: #14172b; overflow-x: clip; color: var(--ink); }
+.hh { --cream: #fff7f0; overflow-x: clip; color: var(--ink); }
 /* paletas (as mesmas do Início): A atual (marinho), B Luca (vinho + acentos), C Luca intensa (rosa forte) */
-html:has(.hh[data-paleta="B"]), html:has(.hh[data-paleta="C"]) { --ink: #412126; --fg: #412126; }
-.hh[data-paleta="B"] { --ink: #412126; --noite: #24101a; --pink: #f5a8b8; --blue: #5bcefa; }
-.hh[data-paleta="C"] { --ink: #412126; --noite: #2b1219; --pink: #e66f85; --blue: #5bcefa; }
+/* o rosa da fita na paleta: forte na Rosa intenso (padrão), o do Luca na Vinho; tinta e noite vêm do site */
+:is(html:not([data-paleta]), html[data-paleta="C"]) .hh { --pink: #e66f85; }
+html[data-paleta="B"] .hh { --pink: #f5a8b8; }
 .hh .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hh h1 { font: 800 clamp(2.6rem, 6.4vw, 5.6rem)/0.95 var(--font-syne), sans-serif; letter-spacing: -0.035em; max-width: 14ch; }
 .hh h3 { font: 700 clamp(1.2rem, 1.8vw, 1.5rem)/1.18 var(--font-syne), sans-serif; letter-spacing: -0.015em; }
@@ -57,7 +57,7 @@ html:has(.hh[data-paleta="B"]), html:has(.hh[data-paleta="C"]) { --ink: #412126;
 .hv-word { display: flex; gap: clamp(6px, 1vw, 14px); }
 .hv-depois { display: grid; gap: 18px; justify-items: start; }
 .hv-sub { font: 700 clamp(1.8rem, 3.4vw, 3rem)/1 var(--font-caveat), cursive; rotate: -3deg; margin-top: 4px; }
-.hv-lead { font-size: clamp(1.1rem, 1.7vw, 1.4rem); max-width: 40ch; line-height: 1.5; color: #1e2440; }
+.hv-lead { font-size: clamp(1.1rem, 1.7vw, 1.4rem); max-width: 40ch; line-height: 1.5; color: color-mix(in srgb, var(--ink) 88%, white); }
 .hv-idx { display: flex; flex-wrap: wrap; gap: 10px; }
 .hv-idx a { font: 800 1.1rem var(--font-syne), sans-serif; color: var(--ink); background: var(--cream); padding: 10px 18px; min-height: 44px; text-decoration: none; rotate: -1.5deg; box-shadow: 0 6px 10px -6px rgba(20, 23, 43, 0.5); transition: rotate 200ms var(--ease); }
 .hv-idx a:nth-child(even) { rotate: 1.5deg; background: var(--pink); }
@@ -110,7 +110,7 @@ html.still .hv-depois > * { transition: none; }
 .hv-card { position: relative; flex: 1 1 260px; max-width: 340px; display: grid; gap: 10px; align-content: start; justify-items: start; padding: 32px 24px 26px; background: #fff; color: var(--ink); rotate: var(--r); transform-origin: 50% -20px; box-shadow: 0 24px 30px -20px rgba(20, 23, 43, 0.55); }
 .hv-row.c0 .hv-card, .hv-row.c3 .hv-card { background: var(--cream); }
 .hv-card .hh-when { color: #b3294f; }
-.hv-card p:not(.hh-when) { color: #2a2f4d; }
+.hv-card p:not(.hh-when) { color: color-mix(in srgb, var(--ink) 90%, white); }
 .hv-card .hh-src { text-decoration-color: #b3294f; }
 
 .hv-coda { background: var(--ink); padding-block: clamp(110px, 12vw, 170px) clamp(150px, 16vw, 230px); }
@@ -148,7 +148,3 @@ html.still .hv-depois > * { transition: none; }
   100% { rotate: var(--r); }
 }
 
-/* barra do protótipo (só em dev) */
-.proto-sw { position: fixed; z-index: 300; top: 84px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; background: #000; color: #fff; font: 600 0.82rem var(--font-jetbrains), monospace; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
-.proto-sw span { padding-inline: 10px; }
-.proto-sw button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #333; color: #fff; cursor: pointer; }

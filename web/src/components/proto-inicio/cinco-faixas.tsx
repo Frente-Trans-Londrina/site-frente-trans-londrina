@@ -48,10 +48,10 @@ function Gancho({ href, children }: { href: string; children: React.ReactNode })
   return <Link className="pi-hook" href={href}>{children} <span aria-hidden="true">→</span></Link>;
 }
 
-export function VarianteD({ paleta = "C" }: { paleta?: string }) {
+export function VarianteD() {
   const fitas = [VEICULOS.slice(0, Math.ceil(VEICULOS.length / 2)), VEICULOS.slice(Math.ceil(VEICULOS.length / 2))];
   return (
-    <div className={`pf ${anton.variable} ${shri.variable} ${serif.variable}`} data-paleta={paleta}>
+    <div className={`pf ${anton.variable} ${shri.variable} ${serif.variable}`}>
       {/* Abertura: a bandeira viva */}
       <section className="pf-hero">
         {/* Reserva sem WebGL (e texto alternativo da logo): fica embaixo do canvas, que a cobre quando funciona */}

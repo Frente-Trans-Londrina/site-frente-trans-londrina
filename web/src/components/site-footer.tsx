@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { NAV } from "./site-nav";
+import { PaletaRodape } from "./paleta-rodape";
 
 // Rodapé escuro: a logo oficial como emblema grande, pintada com as listras da bandeira trans;
 // ao lado, o nome em três linhas (uma cor por palavra) e os links. As listras fecham a página.
@@ -33,10 +34,13 @@ export function SiteFooter() {
           </div>
           </div>
         </div>
-        <p className="fine">
-          Coletivo Tranvestigênere Frente Trans de Londrina, fundado em janeiro de 2021. As cores seguem a
-          bandeira trans, criada por Monica Helms em 1999.
-        </p>
+        <div className="fine">
+          <p>
+            Coletivo Travestigênere Frente Trans de Londrina, fundado em janeiro de 2021. As cores seguem a
+            bandeira trans, criada por Monica Helms em 1999.
+          </p>
+          <PaletaRodape />
+        </div>
       </div>
       <div className="fflag" aria-hidden="true"><i /><i /><i /><i /><i /></div>
     </footer>

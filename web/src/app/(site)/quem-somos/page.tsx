@@ -11,7 +11,7 @@ import { CANAIS } from "@/content/links";
 
 export const metadata: Metadata = {
   title: "Quem somos",
-  description: "Coletivo Tranvestigênere Frente Trans de Londrina, fundado em janeiro de 2021.",
+  description: "Coletivo Travestigênere Frente Trans de Londrina, fundado em janeiro de 2021.",
 };
 
 const INSTAGRAM = CANAIS.find((c) => c.url.includes("instagram.com"))?.url ?? "https://www.instagram.com/frentetranslondrina/";
@@ -28,7 +28,7 @@ export default function QuemSomos() {
               <span className="qs-t2"><Words text="muitas ações." start={2} /></span>
             </h1>
             <p className="lead">
-              Coletivo Tranvestigênere Frente Trans de Londrina, fundado em janeiro de 2021. Atua a partir das demandas
+              Coletivo Travestigênere Frente Trans de Londrina, fundado em janeiro de 2021. Atua a partir das demandas
               da população trans de Londrina e região.
             </p>
           </div>

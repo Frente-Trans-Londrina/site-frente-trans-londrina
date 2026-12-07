@@ -6,15 +6,21 @@
   --surface: #ffffff;
   --surface2: #f3f8ff;
   --line: #e6e0f1;
-  --fg: #14172b;
+  --fg: #412126;
   --muted: #555b7a;
-  --ink: #14172b;
+  --ink: #412126;
+  --noite: #2b1219;
   --blue: #5bcefa;
   --pink: #f5a9b8;
   --rose: #b3294f;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sl: clamp(20px, 3.2vw, 48px);
 }
+/* Paletas do site inteiro (seletor no rodapé; escolha salva no aparelho; ?paleta= também vale).
+   Rosa intenso (C) é a padrão: são os valores do :root acima. Muda tinta, texto e noite; o Início e a História
+   ajustam o rosa nos próprios arquivos. */
+html[data-paleta="A"] { --ink: #14172b; --fg: #14172b; --noite: #14172b; }
+html[data-paleta="B"] { --noite: #24101a; }
 
 
 * { box-sizing: border-box; }
@@ -39,7 +45,7 @@ img { max-width: 100%; }
 .hand { font: 700 clamp(1.4rem, 2.6vw, 2.1rem) var(--font-caveat), cursive; color: var(--rose); display: block; transform: rotate(-2deg); transform-origin: left; }
 .mk { background: linear-gradient(transparent 52%, rgba(255, 255, 255, 0.85) 52% 94%, transparent 94%); padding: 0 0.08em; }
 .wv { text-decoration: underline wavy #fff; text-decoration-thickness: 0.09em; text-underline-offset: 0.13em; text-decoration-skip-ink: none; }
-.lead { font-size: clamp(1.12rem, 1.7vw, 1.4rem); line-height: 1.5; max-width: 44ch; color: #394060; }
+.lead { font-size: clamp(1.12rem, 1.7vw, 1.4rem); line-height: 1.5; max-width: 44ch; color: color-mix(in srgb, var(--ink) 86%, white); }
 .statement { font: 600 clamp(1.6rem, 3.3vw, 2.8rem)/1.2 var(--font-hanken), sans-serif; letter-spacing: -0.014em; max-width: 28ch; text-wrap: pretty; }
 
 .skip { position: absolute; left: 16px; top: -60px; background: var(--fg); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 300; font-weight: 700; }
@@ -62,7 +68,7 @@ img { max-width: 100%; }
 @keyframes hflow { to { transform: translateY(-8.5px); } }
 @keyframes hbeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.1); } 28% { transform: scale(1); } 42% { transform: scale(1.06); } }
 .nav { display: flex; gap: 2px; align-items: center; }
-.nav a { text-decoration: none; font: 500 0.8rem var(--font-jetbrains), monospace; letter-spacing: 0.03em; padding: 8px 12px; border-radius: 999px; color: #3b4160; transition: color 160ms, background 160ms; }
+.nav a { text-decoration: none; font: 500 0.8rem var(--font-jetbrains), monospace; letter-spacing: 0.03em; padding: 8px 12px; border-radius: 999px; color: color-mix(in srgb, var(--ink) 84%, white); transition: color 160ms, background 160ms; }
 .nav a:hover { color: var(--ink); background: rgba(20, 23, 43, 0.06); }
 .nav a[aria-current="page"] { color: var(--ink); background: linear-gradient(90deg, var(--blue), var(--pink)); }
 .burger { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--fg); cursor: pointer; place-items: center; }
@@ -121,7 +127,7 @@ img { max-width: 100%; }
 /* Bandeiras: uma fileira só, como combinado na reunião de 11/11 */
 .flagsec { margin-top: clamp(56px, 8vw, 100px); padding-block: clamp(64px, 9vw, 110px); background: linear-gradient(180deg, #fffafd 0%, #e4f6ff 38%, #ffe8ef 100%); overflow: hidden; }
 .flagsec .head { display: grid; gap: 12px; justify-items: center; text-align: center; margin-bottom: clamp(30px, 5vw, 56px); }
-.flagsec .head p { color: #3b4160; font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
+.flagsec .head p { color: color-mix(in srgb, var(--ink) 84%, white); font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
 .fmq { display: flex; overflow: hidden; padding: 20px 0; }
 .fmq .track { display: flex; flex: none; gap: 24px; padding-right: 24px; animation: fslide 70s linear infinite; }
 .fmq:hover .track { animation-play-state: paused; }
@@ -135,7 +141,7 @@ img { max-width: 100%; }
 .cband { margin-top: clamp(56px, 8vw, 110px); text-align: center; padding-block: clamp(70px, 11vw, 130px); background: linear-gradient(180deg, #fff, #eaf7ff 60%, #ffe8ef); }
 .cband .in { display: grid; gap: 22px; justify-items: center; }
 .cband h2 { max-width: 22ch; }
-.cband p { max-width: 46ch; color: #394060; }
+.cband p { max-width: 46ch; color: color-mix(in srgb, var(--ink) 86%, white); }
 
 /* Placeholders do protótipo: marcam o que ainda vem da frente */
 .phi { display: inline-block; font: 700 0.72em var(--font-jetbrains), monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); background: repeating-linear-gradient(135deg, #cdeffd 0 8px, #fcd3de 8px 16px); border: 1.5px dashed #ee7f9c; border-radius: 8px; padding: 2px 9px; vertical-align: middle; white-space: nowrap; }
@@ -239,7 +245,16 @@ main > .sec:last-child { padding-bottom: clamp(56px, 8vw, 110px); }
 .foot a:hover { color: #f5a9b8; text-decoration: underline; text-underline-offset: 4px; }
 .foot li { color: #c9c6da; }
 .foot :focus-visible { outline-color: #f5a9b8; }
-.foot .fine { margin-top: clamp(48px, 6vw, 80px); padding-block: 20px clamp(24px, 3vw, 36px); border-top: 1px solid rgba(255, 246, 239, 0.16); color: #a9a6bd; font-size: 0.85rem; }
+.foot .fine { margin-top: clamp(48px, 6vw, 80px); padding-block: 20px clamp(24px, 3vw, 36px); border-top: 1px solid rgba(255, 246, 239, 0.16); color: color-mix(in srgb, #fff7f0 72%, var(--ink)); font-size: 0.85rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; }
+.foot .fine p { max-width: 80ch; }
+/* seletor de cores do site: preferência, discreta, no rodapé */
+.fpal { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fpal span { font: 500 0.74rem var(--font-jetbrains), monospace; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 4px; }
+.fpal button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(255, 246, 239, 0.28); border-radius: 999px; background: transparent; color: #fff7f0; font: 500 0.82rem var(--font-hanken), sans-serif; cursor: pointer; }
+.fpal button:hover { border-color: #fff7f0; }
+.fpal button[aria-pressed="true"] { background: #fff7f0; color: var(--ink); border-color: #fff7f0; }
+.fpal i { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255, 246, 239, 0.6); }
+.fpal-A { background: #14172b; } .fpal-B { background: #412126; } .fpal-C { background: #e66f85; }
 .fflag { display: grid; grid-template-rows: repeat(5, 7px); }
 .fflag i:nth-child(1), .fflag i:nth-child(5) { background: var(--blue); }
 .fflag i:nth-child(2), .fflag i:nth-child(4) { background: var(--pink); }
@@ -397,7 +412,7 @@ html.still .wipe { display: none; }
   body { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
   .tabbar { display: grid; position: fixed; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom, 0px)); z-index: 105; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 6px; border-radius: 28px; background: rgba(255, 255, 255, 0.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(20, 23, 43, 0.55); transition: transform 420ms var(--ease); }
   .tabbar.hide { transform: translateY(calc(100% + 28px)); }
-  .tabbar a, .tabbar button { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 54px; padding: 6px 1px; border-radius: 22px; border: 0; background: transparent; color: #3b4160; font: 700 0.64rem var(--font-jetbrains), monospace; letter-spacing: 0; white-space: nowrap; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background 250ms, transform 200ms var(--ease); }
+  .tabbar a, .tabbar button { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 54px; padding: 6px 1px; border-radius: 22px; border: 0; background: transparent; color: color-mix(in srgb, var(--ink) 84%, white); font: 700 0.64rem var(--font-jetbrains), monospace; letter-spacing: 0; white-space: nowrap; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background 250ms, transform 200ms var(--ease); }
   .tabbar a:active, .tabbar button:active { transform: scale(0.94); }
   .tabbar svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .tabbar [aria-current="page"] { background: linear-gradient(90deg, var(--blue), var(--pink)); color: var(--ink); }
@@ -511,7 +526,7 @@ html.still .irow::before, html.still .irow .go { transition: none; }
 .fx-band { flex: 1 1 0; min-height: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); grid-template-areas: "name side"; align-items: center; column-gap: 4vw; padding-inline: max(20px, 4vw); background: var(--bg); color: var(--fg); transition: flex-grow 850ms var(--ease); }
 .fx-band[data-on] { flex-grow: 6; }
 .fx-name { grid-area: name; min-width: 0; font: 800 clamp(1.6rem, 5.2vh, 3.4rem)/0.92 var(--font-syne), sans-serif; letter-spacing: -0.045em; white-space: nowrap; transition: font-size 850ms var(--ease); }
-.fx-band[data-on] .fx-name { white-space: normal; font-size: clamp(3rem, min(12vh, 4.8vw), 7rem); }
+.fx-band[data-on] .fx-name { white-space: normal; font-size: clamp(3rem, min(12vh, 4.2vw), 6rem); }
 .fx-name button { font: inherit; letter-spacing: inherit; color: inherit; text-align: left; padding: 0; border: 0; background: none; cursor: pointer; }
 .fx-band[data-on] .fx-name button { cursor: default; }
 .fx-name button:focus-visible, .fx-go:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
@@ -545,7 +560,7 @@ html.still .fx-band { grid-template-rows: auto; }
 html.still .fx { height: auto; }
 html.still .fx-pin { position: static; height: auto; }
 html.still .fx-band { flex: none; padding-block: clamp(48px, 7vw, 96px); }
-html.still .fx-band .fx-name { white-space: normal; font-size: clamp(2.2rem, 6vw, 5.5rem); }
+html.still .fx-band .fx-name { white-space: normal; font-size: clamp(2.2rem, 4.2vw, 5rem); } /* a palavra mais longa ("Participação") cabe na coluna */
 html.still .fx-band, html.still .fx-band * { transition: none; }
 
 /* ===== Quem somos · capítulos ===== */
