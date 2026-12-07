@@ -1,21 +1,22 @@
 import Link from "next/link";
 import { NAV } from "./site-nav";
 
-// Rodapé escuro: a logo oficial (em traço claro) com o nome em três linhas, uma cor da bandeira
-// trans por palavra; navegação e contatos ao lado; as cinco listras da bandeira fecham a página.
+// Rodapé escuro: a logo oficial como emblema grande, pintada com as listras da bandeira trans;
+// ao lado, o nome em três linhas (uma cor por palavra) e os links. As listras fecham a página.
 export function SiteFooter() {
   return (
     <footer className="foot">
       <div className="in">
         <div className="ftop">
-          <Link className="flock" href="/inicio" aria-label="Frente Trans Londrina, página inicial">
+          <Link className="femblem" href="/inicio" aria-label="Frente Trans Londrina, página inicial">
             <span className="flogo" aria-hidden="true" />
-            <span className="fsign" aria-hidden="true">
+          </Link>
+          <div className="fmain">
+            <p className="fsign" aria-hidden="true">
               <span className="fs-a">Frente</span>
               <span className="fs-b">Trans</span>
               <span className="fs-c">Londrina</span>
-            </span>
-          </Link>
+            </p>
           <div className="fcols">
             <nav aria-label="Rodapé">
               <h4>Navegar</h4>
@@ -29,6 +30,7 @@ export function SiteFooter() {
                 <li>Londrina, Paraná</li>
               </ul>
             </div>
+          </div>
           </div>
         </div>
         <p className="fine">

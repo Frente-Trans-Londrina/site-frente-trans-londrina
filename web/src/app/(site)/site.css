@@ -218,15 +218,20 @@ img { max-width: 100%; }
 /* Sem respiro branco antes do rodapé: a página emenda direto nele. Páginas que terminam num .sec
    ganham o espaço por dentro, na própria cor. */
 main > .sec:last-child { padding-bottom: clamp(56px, 8vw, 110px); }
-.ftop { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: clamp(32px, 6vw, 96px); }
-/* Assinatura: logo + nome em três linhas; tudo medido em em do nome, para a logo acompanhar */
-.flock { display: inline-flex; align-items: center; gap: 0.32em; font-size: clamp(2.6rem, 4.4vw, 4.4rem); text-decoration: none; }
-.flogo { flex: none; height: 2.7em; aspect-ratio: 500 / 391; background: #fff6ef; -webkit-mask: url(/logo-frente-trans-sem-fundo.png) center / contain no-repeat; mask: url(/logo-frente-trans-sem-fundo.png) center / contain no-repeat; rotate: -6deg; }
-.fsign { display: grid; font: 800 1em/0.88 var(--font-syne), sans-serif; letter-spacing: -0.05em; }
+.ftop { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(32px, 6vw, 110px); }
+/* Emblema: a logo oficial grande, recortada por máscara e pintada com as listras da bandeira */
+.femblem { display: block; border-radius: 12px; }
+.flogo { display: block; height: clamp(230px, 25vw, 360px); aspect-ratio: 500 / 391; rotate: -6deg;
+  background: linear-gradient(#5bcefa 0 20%, #f5a9b8 20% 40%, #fff 40% 60%, #f5a9b8 60% 80%, #5bcefa 80%);
+  -webkit-mask: url(/logo-frente-trans-sem-fundo.png) center / contain no-repeat; mask: url(/logo-frente-trans-sem-fundo.png) center / contain no-repeat;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45)); transition: rotate 500ms var(--ease); }
+.femblem:hover .flogo { rotate: 0deg; }
+.femblem:focus-visible { outline: 3px solid #f5a9b8; outline-offset: 10px; }
+.fmain { display: grid; gap: clamp(28px, 3.4vw, 44px); justify-items: start; }
+.fsign { display: grid; font: 800 clamp(2.6rem, 4.6vw, 4.6rem)/0.88 var(--font-syne), sans-serif; letter-spacing: -0.05em; }
 /* Cada palavra numa cor da bandeira trans: azul, branco e rosa */
 .fsign .fs-a { color: #5bcefa; } .fsign .fs-b { color: #fff; } .fsign .fs-c { color: #f5a9b8; }
-.flock:focus-visible { outline: 3px solid #f5a9b8; outline-offset: 8px; }
-.fcols { justify-self: end; display: grid; grid-template-columns: max-content max-content; gap: clamp(24px, 3vw, 48px); padding-bottom: 0.5rem; }
+.fcols { display: grid; grid-template-columns: max-content max-content; gap: clamp(28px, 4vw, 64px); }
 .foot h4 { font: 700 0.95rem var(--font-hanken), sans-serif; color: #5bcefa; margin-bottom: 14px; }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .foot .fnav { gap: 8px; }
@@ -239,13 +244,17 @@ main > .sec:last-child { padding-bottom: clamp(56px, 8vw, 110px); }
 .fflag i:nth-child(1), .fflag i:nth-child(5) { background: var(--blue); }
 .fflag i:nth-child(2), .fflag i:nth-child(4) { background: var(--pink); }
 .fflag i:nth-child(3) { background: #fff; }
-@media (max-width: 1099px) { .ftop { grid-template-columns: minmax(0, 1fr); align-items: start; } .fcols { justify-self: start; } }
-@media (max-width: 560px) {
-  .flock { flex-direction: column; align-items: flex-start; gap: 0.3em; font-size: clamp(2.2rem, 12.5vw, 3.2rem); }
-  .flogo { height: 2.2em; }
-  .foot .fnav { grid-template-columns: repeat(2, max-content); column-gap: 36px; }
-  .fcols { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 899px) {
+  .ftop { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 28px; }
+  .flogo { height: auto; width: min(68vw, 340px); }
 }
+@media (max-width: 560px) {
+  .fsign { font-size: clamp(2.4rem, 13vw, 3.4rem); }
+  .fcols { grid-template-columns: minmax(0, 1fr); }
+  .foot .fnav { grid-template-columns: repeat(2, max-content); column-gap: 36px; }
+}
+/* Com a barra de navegação de baixo, o fim do rodapé precisa ficar acima dela */
+@media (max-width: 1020px) { .fflag { margin-bottom: calc(-1 * (86px + env(safe-area-inset-bottom, 0px))); padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); background: var(--ink); } }
 
 @media (max-width: 860px) {
   .summary, .origin, .twocol { grid-template-columns: minmax(0, 1fr); }
