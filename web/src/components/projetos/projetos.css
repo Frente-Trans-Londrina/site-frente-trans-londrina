@@ -69,19 +69,22 @@ html.still .pp-ransom .L { rotate: 0deg; }
 .pj-uel span { margin-top: 6px; font: 600 1rem var(--font-hanken), sans-serif; letter-spacing: 0; color: var(--rose); }
 /* Travessias: a capa do livro */
 .pj-livro { position: relative; justify-self: center; width: min(100%, 420px); }
-.pj-livro-capa { position: relative; display: grid; align-content: space-between; aspect-ratio: 2 / 3; padding: 28px 26px 26px 38px; background: linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 10px, transparent 10px 14px), linear-gradient(160deg, var(--blue) 0 34%, var(--pink) 34% 66%, #fff 66%); color: var(--ink); rotate: 3deg; box-shadow: 14px 26px 40px -18px rgba(20, 23, 43, 0.55); }
-.pj-livro-capa-selo { font: 700 0.78rem var(--font-hanken), sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
-.pj-livro-capa-t { font: 600 clamp(2rem, 4vw, 3rem)/0.98 var(--font-serif), Georgia, serif; font-style: italic; letter-spacing: -0.02em; }
-.pj-livro-capa-n { font: 600 1.05rem var(--font-hanken), sans-serif; }
-.pj-livro-capa-n b { display: block; font: 800 clamp(4rem, 9vw, 6rem)/0.85 var(--font-syne), sans-serif; letter-spacing: -0.05em; }
-.pj-livro-selo { position: absolute; width: 44%; right: -14%; bottom: -8%; color: var(--rose); rotate: -14deg; }
-/* TRAVA: letreiro de cinema com lâmpadas */
-.pj-letreiro { display: grid; gap: 16px; justify-items: center; padding: clamp(28px, 4vw, 46px) clamp(20px, 3vw, 36px); border-radius: 10px; background: #1b0b10; text-align: center;
-  box-shadow: inset 0 0 0 4px #2d151b, 0 30px 40px -24px rgba(0, 0, 0, 0.8);
-  background-image: radial-gradient(circle, #ffe7a6 0 3.5px, transparent 4.5px), radial-gradient(circle, #ffe7a6 0 3.5px, transparent 4.5px);
-  background-size: 26px 26px, 26px 26px; background-position: 0 0, 0 100%; background-repeat: repeat-x; }
-.pj-letreiro-t { margin: 0; font: 400 clamp(4.4rem, 12vw, 9rem)/0.9 var(--font-anton), sans-serif; letter-spacing: 0.04em; color: var(--pink); text-shadow: 0 0 22px rgba(245, 169, 184, 0.55); }
-.pj-letreiro-s { margin: 0; font: 700 clamp(0.9rem, 1.4vw, 1.1rem)/1.4 var(--font-hanken), sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
+/* o livro como objeto: capa em SVG, lombada à esquerda e o miolo de páginas aparecendo à direita */
+.pj-livro-obj { position: relative; rotate: 3deg; box-shadow: 16px 28px 40px -18px rgba(20, 23, 43, 0.6); }
+.pj-livro-obj::before { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 14px; background: linear-gradient(90deg, rgba(0, 0, 0, 0.32), rgba(255, 255, 255, 0.28) 45%, rgba(0, 0, 0, 0.12) 70%, transparent); }
+.pj-livro-obj::after { content: ""; position: absolute; z-index: -1; top: 5px; bottom: 5px; right: -9px; width: 12px; border-radius: 0 3px 3px 0; background: repeating-linear-gradient(90deg, #f6eee4 0 1.5px, #d8ccbf 1.5px 3px); box-shadow: inset 0 0 0 1px rgba(65, 33, 38, 0.25); }
+.pj-livro-svg { display: block; width: 100%; height: auto; }
+.pj-livro-t { font: 600 italic 40px var(--font-serif), Georgia, serif; fill: var(--ink); letter-spacing: -0.5px; }
+.pj-livro-n { font: 800 58px var(--font-syne), sans-serif; fill: var(--ink); letter-spacing: -3px; }
+.pj-livro-n2 { font: 600 17px var(--font-hanken), sans-serif; fill: var(--ink); }
+.pj-livro-ed { font: 700 8px var(--font-hanken), sans-serif; fill: var(--ink); letter-spacing: 0.6px; text-transform: uppercase; }
+.pj-livro-selo { position: absolute; width: 40%; right: -18%; top: 34%; color: var(--rose); rotate: -14deg; }
+/* TRAVA: cinema ao ar livre na Concha (SVG em artes.tsx), estático pelo mesmo motivo dos Vagalumes */
+.pj-cine { position: relative; display: grid; align-content: start; justify-items: start; aspect-ratio: 4 / 5; max-height: 540px; padding: clamp(18px, 2.6vw, 28px); overflow: hidden; border-radius: 4px; background: #12070d; box-shadow: 0 30px 40px -24px rgba(0, 0, 0, 0.7); rotate: -1.5deg; }
+.pj-cine svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pj-cine-t { font: 400 54px var(--font-anton), sans-serif; fill: var(--ink); }
+.pj-cine-sub { position: relative; display: grid; gap: 2px; margin: 0; padding: 6px 12px 7px; background: var(--pink); color: var(--ink); font: 800 clamp(1rem, 1.5vw, 1.2rem)/1.1 var(--font-syne), sans-serif; letter-spacing: -0.01em; rotate: -2deg; box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.6); }
+.pj-cine-sub span { font: 700 0.78rem var(--font-hanken), sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
 
 
 /* ---------- capa, fita e ingressos ---------- */
@@ -137,8 +140,7 @@ html.still .pp-ransom .L { rotate: 0deg; }
 .pj-arte > * { width: 100%; }
 .pj-arte .pj-jornada { padding: clamp(22px, 3vw, 36px); }
 .pj-arte .pj-jornada .pp-ransom { font-size: clamp(2rem, 4vw, 3.4rem); }
-.pj-arte .pj-livro { width: min(86%, 330px); margin-bottom: 8%; }
-.pj-arte .pj-letreiro-t { font-size: clamp(3.6rem, 8vw, 6.4rem); }
+.pj-arte .pj-livro { width: min(80%, 320px); margin-bottom: 8%; }
 .pj-arte .pj-uel { margin-top: clamp(30px, 4vw, 48px); }
 .pj-arte .pj-conselhos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .pj-arte .pj-carimbo b { font-size: clamp(1.05rem, 1.8vw, 1.6rem); }
@@ -148,7 +150,8 @@ html.still .pp-ransom .L { rotate: 0deg; }
   .pj-ing { grid-template-columns: minmax(0, 1fr); }
   .pj-arte { grid-row: 1; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 32px 22px 28px; }
   .pj-canhoto.pj-arte::before { top: auto; bottom: -1px; }
-  .pj-arte .pj-livro { width: min(62%, 260px); }
+  .pj-arte .pj-livro { width: min(64%, 270px); }
+  .pj-arte .pj-cine { width: min(100%, 420px); }
 }
 @media (max-width: 600px) {
   .pj-nome { font-size: clamp(1.6rem, 7.6vw, 2.2rem); }
@@ -166,3 +169,4 @@ html.still .pp-ransom .L { rotate: 0deg; }
 .pj-vaga-nome { position: relative; margin: 0; font: 800 clamp(2.8rem, 5.4vw, 4.6rem)/0.84 var(--font-syne), sans-serif; letter-spacing: -0.045em; text-shadow: 0 0 28px rgba(255, 214, 110, 0.55), 0 0 2px rgba(255, 233, 168, 0.9); }
 .pj-vaga-sub { position: relative; margin: 14px 0 0; padding: 5px 12px; background: var(--pink); color: var(--ink); font: 700 0.9rem var(--font-hanken), sans-serif; letter-spacing: 0.06em; text-transform: uppercase; rotate: -2deg; }
 @media (max-width: 900px) { .pj-vaga { aspect-ratio: 5 / 4; } }
+@media (max-width: 600px) { .pj-cine-sub { font-size: 0.92rem; white-space: nowrap; } }
