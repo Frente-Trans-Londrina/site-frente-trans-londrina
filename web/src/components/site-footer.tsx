@@ -26,6 +26,7 @@ export function SiteFooter() {
             <div>
               <h4>Contato</h4>
               <ul>
+                <li><a href="mailto:coletivofrentetranslondrina@gmail.com">coletivofrentetranslondrina@gmail.com</a></li>
                 <li><a href="https://www.instagram.com/frentetranslondrina/" target="_blank" rel="noopener noreferrer">Instagram @frentetranslondrina <span aria-hidden="true">↗</span></a></li>
                 <li><a href="https://londrinacultura.londrina.pr.gov.br/agente/2699/" target="_blank" rel="noopener noreferrer">Londrina Cultura <span aria-hidden="true">↗</span></a></li>
                 <li>Londrina, Paraná</li>
