@@ -9,6 +9,8 @@
 .pp-ficha { display: grid; gap: 14px; margin: 0; }
 .pp-ficha div { display: grid; gap: 3px; }
 .pp-ficha dt { font: 700 0.82rem/1.2 var(--font-hanken), sans-serif; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.78; }
+/* sobre o rosa forte da paleta Rosa intenso (#ff5c93) o rótulo a 78% caía para 3,4:1 */
+.pj-rosa .pp-ficha dt { opacity: 1; }
 .pp-ficha dd { margin: 0; font: 600 1.06rem/1.4 var(--font-hanken), sans-serif; text-wrap: pretty; }
 
 .pp-credito { margin: 0; padding: 12px 14px; border: 1.5px solid currentColor; font: 700 0.78rem/1.5 var(--font-hanken), sans-serif; letter-spacing: 0.04em; max-width: 62ch; }

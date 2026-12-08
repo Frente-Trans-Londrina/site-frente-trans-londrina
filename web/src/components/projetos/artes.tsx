@@ -72,6 +72,15 @@ export const ARTE: Record<string, (p: Projeto) => ReactNode> = {
       <p className="pj-gratis">Gratuita e aberta</p>
     </div>
   ),
+  // provisória: reaproveita o molde da Jornada (recorte + tiras) até a arte própria da oficina
+  "defesa-pessoal": () => (
+    <div className="pj-jornada" aria-hidden="true">
+      <Recorte texto="Defesa pessoal" />
+      <p className="pj-tira"><b>29 nov</b> · 2026</p>
+      <p className="pj-tira pj-tira-2"><b>15h–17h</b> Zerão</p>
+      <p className="pj-gratis">Para pessoas trans</p>
+    </div>
+  ),
   vagalumes: () => (
     <div className="pj-vaga" aria-hidden="true">
       <NoiteDeVagalumes />

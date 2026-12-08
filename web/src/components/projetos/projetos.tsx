@@ -46,7 +46,7 @@ export function Projetos() {
       <section className="pj-ingressos" aria-label="Projetos">
         <div className="in pj-lista">
           {PROJETOS.map((p, i) => (
-            <article key={p.id} id={p.id} className={`pj-ing pj-${COR[i]}`} aria-labelledby={`${p.id}-h`} style={{ "--r": `${GIRO[i]}deg` } as CSSProperties}>
+            <article key={p.id} id={p.id} className={`pj-ing pj-${COR[i % COR.length]}`} aria-labelledby={`${p.id}-h`} style={{ "--r": `${GIRO[i % GIRO.length]}deg` } as CSSProperties}>
               <div className="pj-corpo">
                 <p className="pj-area">{p.area}</p>
                 <h2 id={`${p.id}-h`} className="pj-nome">{p.nome}</h2>

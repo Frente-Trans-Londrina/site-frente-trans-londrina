@@ -171,6 +171,32 @@ export const PROJETOS: Projeto[] = [
       },
     ],
   },
+  {
+    id: "defesa-pessoal",
+    nome: "Oficina de defesa pessoal para pessoas trans",
+    curto: "Defesa pessoal",
+    area: "Saúde e autocuidado",
+    resumo: "Oficina de 29 de novembro de 2026, no Zerão, para fortalecer a autonomia e a segurança da população trans.",
+    ficha: [
+      { rotulo: "Quando", valor: "29 de novembro de 2026, das 15h às 17h" },
+      { rotulo: "Onde", valor: "Zerão, Londrina" },
+      { rotulo: "Ministrada por", valor: "Mandy Landucci" },
+    ],
+    destaque: ["Oficina", "2026"],
+    fontes: [],
+    texto: [
+      {
+        paragrafos: [
+          "No dia 29 de novembro de 2026, a Frente Trans Londrina realizou uma oficina de defesa pessoal voltada para pessoas trans da comunidade de Londrina. A atividade aconteceu no Zerão, das 15h às 17h, e foi ministrada por Mandy Landucci, reunindo participantes em um espaço de aprendizado, troca de experiências e fortalecimento coletivo.",
+          "A oficina teve início com uma apresentação entre todas as pessoas presentes, criando um ambiente acolhedor e propício para a construção de confiança entre o grupo. Em seguida, foi realizada uma conversa sobre os principais pilares da defesa pessoal, abordando conceitos fundamentais relacionados à prevenção, percepção de riscos, autocuidado e tomada de decisões em situações de ameaça.",
+          "Após um momento de alongamento e aquecimento, as atividades práticas foram iniciadas com a apresentação de conceitos básicos de guarda, defesa, chutes e socos. Ao longo da tarde, as pessoas participantes puderam aprender e praticar técnicas de liberação de agarrões nos braços, saídas de situações de enforcamento e formas de escapar de abraços e contenções pela frente e pelas costas.",
+          "Também foram trabalhadas introduções a técnicas de torção voltadas para a fuga de situações de risco, sempre com foco na proteção da integridade física e na criação de oportunidades para buscar segurança. Durante toda a atividade, foi reforçada a importância do treinamento constante para o aprimoramento dos movimentos e da preparação necessária para que essas técnicas possam ser utilizadas com eficiência caso haja necessidade.",
+          "Outro tema abordado foi a importância da prática regular de exercícios físicos para o desenvolvimento do condicionamento corporal, da resistência e da coordenação motora, aspectos que contribuem significativamente para a capacidade de reação e autoproteção.",
+          "Mais do que uma atividade prática, a oficina representou um momento de fortalecimento da autonomia e da segurança da população trans, promovendo conhecimento, acolhimento e ferramentas que podem auxiliar na preservação da integridade física e do bem-estar das pessoas participantes.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const FOTOS_JORNADA_2025 = "https://projetos.uel.br/praxis/jornada-pela-visibilidade-trans-2025/";
