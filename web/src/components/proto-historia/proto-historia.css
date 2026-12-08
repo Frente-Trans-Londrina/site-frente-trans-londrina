@@ -76,7 +76,7 @@ html[data-paleta="B"] .hh { --pink: #f5a8b8; }
 .hv-pular:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
 @keyframes hv-bob { 50% { translate: 0 4px; } }
 /* celular: a dedada percorre mais que a roda; um pouco mais de pista para o clímax não ser atropelado (medido em 07/12) */
-@media (max-width: 700px) { html:not(.still) .hv-stage { height: 340svh; } }
+@media (max-width: 700px) { html:not(.still) .hv-stage:not(.est) { height: 340svh; } }
 @media (max-width: 700px) { .hv-hint { top: 18svh; bottom: auto; left: 20px; max-width: calc(100vw - 40px); } }
 .hv-tela[data-t="on"] .hv-hint, .hv-tela.fim .hv-hint { opacity: 0; translate: 0 20px; pointer-events: none; visibility: hidden; transition: opacity 400ms, translate 400ms var(--ease), visibility 0s 400ms; } /* escondido: fora do teclado também */
 
@@ -98,10 +98,10 @@ html[data-paleta="B"] .hh { --pink: #f5a8b8; }
 .hv-tela.texto .hv-depois > :nth-child(3) { transition-delay: 240ms; }
 
 /* movimento pausado: sem cena, varal já montado */
-html.still .hv-stage { height: auto; }
-html.still .hv-tela { position: relative; height: auto; min-height: 100svh; padding-block: 60px; }
-html.still .hv-tela .hv-flag { animation: none; transition: none; }
-html.still .hv-depois > * { transition: none; }
+html.still .hv-stage, .hv-stage.est { height: auto; }
+html.still .hv-tela, .est .hv-tela { position: relative; height: auto; min-height: 100svh; padding-block: 60px; }
+html.still .hv-tela .hv-flag, .est .hv-tela .hv-flag { animation: none; transition: none; }
+html.still .hv-depois > *, .est .hv-depois > * { transition: none; }
 @media (prefers-reduced-motion: reduce) { .hv-stage { height: auto; } .hv-tela { position: relative; height: auto; min-height: 100svh; padding-block: 60px; } }
 
 .hv-row { padding-block: clamp(80px, 9vw, 120px) clamp(60px, 7vw, 100px); scroll-margin-top: 40px; }

@@ -515,59 +515,23 @@ html.still .irow::before, html.still .irow .go { transition: none; }
   .qs-in > .qs-copy { margin-top: calc(-1 * min(14vw, 70px)); }
 }
 
-/* ===== Quem somos · O que fazemos: as frentes como faixas da bandeira (sanfona presa à rolagem) ===== */
-.fx { position: relative; height: calc(var(--n, 4) * 105svh); background: var(--ink); }
-.fx-pin { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; padding-top: 74px; }
-.fx-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px max(20px, 4vw); color: #fff6ef; }
-.fx-top h2 { font: 700 clamp(1.1rem, 1.6vw, 1.45rem)/1 var(--font-syne), sans-serif; letter-spacing: -0.01em; }
-.fx-dica { margin: 0 0 0 auto; font: 600 0.95rem var(--font-hanken), sans-serif; color: #fff6ef; opacity: 0.9; }
-.fx-dica span { display: inline-block; animation: fx-dica 1.8s var(--ease) infinite; }
-@keyframes fx-dica { 0%, 100% { translate: 0 0; } 50% { translate: 0 4px; } }
-html.still .fx-dica span { animation: none; }
-@media (max-width: 600px) { .fx-dica { font-size: 0.82rem; } }
-.fx-prog { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.fx-prog li { width: clamp(22px, 3vw, 40px); height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.18); transition: background 500ms; }
-.fx-prog li[data-on] { background: var(--c); }
-.fx-bands { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.fx-band { flex: 1 1 0; min-height: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); grid-template-areas: "name side"; align-items: center; column-gap: 4vw; padding-inline: max(20px, 4vw); background: var(--bg); color: var(--fg); transition: flex-grow 850ms var(--ease); }
-.fx-band[data-on] { flex-grow: 6; }
-.fx-name { grid-area: name; min-width: 0; font: 800 clamp(1.6rem, 5.2vh, 3.4rem)/0.92 var(--font-syne), sans-serif; letter-spacing: -0.045em; white-space: nowrap; transition: font-size 850ms var(--ease); }
-.fx-band[data-on] .fx-name { white-space: normal; font-size: clamp(3rem, min(12vh, 4.2vw), 6rem); }
-.fx-name button { font: inherit; letter-spacing: inherit; color: inherit; text-align: left; padding: 0; border: 0; background: none; cursor: pointer; }
-.fx-band[data-on] .fx-name button { cursor: default; }
-.fx-name button:focus-visible, .fx-go:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
-/* Faixa fechada: o título da frente aparece à direita, como prévia */
-.fx-peek { grid-area: side; justify-self: end; display: inline-flex; align-items: center; gap: 14px; font: 600 clamp(0.9rem, 1.1vw, 1rem) var(--font-hanken), sans-serif; opacity: 0.85; transition: opacity 300ms; }
-.fx-peek::after { content: ""; width: 14px; height: 14px; flex: none; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; }
-.fx-band[data-on] .fx-peek { opacity: 0; visibility: hidden; }
-/* Faixa aberta: resultado e link */
-.fx-body { grid-area: side; display: grid; gap: 14px; justify-items: start; max-width: 50ch; opacity: 0; visibility: hidden; translate: 0 24px; transition: opacity 400ms, translate 600ms var(--ease), visibility 0s 400ms; }
-.fx-band[data-on] .fx-body { opacity: 1; visibility: visible; translate: none; transition: opacity 500ms 320ms, translate 700ms 320ms var(--ease), visibility 0s; }
+/* ===== Quem somos · O que fazemos: as frentes como faixas da bandeira, em lista ===== */
+.fx { background: var(--ink); }
+.fx-top { padding: 28px max(20px, 4vw) 16px; color: #fff6ef; font: 700 clamp(1.1rem, 1.6vw, 1.45rem)/1 var(--font-syne), sans-serif; letter-spacing: -0.01em; }
+.fx-band { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; column-gap: 4vw; row-gap: 14px; padding: clamp(40px, 6vw, 88px) max(20px, 4vw); background: var(--bg); color: var(--fg); }
+.fx-name { min-width: 0; font: 800 clamp(2.2rem, 4.6vw, 5rem)/0.92 var(--font-syne), sans-serif; letter-spacing: -0.045em; overflow-wrap: break-word; }
+.fx-body { display: grid; gap: 14px; justify-items: start; max-width: 50ch; }
 .fx-title { font: 700 clamp(1.3rem, 2.2vw, 2rem)/1.12 var(--font-syne), sans-serif; letter-spacing: -0.01em; text-wrap: balance; }
 .fx-res { font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.6; }
 .fx-go { display: inline-flex; gap: 8px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.fx-go:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
 .fx-go span { transition: translate 300ms var(--ease); }
 .fx-go:hover span { translate: 5px 0; }
-/* A linha da grade tem a altura da faixa: o texto oculto não pode empurrar o nome para fora */
-@media (min-width: 860px) { .fx-band { grid-template-rows: minmax(0, 100%); } }
-html.still .fx-band { grid-template-rows: auto; }
 @media (max-width: 859px) {
-  .fx-pin { padding-bottom: 92px; }
-  .fx-top { padding-block: 12px; }
-  .fx-band { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "side"; align-content: center; row-gap: 12px; }
-  .fx-name { font-size: 1.5rem; }
-  .fx-band[data-on] .fx-name { font-size: clamp(2rem, 9.2vw, 3rem); }
-  .fx-peek { display: none; }
-  .fx-band:not([data-on]) .fx-body { display: none; }
-  .fx-body { gap: 10px; }
+  .fx-band { grid-template-columns: minmax(0, 1fr); }
+  .fx-name { font-size: clamp(2.1rem, 11vw, 3rem); }
   .fx-res { font-size: 0.98rem; line-height: 1.5; }
 }
-/* Movimento pausado: todas as faixas abertas, em lista */
-html.still .fx { height: auto; }
-html.still .fx-pin { position: static; height: auto; }
-html.still .fx-band { flex: none; padding-block: clamp(48px, 7vw, 96px); }
-html.still .fx-band .fx-name { white-space: normal; font-size: clamp(2.2rem, 4.2vw, 5rem); } /* a palavra mais longa ("Participação") cabe na coluna */
-html.still .fx-band, html.still .fx-band * { transition: none; }
 
 /* ===== Quem somos · capítulos ===== */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

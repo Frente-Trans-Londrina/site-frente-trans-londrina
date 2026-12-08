@@ -44,12 +44,16 @@ function Fonte({ m }: { m: Marco }) {
 
 const GIRO = [-1.6, 1.2, -0.7, 1.8, -1.2];
 
+// A abertura "a cidade acende" (rolagem presa, canvas) travava no computador do Luca e no celular (08/12).
+// Para o evento fica o varal já montado; troque para true quando houver tempo de otimizar.
+const ABERTURA_ANIMADA = false;
+
 export function HistoriaVaral() {
   return (
     <div className="hh hv">
       <FitaVaral />
 
-      <AberturaFita pular={`#ano-${ANOS[0].ano}`}>
+      <AberturaFita pular={`#ano-${ANOS[0].ano}`} animada={ABERTURA_ANIMADA}>
         <div className="in hv-hero-in">
           <h1 aria-label={TITULO}>
             {["NOSSA", "TRAJETÓRIA"].map((w, li) => (

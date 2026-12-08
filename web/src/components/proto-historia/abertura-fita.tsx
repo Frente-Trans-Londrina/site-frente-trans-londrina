@@ -150,7 +150,8 @@ function tracar(x: CanvasRenderingContext2D, pts: P[], larg: number | ((i: numbe
 const pulso = (s: number, em: number, amp: number) => { const k = fase(s, em, em + 0.32); return k > 0 && k < 1 ? amp * Math.sin(Math.PI * k) * (1 - k) * 2.6 : 0; };
 
 // pular: âncora da linha do tempo, para quem quer ir direto aos marcos sem passar pela cena (crítica de 07/12)
-export function AberturaFita({ children, pular }: { children: React.ReactNode; pular?: string }) {
+// animada=false: mostra a cena já montada (o varal pronto), sem a rolagem presa nem a animação da cidade.
+export function AberturaFita({ children, pular, animada = true }: { children: React.ReactNode; pular?: string; animada?: boolean }) {
   const stage = useRef<HTMLElement>(null);
   const tela = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -451,7 +452,7 @@ export function AberturaFita({ children, pular }: { children: React.ReactNode; p
       const c = cena;
       const R = st.getBoundingClientRect();
       if (R.bottom < 0 || R.top > innerHeight) { ultimo = agora; return; } // fora da tela: nada roda
-      const parado = document.documentElement.classList.contains("still") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const parado = !animada || document.documentElement.classList.contains("still") || matchMedia("(prefers-reduced-motion: reduce)").matches;
       // estados de chegada: quem chega pela metade de baixo (voltando da linha do tempo, link de âncora, recarga) vê a
       // cena pronta; quem passa da cena antes de ela acabar (a página já rola para a linha do tempo) também
       const finalizar = (h = c.Ltot) => {
@@ -829,10 +830,10 @@ export function AberturaFita({ children, pular }: { children: React.ReactNode; p
     const ro = new ResizeObserver(remontar);
     ro.observe(el);
     return () => { ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(rr); };
-  }, []);
+  }, [animada]);
 
   return (
-    <section ref={stage} className="hv-stage">
+    <section ref={stage} className={`hv-stage${animada ? "" : " est"}`}>
       <div ref={tela} className="hv-tela">
         <canvas ref={canvas} className="hv-danca" aria-hidden="true" />
         <div className="hv-grao" aria-hidden="true" />
