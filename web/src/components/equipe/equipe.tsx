@@ -38,7 +38,6 @@ function Papel({ p, i }: { p: Pessoa; i: number }) {
       <Recorte texto={p.nome.split(" ")[0]} />
       <h3 className="eq-nome">{p.nome}</h3>
       {papel ? <p className="eq-tarja">{papel}</p> : null}
-      {p.aConfirmar ? <span className="eq-confirmar">{papel ? "a confirmar" : "frente a confirmar"}</span> : null}
       {p.instagram ? (
         <a className="eq-ig" href={`https://www.instagram.com/${p.instagram}/`} target="_blank" rel="noopener noreferrer">
           @{p.instagram} <span aria-hidden="true">↗</span>

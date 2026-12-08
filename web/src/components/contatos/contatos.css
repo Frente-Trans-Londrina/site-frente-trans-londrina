@@ -70,11 +70,7 @@ html.still .ct-postal, html.still .ct-carta, html.still .ct-carimbo { rotate: 0d
 .ct-env-end i { display: block; height: 2px; margin-top: 8px; background: color-mix(in srgb, var(--ink) 45%, transparent); }
 
 /* quem caminha junto: carimbos de endereço, um por instituição */
-.ct-caminha { background: var(--pink); color: var(--ink); padding-block: clamp(56px, 7vw, 96px); }
 .ct-h2-esc { color: var(--ink); max-width: none; margin-bottom: 14px; }
-.ct-caminha-p { max-width: 52ch; margin-bottom: clamp(26px, 3.4vw, 40px); font-size: 1.1rem; line-height: 1.5; }
-.ct-selos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 18px; }
-.ct-selos li { padding: 14px 20px; border: 2.5px dashed var(--ink); background: #fff; font: 800 clamp(0.95rem, 1.3vw, 1.15rem)/1.15 var(--font-syne), sans-serif; letter-spacing: -0.01em; rotate: var(--r); box-shadow: 0 14px 18px -14px rgba(43, 18, 25, 0.5); }
 
 @media (max-width: 900px) {
   .ct-capa-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "rec" "lead" "mail" "env"; }
@@ -82,6 +78,5 @@ html.still .ct-postal, html.still .ct-carta, html.still .ct-carimbo { rotate: 0d
 }
 @media (max-width: 600px) {
   .ct-env { justify-self: center; }
-  .ct-selos li { rotate: 0deg; }
 }
-html.still .ct-env, html.still .ct-selos li { rotate: 0deg; }
+html.still .ct-env { rotate: 0deg; }

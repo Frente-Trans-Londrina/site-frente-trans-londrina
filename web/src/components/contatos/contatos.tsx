@@ -3,7 +3,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { EMAIL, INSTAGRAM, LONDRINA_CULTURA, PORTAS, mailto, type Canal, type Porta } from "@/content/contatos";
-import { PARCEIROS } from "@/content/home";
 import { Recorte } from "@/components/projetos/partes";
 import { CopiarEmail } from "./copiar-email";
 
@@ -108,18 +107,6 @@ export function Contatos() {
                 </div>
                 {p.veja ? <Link className="ct-veja" href={p.veja.href}>{p.veja.rotulo} <span aria-hidden="true">→</span></Link> : null}
               </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="ct-caminha" aria-labelledby="ct-caminha-h">
-        <div className="in">
-          <h2 id="ct-caminha-h" className="ct-h2 ct-h2-esc">Com quem já caminhamos</h2>
-          <p className="ct-caminha-p">Instituições com projeto, edital ou cooperação documentados junto da Frente.</p>
-          <ul className="ct-selos">
-            {PARCEIROS.map((nome, i) => (
-              <li key={nome} style={{ "--r": `${[-2.2, 1.4, -0.8, 2, -1.5, 0.9, -2.4, 1.7][i % 8]}deg` } as CSSProperties}>{nome}</li>
             ))}
           </ul>
         </div>
