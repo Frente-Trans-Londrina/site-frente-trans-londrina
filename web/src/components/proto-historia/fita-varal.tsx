@@ -160,6 +160,13 @@ export function FitaVaral() {
     // cada dono de prendedor (algarismo, cartão) aparece quando a fita chega ao comprimento do seu prendedor
     const donos = [...box.querySelectorAll<HTMLElement>("[data-pin]")].map((el) => el.parentElement!);
     const chega = geo.pins.map(naFita);
+    // abertura: ao chegar no topo, a fita passa sozinha pelo título (as letras se penduram uma a uma) e só então
+    // o texto de apoio entra; depois a ponta passa a seguir a rolagem. Quem chega por âncora, abaixo do topo, pula.
+    const capa = box.querySelector<HTMLElement>(".hv-capa");
+    const fimTitulo = Math.max(0, ...donos.map((d, i) => (capa?.contains(d) ? chega[i] : 0)));
+    const t0 = performance.now();
+    const pulaAbertura = scrollY > 120;
+    const DUR = 2600;
     const fr = box.querySelector<HTMLElement>("[data-assinatura]");
     const [a0, a1] = geo.assina ? [naFita(geo.assina[0]), naFita(geo.assina[1])] : [0, 0];
     paths.forEach((p) => { p.style.strokeDasharray = `${total} ${total}`; });
@@ -177,7 +184,10 @@ export function FitaVaral() {
         len = 0;
         for (const s of amostras) if (s.y <= alvo && s.l > len) len = s.l;
         if (fimDaPagina) len = total;
+        const k = pulaAbertura ? 1 : Math.min(1, (performance.now() - t0 - 250) / DUR);
+        if (k < 1) { len *= 1 - (1 - Math.max(0, k)) ** 2; agendar(); }
       }
+      capa?.classList.toggle("texto", parado || len >= fimTitulo + 24);
       paths.forEach((p) => { p.style.strokeDashoffset = `${total - len}`; });
       donos.forEach((d, i) => d.classList.toggle("on", len >= chega[i] - 4));
       fr?.style.setProperty("--rev", geo.assina ? Math.min(1, Math.max(0, (len - a0) / Math.max(1, a1 - a0))).toFixed(3) : "1");
