@@ -4,7 +4,6 @@
 import { comSigla } from "@/components/sigla";
 import type { Marco } from "@/content/historia";
 import { ANOS, PRIMEIRO, ULTIMO, quandoDe } from "./dados";
-import { AberturaFita } from "./abertura-fita";
 import { FitaVaral } from "./fita-varal";
 
 const TITULO = `Nossa trajetória, de ${PRIMEIRO} a ${ULTIMO}.`;
@@ -44,16 +43,13 @@ function Fonte({ m }: { m: Marco }) {
 
 const GIRO = [-1.6, 1.2, -0.7, 1.8, -1.2];
 
-// A abertura "a cidade acende" (rolagem presa, canvas) travava no computador do Luca e no celular (08/12).
-// Para o evento fica o varal já montado; troque para true quando houver tempo de otimizar.
-const ABERTURA_ANIMADA = false;
 
 export function HistoriaVaral() {
   return (
     <div className="hh hv">
       <FitaVaral />
 
-      <AberturaFita pular={`#ano-${ANOS[0].ano}`} animada={ABERTURA_ANIMADA}>
+      <section className="hv-capa">
         <div className="in hv-hero-in">
           <h1 aria-label={TITULO}>
             {["NOSSA", "TRAJETÓRIA"].map((w, li) => (
@@ -70,7 +66,7 @@ export function HistoriaVaral() {
             </nav>
           </div>
         </div>
-      </AberturaFita>
+      </section>
 
       {ANOS.map((a, ai) => (
         <section key={a.ano} className={`hv-row c${ai % 4}`} id={`ano-${a.ano}`} aria-labelledby={`hv-${a.ano}`}>
