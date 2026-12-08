@@ -96,7 +96,7 @@ export const MIDIA: { year: string; items: Item[] }[] = [
 ];
 
 export const REGISTROS_INTRO =
-  "Publicações de instituições públicas, universidades e órgãos de participação e controle social que documentam as atividades e a representação institucional da Frente Trans de Londrina.";
+  "Publicações de instituições públicas, universidades e instâncias de participação e controle social que documentam as atividades e a representação institucional da Frente Trans de Londrina.";
 
 export const REGISTROS: Item[] = [
   { source: "Prefeitura de Londrina", date: "setembro de 2026", title: "Oficinas gratuitas abordam poesia e inserção no mercado de trabalho para população trans em Londrina", url: "https://blog.londrina.pr.gov.br/?p=243268" },
@@ -119,4 +119,37 @@ export const ACADEMICO: Item[] = [
     note: "Leonardo da Silva Ferreira – Programa de Pós-Graduação em Arquitetura e Urbanismo. Pesquisa sobre territórios de convivência, resistência, medo e violência, com registros sobre a formação e a atuação política da Frente Trans.",
     url: "https://repositorio.uel.br/srv-c0003-s01/api/core/bitstreams/4ea76d66-39a8-44a8-920c-0c614b2457d2/content",
   },
+];
+
+// ---------- acervo inteiro numa lista só (para as visões por ano, índice e clipping) ----------
+export type Tipo = "midia" | "registro" | "academico";
+export const TIPO_NOME: Record<Tipo, string> = { midia: "Na mídia", registro: "Registro institucional", academico: "Produção acadêmica" };
+export type Entrada = Item & { tipo: Tipo; ano: string; mes: number };
+
+const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+function entrada(it: Item, tipo: Tipo): Entrada {
+  const ano = it.date.match(/\d{4}/)?.[0] ?? "";
+  const mes = MESES.findIndex((m) => it.date.startsWith(m)) + 1; // 0 = só o ano
+  return { ...it, tipo, ano, mes };
+}
+
+// do mais recente ao mais antigo; dentro do ano, quem só tem o ano fica no fim
+export const ACERVO: Entrada[] = [
+  ...MIDIA.flatMap((g) => g.items.map((it) => entrada(it, "midia"))),
+  ...REGISTROS.map((it) => entrada(it, "registro")),
+  ...ACADEMICO.map((it) => entrada(it, "academico")),
+].sort((a, b) => b.ano.localeCompare(a.ano) || b.mes - a.mes);
+
+export const ANOS = [...new Set(ACERVO.map((e) => e.ano))];
+
+// manchetes do clipping: as três pautas que mais aparecem no acervo (cotas na UEL, Marcha, Mostra TRAVA)
+export const MANCHETES = [
+  "https://www.cbnlondrina.com.br/materias/uel-comeca-a-discutir-criacao-de-cotas-para-pessoas-trans",
+  "https://portalverdade.com.br/em-londrina-marcha-trans-reivindica-direitos-e-combate-a-transfobia-parana-e-o-7o-estado-mais-violento/",
+  "https://temlondrina.com.br/cultura/mostra-de-arte-trava-marca-o-dia-da-visibilidade-trans-em-londrina/",
+];
+
+export const GRUPOS = [
+  { name: "Frente Trans", note: "O grupo geral da Frente, para conversar com a galera." },
+  { name: "Transmasculinidades", note: "Um espaço para quem vive as transmasculinidades." },
 ];
