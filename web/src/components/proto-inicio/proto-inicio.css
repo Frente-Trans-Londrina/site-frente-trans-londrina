@@ -8,7 +8,7 @@
 .pia-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 6px; }
 .pi-hook { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 999px; background: var(--ink); color: #fff7f0; font-weight: 700; text-decoration: none; transition: translate 300ms var(--ease); }
 .pi-hook:hover { translate: 6px 0; }
-.pi-src { font-weight: 600; font-size: 0.98rem; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.pi-src { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 0.98rem; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .pv-who { font: 700 0.95rem var(--font-hanken), sans-serif; display: inline-flex; align-items: center; gap: 10px; }
 .pv-who::before { content: ""; width: 26px; height: 3px; border-radius: 2px; background: currentColor; }
 .pv-stk { position: absolute; height: auto; filter: drop-shadow(0 0 1px rgba(20, 23, 43, 0.55)) drop-shadow(0 10px 14px rgba(20, 23, 43, 0.3)); pointer-events: none; }
@@ -135,7 +135,7 @@
 .pf-clip.k1 a { rotate: 1.2deg; margin-top: 28px; }
 .pf-clip.k2 a { rotate: -0.8deg; margin-top: 10px; }
 .pf-clip a:hover, .pf-clip a:focus-visible { rotate: 0deg; scale: 1.03; }
-.pf-clip .v { font: 700 0.7rem var(--font-jetbrains), monospace; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid #1a1a1a; padding-bottom: 0.5em; }
+.pf-clip .v { font: 700 0.75rem var(--font-jetbrains), monospace; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid #1a1a1a; padding-bottom: 0.5em; }
 .pf-clip q { quotes: none; font-weight: 800; font-size: clamp(1.2rem, 1.7vw, 1.6rem); line-height: 1.1; letter-spacing: -0.01em; }
 .pf-clip.k0 q { font-size: clamp(1.45rem, 2.2vw, 2.1rem); background: linear-gradient(transparent 60%, rgba(245, 169, 184, 0.85) 60%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .pf-clip.k1 q { font-style: italic; }

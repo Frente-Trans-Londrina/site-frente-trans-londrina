@@ -20,11 +20,11 @@ export function SiteFooter() {
             </p>
           <div className="fcols">
             <nav aria-label="Rodapé">
-              <h4>Navegar</h4>
+              <h3>Navegar</h3>
               <ul className="fnav">{NAV.map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}</ul>
             </nav>
             <div>
-              <h4>Contato</h4>
+              <h3>Contato</h3>
               <ul>
                 <li><a href="mailto:coletivofrentetranslondrina@gmail.com">coletivofrentetranslondrina@gmail.com</a></li>
                 <li><a href="https://www.instagram.com/frentetranslondrina/" target="_blank" rel="noopener noreferrer">Instagram @frentetranslondrina <span aria-hidden="true">↗</span></a></li>

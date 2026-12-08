@@ -238,7 +238,7 @@ main > .sec:last-child { padding-bottom: clamp(56px, 8vw, 110px); }
 /* Cada palavra numa cor da bandeira trans: azul, branco e rosa */
 .fsign .fs-a { color: #5bcefa; } .fsign .fs-b { color: #fff; } .fsign .fs-c { color: #f5a9b8; }
 .fcols { display: grid; grid-template-columns: max-content max-content; gap: clamp(28px, 4vw, 64px); }
-.foot h4 { font: 700 0.95rem var(--font-hanken), sans-serif; color: #5bcefa; margin-bottom: 14px; }
+.foot h3 { font: 700 0.95rem var(--font-hanken), sans-serif; color: #5bcefa; margin-bottom: 14px; }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .foot .fnav { gap: 8px; }
 .foot a { color: #fff6ef; text-decoration: none; }
@@ -249,7 +249,7 @@ main > .sec:last-child { padding-bottom: clamp(56px, 8vw, 110px); }
 .foot .fine p { max-width: 80ch; }
 /* seletor de cores do site: preferência, discreta, no rodapé */
 .fpal { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.fpal span { font: 500 0.74rem var(--font-jetbrains), monospace; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 4px; }
+.fpal span { font: 500 0.78rem var(--font-jetbrains), monospace; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 4px; }
 .fpal button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(255, 246, 239, 0.28); border-radius: 999px; background: transparent; color: #fff7f0; font: 500 0.82rem var(--font-hanken), sans-serif; cursor: pointer; }
 .fpal button:hover { border-color: #fff7f0; }
 .fpal button[aria-pressed="true"] { background: #fff7f0; color: var(--ink); border-color: #fff7f0; }
@@ -412,7 +412,7 @@ html.still .wipe { display: none; }
   body { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
   .tabbar { display: grid; position: fixed; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom, 0px)); z-index: 105; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 6px; border-radius: 28px; background: rgba(255, 255, 255, 0.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(20, 23, 43, 0.55); transition: transform 420ms var(--ease); }
   .tabbar.hide { transform: translateY(calc(100% + 28px)); }
-  .tabbar a, .tabbar button { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 54px; padding: 6px 1px; border-radius: 22px; border: 0; background: transparent; color: color-mix(in srgb, var(--ink) 84%, white); font: 700 0.64rem var(--font-jetbrains), monospace; letter-spacing: 0; white-space: nowrap; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background 250ms, transform 200ms var(--ease); }
+  .tabbar a, .tabbar button { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 54px; padding: 6px 1px; border-radius: 22px; border: 0; background: transparent; color: color-mix(in srgb, var(--ink) 84%, white); font: 700 0.7rem var(--font-jetbrains), monospace; letter-spacing: 0; white-space: nowrap; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background 250ms, transform 200ms var(--ease); }
   .tabbar a:active, .tabbar button:active { transform: scale(0.94); }
   .tabbar svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .tabbar [aria-current="page"] { background: linear-gradient(90deg, var(--blue), var(--pink)); color: var(--ink); }
@@ -708,4 +708,10 @@ html.still .fx-band, html.still .fx-band * { transition: none; }
      escala pura e roda na placa de vídeo. */
   .brand .hlogo { filter: none; will-change: transform; }
   .hlogo .hs { animation: none; }
+}
+
+/* Alvos de toque: links soltos e botões de texto chegam a 44 px sem mudar o desenho (a área extra é padding com margem negativa) */
+@media (max-width: 900px), (pointer: coarse) {
+  .fx-name button { padding-block: 12px; margin-block: -12px; }
+  .fx-go, .mf-link, .textlink { display: inline-flex; align-items: center; min-height: 44px; }
 }
