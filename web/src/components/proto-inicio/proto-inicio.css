@@ -66,7 +66,8 @@
 .pf-seam p { display: flex; justify-content: center; align-items: center; gap: 0.7em; white-space: nowrap; font: 800 calc(var(--h) * 0.42)/1 var(--font-syne), sans-serif; letter-spacing: -0.02em; text-transform: uppercase; }
 .pf-seam .orn { font-size: 0.5em; letter-spacing: 0.6em; opacity: 0.55; }
 .pf-seam strong { font-weight: 800; }
-/* azul · 2021 monumental, sangrando a borda */
+/* azul · 2021 monumental, sangrando a borda no computador. O ano tem ~4em de largura: abaixo de 1020 px a 26vw
+   passava da tela e era cortado nas duas bordas (Amanda, 07/12; no tablet de 768 px também) */
 .pf-rua { align-content: end; }
 .pf-2021 { position: absolute; left: -0.05em; top: 50%; translate: 0 -62%; font: 800 clamp(6rem, 26vw, 25rem)/0.8 var(--font-syne), sans-serif; letter-spacing: -0.06em; color: var(--ink); opacity: 0.94; pointer-events: none; font-variant-numeric: tabular-nums; }
 .pf-rua-in { position: relative; display: grid; justify-items: start; gap: 14px; justify-self: end; max-width: 560px; margin-top: clamp(220px, 30vw, 420px); background: #fff7f0; padding: clamp(22px, 3vw, 36px); rotate: -1deg; box-shadow: 0 24px 40px -24px rgba(20, 23, 43, 0.55); }
@@ -170,17 +171,17 @@ html[data-paleta="B"] .pf .pf-seal.s1 .pf-seal-img { color: #0583b5; }
 html[data-paleta="B"] .pf .pf-seam.blue { background: #0583b5; color: #fff7f0; }
 html[data-paleta="B"] .pf .pi-hook { background: #412126; }
 /* C · Luca intensa: os capítulos rosa no tom forte, números e carimbos em vinho e azul fundo */
-:is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-pink { background-color: #e66f85; }
+:is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-pink { background-color: #ff5c93; }
 :is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-blue { background-color: #5bcefa; }
 :is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-white { background-color: #fff7f0; }
 :is(html:not([data-paleta]), html[data-paleta="C"]) .pf { --hl-on-pink: #feccd7; --hl-on-blue: #fff7f0; --hl-on-white: #91e0ff; }
-:is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-2021 { color: #412126; opacity: 1; text-shadow: 0.035em 0.035em 0 #fff7f0; }
-:is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-num { color: #412126; text-shadow: 0.035em 0.035em 0 #fff7f0; } /* creme sobre #e66f85 dava 2,8:1 */
-:is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-seal-img { color: #412126; }
-:is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-seal.s1 .pf-seal-img { color: #412126; }
-:is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-seam.white { background: #412126; color: #feccd7; }
+:is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-2021 { color: var(--ink); opacity: 1; text-shadow: 0.035em 0.035em 0 #fff7f0; }
+:is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-num { color: var(--ink); text-shadow: 0.035em 0.035em 0 #fff7f0; } /* creme sobre #ff5c93 dava 2,8:1 */
+:is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-seal-img { color: var(--ink); }
+:is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-seal.s1 .pf-seal-img { color: var(--ink); }
+:is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-seam.white { background: var(--ink); color: #feccd7; }
 :is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-seam.blue { background: #0583b5; color: #fff7f0; }
-:is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pv-ticket.pink { background: #e66f85; }
+:is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pv-ticket.pink { background: #ff5c93; }
 :is(html:not([data-paleta]), html[data-paleta="C"]) .pf .pf-ribbon.a { background: #fff7f0; }
 
 /* ===== movimento preso à rolagem (só com o movimento ligado) ===== */
@@ -210,3 +211,5 @@ html[data-paleta="B"] .pf .pi-hook { background: #412126; }
   @keyframes pi-run { from { translate: 0 0; } to { translate: -22% 0; } }
   @keyframes pi-swing { from { opacity: 0; transform: rotate(-7deg); } to { opacity: 1; transform: rotate(0deg); } }
 }
+
+@media (max-width: 1020px) { .pf-2021 { left: 4vw; font-size: clamp(5rem, 21vw, 25rem); } }

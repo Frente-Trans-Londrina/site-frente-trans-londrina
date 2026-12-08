@@ -78,6 +78,6 @@ export const CREDENCIAIS: Credencial[] = [
     texto: `Reportagens, entrevistas e publicações de instituições. ${PARCEIROS.length} instituições têm projeto ou cooperação documentados com a Frente.`,
     selo: ["Acervo", "público"],
     nota: "pode conferir",
-    gancho: { label: "Abrir o acervo", href: "/links" },
+    gancho: { label: "Ver as publicações", href: "/links" },
   },
 ];

@@ -138,7 +138,7 @@ export function VarianteD() {
           <div className="pf-reg-txt">
             <h2 id="pf-reg-h" className="pf-h">registros públicos na imprensa e em fontes oficiais.</h2>
             <p>Reportagens, entrevistas e publicações oficiais. E <strong>{EXTENSO[PARCEIROS.length] ?? PARCEIROS.length} instituições</strong> têm projeto ou cooperação documentados com a Frente.</p>
-            <Gancho href="/links">Abrir o acervo</Gancho>
+            <Gancho href="/links">Ver as publicações</Gancho>
           </div>
         </div>
         <ul className="in pf-clips" aria-label="Algumas manchetes">

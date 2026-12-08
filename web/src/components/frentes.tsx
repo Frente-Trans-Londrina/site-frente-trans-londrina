@@ -8,7 +8,7 @@ const CORES = [
   { bg: "#5bcefa", fg: "#14172b" },
   { bg: "#f5a9b8", fg: "#14172b" },
   { bg: "#ffffff", fg: "#14172b" },
-  { bg: "#412126", fg: "#fde4ea" },
+  { bg: "var(--ink)", fg: "#fde4ea" },
 ];
 
 export function Frentes() {

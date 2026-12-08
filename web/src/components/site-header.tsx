@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { HeartLogo } from "./heart-logo";
 import { NAV } from "./site-nav";
+import { SeletorCores } from "./seletor-cores";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -39,11 +40,12 @@ export function SiteHeader() {
           <span />
         </button>
         <nav className="nav" id="nav" aria-label="Principal">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={pathname === n.href ? "page" : undefined}>
+          {NAV.map((n, i) => (
+            <Link key={n.href} href={n.href} style={{ "--i": i } as CSSProperties} aria-current={pathname === n.href ? "page" : undefined}>
               {n.label}
             </Link>
           ))}
+          <SeletorCores className="cores-menu" />
         </nav>
       </div>
       <TabBar pathname={pathname} open={open} onMenu={() => setOpen((o) => !o)} />

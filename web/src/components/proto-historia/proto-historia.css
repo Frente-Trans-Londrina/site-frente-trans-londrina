@@ -2,7 +2,7 @@
 .hh { --cream: #fff7f0; overflow-x: clip; color: var(--ink); }
 /* paletas (as mesmas do Início): A atual (marinho), B Luca (vinho + acentos), C Luca intensa (rosa forte) */
 /* o rosa da fita na paleta: forte na Rosa intenso (padrão), o do Luca na Vinho; tinta e noite vêm do site */
-:is(html:not([data-paleta]), html[data-paleta="C"]) .hh { --pink: #e66f85; }
+:is(html:not([data-paleta]), html[data-paleta="C"]) .hh { --pink: #ff5c93; }
 html[data-paleta="B"] .hh { --pink: #f5a8b8; }
 .hh .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hh h1 { font: 800 clamp(2.6rem, 6.4vw, 5.6rem)/0.95 var(--font-syne), sans-serif; letter-spacing: -0.035em; max-width: 14ch; }

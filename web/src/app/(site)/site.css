@@ -17,10 +17,12 @@
   --sl: clamp(20px, 3.2vw, 48px);
 }
 /* Paletas do site inteiro (seletor no rodapé; escolha salva no aparelho; ?paleta= também vale).
-   Rosa intenso (C) é a padrão: são os valores do :root acima. Muda tinta, texto e noite; o Início e a História
+   Rosa intenso (C) é a padrão e tem os próprios valores (abaixo); o :root é a base da Vinho. O Início e a História
    ajustam o rosa nos próprios arquivos. */
 html[data-paleta="A"] { --ink: #14172b; --fg: #14172b; --noite: #14172b; }
 html[data-paleta="B"] { --noite: #24101a; }
+/* Rosa intenso (C): rosa vivo + tinta ameixa (quase preta, arroxeada), fundo rosado. A Vinho (B) segue com a tinta vinho e o rosa claro. Antes só mudava o tom do rosa e as duas pareciam a mesma */
+:is(html:not([data-paleta]), html[data-paleta="C"]) { --pink: #ff5c93; --rose: #c4155a; --ink: #2a0b22; --fg: #2a0b22; --noite: #1c0618; --bg: #fff5f9; --muted: #5d4358; --line: #f0d3e0; }
 
 
 * { box-sizing: border-box; }
@@ -41,7 +43,7 @@ img { max-width: 100%; }
 
 .in { max-width: 1240px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
 .eyebrow, .kick { font: 500 0.78rem var(--font-jetbrains), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.kick { font-weight: 700; color: var(--ink); opacity: 0.75; }
+.kick { font-weight: 700; color: var(--ink); opacity: 0.92; }
 .hand { font: 700 clamp(1.4rem, 2.6vw, 2.1rem) var(--font-caveat), cursive; color: var(--rose); display: block; transform: rotate(-2deg); transform-origin: left; }
 .mk { background: linear-gradient(transparent 52%, rgba(255, 255, 255, 0.85) 52% 94%, transparent 94%); padding: 0 0.08em; }
 .wv { text-decoration: underline wavy #fff; text-decoration-thickness: 0.09em; text-underline-offset: 0.13em; text-decoration-skip-ink: none; }
@@ -248,13 +250,6 @@ main > .sec:last-child { padding-bottom: clamp(56px, 8vw, 110px); }
 .foot .fine { margin-top: clamp(48px, 6vw, 80px); padding-block: 20px clamp(24px, 3vw, 36px); border-top: 1px solid rgba(255, 246, 239, 0.16); color: color-mix(in srgb, #fff7f0 72%, var(--ink)); font-size: 0.85rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; }
 .foot .fine p { max-width: 80ch; }
 /* seletor de cores do site: preferência, discreta, no rodapé */
-.fpal { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.fpal span { font: 500 0.78rem var(--font-jetbrains), monospace; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 4px; }
-.fpal button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(255, 246, 239, 0.28); border-radius: 999px; background: transparent; color: #fff7f0; font: 500 0.82rem var(--font-hanken), sans-serif; cursor: pointer; }
-.fpal button:hover { border-color: #fff7f0; }
-.fpal button[aria-pressed="true"] { background: #fff7f0; color: var(--ink); border-color: #fff7f0; }
-.fpal i { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255, 246, 239, 0.6); }
-.fpal-A { background: #14172b; } .fpal-B { background: #412126; } .fpal-C { background: #e66f85; }
 .fflag { display: grid; grid-template-rows: repeat(5, 7px); }
 .fflag i:nth-child(1), .fflag i:nth-child(5) { background: var(--blue); }
 .fflag i:nth-child(2), .fflag i:nth-child(4) { background: var(--pink); }
@@ -418,6 +413,11 @@ html.still .wipe { display: none; }
   .tabbar [aria-current="page"] { background: linear-gradient(90deg, var(--blue), var(--pink)); color: var(--ink); }
   .motion { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 }
+/* celular: o botão de pausa fica discreto para não esconder o título de baixo */
+@media (max-width: 1020px) {
+  .motion { opacity: 0.55; background: rgba(255, 255, 255, 0.7); transition: opacity 200ms; }
+  .motion:hover, .motion:focus-visible, .motion:active, .motion[aria-pressed="true"] { opacity: 1; }
+}
 
 /* ===== Título palavra por palavra (só CSS) ===== */
 .wd { display: inline-block; animation: wordin 760ms var(--ease) both; animation-delay: calc(var(--i) * 90ms + 120ms); }
@@ -460,7 +460,8 @@ html.still .manip a { animation: none !important; background-size: 100% 100%; }
 .qsnav a:hover { background: var(--blue); transform: translateY(-3px); }
 .qsnav a:active { transform: scale(0.96); }
 #qs-resumo, #qs-origem, #qs-fazemos, #qs-reconhecimento { scroll-margin-top: 90px; }
-.qs-in { padding-right: 0; }
+/* no celular o texto precisa da margem direita; só no desktop o conteúdo sangra */
+@media (min-width: 1021px) { .qs-in { padding-right: 0; } }
 
 /* Onde nasceu: o ano como forma gigante */
 .origin2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
@@ -519,6 +520,11 @@ html.still .irow::before, html.still .irow .go { transition: none; }
 .fx-pin { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; padding-top: 74px; }
 .fx-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px max(20px, 4vw); color: #fff6ef; }
 .fx-top h2 { font: 700 clamp(1.1rem, 1.6vw, 1.45rem)/1 var(--font-syne), sans-serif; letter-spacing: -0.01em; }
+.fx-dica { margin: 0 0 0 auto; font: 600 0.95rem var(--font-hanken), sans-serif; color: #fff6ef; opacity: 0.9; }
+.fx-dica span { display: inline-block; animation: fx-dica 1.8s var(--ease) infinite; }
+@keyframes fx-dica { 0%, 100% { translate: 0 0; } 50% { translate: 0 4px; } }
+html.still .fx-dica span { animation: none; }
+@media (max-width: 600px) { .fx-dica { font-size: 0.82rem; } }
 .fx-prog { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .fx-prog li { width: clamp(22px, 3vw, 40px); height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.18); transition: background 500ms; }
 .fx-prog li[data-on] { background: var(--c); }
@@ -715,3 +721,40 @@ html.still .fx-band, html.still .fx-band * { transition: none; }
   .fx-name button { padding-block: 12px; margin-block: -12px; }
   .fx-go, .mf-link, .textlink { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* ---------- seletor de cores: amostras com as cores de verdade ---------- */
+.cores { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 12px; color: #fff7f0; }
+.cores legend { padding: 0; margin-bottom: 12px; font: 700 0.8rem var(--font-hanken), sans-serif; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+.cores-ops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 420px; }
+.cor { position: relative; display: grid; gap: 8px; justify-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cor input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+/* amostra: parte de cima no rosa da paleta, parte de baixo metade azul e metade tinta, e "Aa" na tinta */
+.cor-amostra { position: relative; width: 100%; aspect-ratio: 5 / 4; border-radius: 16px; overflow: hidden; background: linear-gradient(var(--p-rosa) 0 62%, transparent 62%), linear-gradient(90deg, var(--p-azul) 0 50%, var(--p-tinta) 50%); box-shadow: 0 0 0 1.5px rgba(255, 246, 239, 0.35); transition: scale 220ms var(--ease), box-shadow 220ms; }
+.cor-amostra b { position: absolute; left: 12px; top: 9px; font: 800 1.45rem/1 var(--font-syne), sans-serif; letter-spacing: -0.03em; color: var(--p-tinta); }
+.cor-nome { font: 600 0.92rem/1.15 var(--font-hanken), sans-serif; text-align: center; opacity: 0.85; }
+.cor:hover .cor-amostra { scale: 1.04; }
+.cor input:checked + .cor-amostra { box-shadow: 0 0 0 3px #fff7f0, 0 0 0 6px var(--p-rosa); }
+.cor input:checked ~ .cor-nome { opacity: 1; font-weight: 800; }
+/* marca de escolhida: um disco com um visto desenhado em CSS */
+.cor input:checked + .cor-amostra::after { content: ""; position: absolute; right: 8px; bottom: 8px; width: 22px; height: 22px; border-radius: 50%; background: #fff7f0; }
+.cor input:checked + .cor-amostra::before { content: ""; position: absolute; right: 16px; bottom: 16px; z-index: 1; width: 5px; height: 9px; border: solid var(--p-tinta); border-width: 0 2.5px 2.5px 0; rotate: 45deg; translate: 0 -1px; }
+.cor:has(input:focus-visible) .cor-amostra { outline: 3px solid var(--blue); outline-offset: 6px; }
+html.still .cor-amostra { transition: none; }
+.cores-menu { display: none; }
+
+/* ---------- menu do celular: tela escura, links grandes, a bandeira marca a página atual ---------- */
+@media (max-width: 1020px) {
+  .nav { justify-content: flex-start; gap: 0; padding: 92px 28px 104px; overflow-y: auto; background: var(--noite); color: #fff7f0; }
+  .nav a { display: flex; align-items: center; font: 800 clamp(1.45rem, 4.7vh, 1.95rem)/1.15 var(--font-syne), sans-serif; letter-spacing: -0.02em; padding: 8px 0; border-radius: 0; color: #fff7f0; white-space: nowrap; width: fit-content;
+    opacity: 0; translate: 0 18px; transition: opacity 420ms var(--ease) calc(160ms + var(--i, 0) * 45ms), translate 520ms var(--ease) calc(160ms + var(--i, 0) * 45ms), color 160ms; }
+  .menu-open .nav a { opacity: 1; translate: none; }
+  .nav a:hover { color: var(--pink); background: transparent; }
+  .nav a[aria-current="page"] { color: var(--pink); }
+  .nav a[aria-current="page"] { padding-bottom: 14px; background: linear-gradient(var(--blue) 0 20%, var(--pink) 20% 40%, #fff 40% 60%, var(--pink) 60% 80%, var(--blue) 80%) left bottom / 100% 8px no-repeat; }
+  .cores-menu { display: grid; margin-top: auto; padding-top: 26px; }
+  .cores-menu .cores-ops { max-width: none; }
+  html.still .nav a { opacity: 1; translate: none; transition: none; }
+  .menu-open .burger { background: #fff7f0; border-color: #fff7f0; }
+}
+/* com o menu do celular aberto o botão de movimento sairia por cima das amostras de cor */
+html:has(.top.menu-open) .motion { opacity: 0; pointer-events: none; visibility: hidden; }

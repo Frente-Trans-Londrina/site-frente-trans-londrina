@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Caveat, Hanken_Grotesk, JetBrains_Mono, Syne } from "next/font/google";
 import { MotionToggle } from "@/components/motion-toggle";
-import { SCRIPT_PALETA } from "@/components/paleta-rodape";
+import { SCRIPT_PALETA } from "@/components/seletor-cores";
 import { PageWipe } from "@/components/page-wipe";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";

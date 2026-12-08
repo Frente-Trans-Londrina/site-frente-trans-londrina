@@ -64,6 +64,11 @@ export function FaixasPresas({ id, titulo, faixas, className }: { id: string; ti
       <div className="fx-pin">
         <header className="fx-top">
           <h2 id={`${id}-h`}>{titulo}</h2>
+          {!parado ? (
+            <p className="fx-dica" aria-hidden="true">
+              {ativa < n - 1 ? "Role para abrir a próxima" : "Siga rolando"} <span>↓</span>
+            </p>
+          ) : null}
           <ol className="fx-prog" aria-hidden="true">
             {faixas.map((f, i) => (
               <li key={f.chave} data-on={parado || i <= ativa || undefined} style={{ "--c": f.bg } as React.CSSProperties} />
