@@ -50,6 +50,7 @@ export default function QuemSomos() {
             <a href="#qs-porque">Por que existimos</a>
             <a href="#qs-fazemos">O que fazemos</a>
             <a href="#qs-reconhecimento">Onde temos voz</a>
+            <a href="#qs-rede">Parcerias</a>
             <a href="#qs-caminhos">Como participar</a>
           </nav>
         </div>
