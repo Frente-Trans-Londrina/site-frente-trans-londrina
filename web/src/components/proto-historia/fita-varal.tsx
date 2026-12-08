@@ -26,8 +26,7 @@ function caminho(rows: P[][], lane: (lado: 1 | -1) => number, fim: number, topo:
   };
   const p0 = rows[0][0];
   const L0 = lane(-1);
-  // entra pela margem esquerda, vindo da abertura: começa 80 px DENTRO da cena de abertura (que fica por cima),
-  // então a emenda com a corda do herói é reta, na mesma margem, e nenhuma ponta aparece
+  // entra pelo topo, pela margem esquerda, e segue pelo título (as letras são os primeiros prendedores)
   pts.push({ x: L0, y: topo - 80 });
   add({ x: L0, y: topo }, { x: L0, y: topo + (p0.y - topo) * 0.6 }, { x: p0.x - (p0.x - L0) * 0.7, y: p0.y + 20 }, p0);
   rows.forEach((row, k) => {
@@ -113,7 +112,7 @@ export function FitaVaral() {
         while (n && n !== box) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent as HTMLElement | null; }
         return { x, y };
       };
-      const pins = [...box.querySelectorAll<HTMLElement>(".hv-row [data-pin]")].map((el) => {
+      const pins = [...box.querySelectorAll<HTMLElement>("[data-pin]")].map((el) => {
         // o prendedor (40 px, top: -26px, centrado no dono): a fita passa a 1/3 da altura dele
         const dono = el.parentElement!;
         const o = noLayout(dono);
@@ -136,7 +135,7 @@ export function FitaVaral() {
       };
       const fr = box.querySelector<HTMLElement>("[data-assinatura]");
       const frase = fr ? (() => { const o = noLayout(fr); return new DOMRect(o.x, o.y, fr.offsetWidth, fr.offsetHeight); })() : null;
-      const topo = (box.querySelector(".hv-stage")?.getBoundingClientRect().bottom ?? B.top) - B.top;
+      const topo = 0;
       const { d, assina } = caminho(rows, lane, box.scrollHeight, topo, frase, W);
       setGeo({ w: W, h: box.scrollHeight, d, pins, assina });
     };
@@ -159,7 +158,7 @@ export function FitaVaral() {
     for (let l = 0; l <= total; l += 8) { const p = paths[0].getPointAtLength(l); amostras.push({ l, x: p.x, y: p.y }); }
     const naFita = (p: P) => { let bl = 0, bd = Infinity; for (const s of amostras) { const d = (s.x - p.x) ** 2 + (s.y - p.y) ** 2; if (d < bd) { bd = d; bl = s.l; } } return bl; };
     // cada dono de prendedor (algarismo, cartão) aparece quando a fita chega ao comprimento do seu prendedor
-    const donos = [...box.querySelectorAll<HTMLElement>(".hv-row [data-pin]")].map((el) => el.parentElement!);
+    const donos = [...box.querySelectorAll<HTMLElement>("[data-pin]")].map((el) => el.parentElement!);
     const chega = geo.pins.map(naFita);
     const fr = box.querySelector<HTMLElement>("[data-assinatura]");
     const [a0, a1] = geo.assina ? [naFita(geo.assina[0]), naFita(geo.assina[1])] : [0, 0];
@@ -170,16 +169,11 @@ export function FitaVaral() {
       box.toggleAttribute("data-viva", !parado); // sem isso (sem JS ou movimento pausado), tudo fica visível
       let len = total;
       if (!parado) {
-        // a fita é a continuação da corda do herói: só existe depois que ela chega ao fim (.hv-tela.fim), e enquanto
-        // a borda da cena está na tela ela já vem desenhada até abaixo da borda da janela (nenhuma ponta na emenda);
-        // depois, a ponta segue a 3/4 da altura da tela. No fim da página, a assinatura se completa.
-        // (a espera só vale com a borda da cena na tela: quem chega por âncora, abaixo dela, vê a fita normalmente)
-        const tela = box.querySelector(".hv-tela");
-        const borda = box.querySelector(".hv-stage")?.getBoundingClientRect().bottom ?? -Infinity;
+        // a ponta da fita segue a rolagem, a 3/4 da altura da tela: o título se pendura nela já na chegada, e cada
+        // algarismo e cartão cai quando a fita o alcança. No fim da página, a assinatura se completa.
         const topo = box.getBoundingClientRect().top;
-        const espera = tela && !tela.classList.contains("fim") && borda > 0;
         const fimDaPagina = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
-        const alvo = espera ? borda - topo : Math.max(innerHeight * (fimDaPagina ? 2 : 0.75), borda + innerHeight * 0.4) - topo;
+        const alvo = innerHeight * (fimDaPagina ? 2 : 0.75) - topo;
         len = 0;
         for (const s of amostras) if (s.y <= alvo && s.l > len) len = s.l;
         if (fimDaPagina) len = total;
@@ -194,8 +188,6 @@ export function FitaVaral() {
     addEventListener("resize", agendar);
     const mo = new MutationObserver(agendar);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    const tela = box.querySelector(".hv-tela");
-    if (tela) mo.observe(tela, { attributes: true, attributeFilter: ["class"] }); // a corda do herói chegou ao fim
     return () => { removeEventListener("scroll", agendar); removeEventListener("resize", agendar); mo.disconnect(); cancelAnimationFrame(raf); };
   }, [geo]);
 

@@ -42,7 +42,7 @@ html[data-paleta="B"] .hh { --pink: #f5a8b8; }
 .hv-flag.big { width: clamp(52px, 6vw, 84px); font-size: clamp(2.6rem, 4.6vw, 4.2rem); }
 
 /* capa: o título pendurado no varal, já montado (a abertura animada "a cidade acende" saiu em 08/12, crítica do Luca) */
-.hv-capa { position: relative; z-index: 2; min-height: 100svh; padding-block: 60px; display: grid; align-items: center; background: var(--cream); }
+.hv-capa { position: relative; min-height: 100svh; padding-block: 60px; display: grid; align-items: center; background: var(--cream); }
 .hv-hero-in { display: grid; gap: 22px; justify-items: start; padding-top: 72px; }
 .hv-capa h1 { max-width: none; display: grid; gap: clamp(56px, 6.4vw, 84px); font-size: inherit; }
 .hv-word { display: flex; gap: clamp(6px, 1vw, 14px); }
@@ -100,8 +100,8 @@ html[data-paleta="B"] .hh { --pink: #f5a8b8; }
 }
 /* linha do tempo: algarismos e cartões esperam a fita chegar ao prendedor e então caem presos e balançam até parar
    (o mesmo gesto das letras do título). Só com o movimento ligado e o script ativo ([data-viva]); senão, visíveis. */
-.hv[data-viva] .hv-row .hv-flag, .hv[data-viva] .hv-row .hv-card { opacity: 0; translate: 0 -60px; rotate: -24deg; }
-.hv[data-viva] .hv-row .hv-flag.on { opacity: 1; translate: 0 0; rotate: var(--r); animation: hv-prende 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hv[data-viva] :is(.hv-capa, .hv-row) .hv-flag, .hv[data-viva] .hv-row .hv-card { opacity: 0; translate: 0 -60px; rotate: -24deg; }
+.hv[data-viva] :is(.hv-capa, .hv-row) .hv-flag.on { opacity: 1; translate: 0 0; rotate: var(--r); animation: hv-prende 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .hv[data-viva] .hv-row .hv-card.on { opacity: 1; translate: 0 0; rotate: var(--r); animation: hv-cartao 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 /* foco pelo teclado num cartão que a fita ainda não alcançou: aparece na hora */
 .hv[data-viva] .hv-row .hv-card:focus-within { opacity: 1; translate: 0 0; rotate: var(--r); }
