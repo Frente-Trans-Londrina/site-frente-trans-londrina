@@ -70,7 +70,7 @@
   .eq-ransom { margin: -28px 0 0 -4px; font-size: 1.35rem; }
   .eq-nome { font-size: 0.78rem; }
   .eq-tarja { padding: 3px 6px; font-size: 0.7rem; }
-    .eq-ig { min-height: 44px; max-width: 100%; font-size: 0.78rem; overflow-wrap: anywhere; }
+  .eq-ig { min-height: 44px; max-width: 100%; font-size: 0.78rem; overflow-wrap: anywhere; }
   .eq-convite { grid-column: 1 / -1; margin-top: 0 !important; padding: 24px 20px; }
 }
 html.still .eq-papel { rotate: 0deg; }

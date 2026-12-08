@@ -46,7 +46,8 @@ a.lk-canal:hover b { text-decoration: underline; text-decoration-thickness: 0.06
 .lk-meta b { font-weight: 800; color: var(--ink); }
 .lk-meta i { font-style: normal; font-weight: 700; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: var(--pink); color: var(--ink); font-size: 0.8rem; }
 .lk-ttl { grid-column: 1; font: 600 clamp(1.08rem, 1.6vw, 1.3rem)/1.35 var(--font-hanken), sans-serif; color: var(--ink); text-wrap: pretty; max-width: 70ch; }
-.lk-row .lk-seta { grid-column: 2; grid-row: 1 / span 2; width: 26px; height: 26px; color: var(--ink); transition: translate 200ms var(--ease); }
+.lk-nota { grid-column: 1; font: 500 0.95rem/1.45 var(--font-hanken), sans-serif; color: var(--muted); max-width: 70ch; }
+.lk-row .lk-seta { grid-column: 2; grid-row: 1 / -1; width: 26px; height: 26px; color: var(--ink); transition: translate 200ms var(--ease); }
 .lk-row:hover .lk-ttl, .lk-row:focus-visible .lk-ttl { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.16em; }
 .lk-row:hover .lk-seta { translate: 4px -4px; }
 .lk-seta { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }

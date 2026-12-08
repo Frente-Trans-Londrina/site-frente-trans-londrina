@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { HeartLogo } from "./heart-logo";
 import { NAV } from "./site-nav";
 import { SeletorCores } from "./seletor-cores";
@@ -11,6 +11,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [rota, setRota] = useState(pathname);
+  const burger = useRef<HTMLButtonElement>(null);
 
   // Fecha o menu ao trocar de rota (ajuste de estado no render, sem efeito em cascata) e trava a rolagem do fundo
   // enquanto ele cobre a tela.
@@ -22,6 +23,17 @@ export function SiteHeader() {
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [open]);
+  // Esc fecha o menu e devolve o foco ao botão que o abriu.
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      burger.current?.focus();
+    };
+    document.addEventListener("keydown", esc);
+    return () => document.removeEventListener("keydown", esc);
+  }, [open]);
 
   return (
     <header className={`top${open ? " menu-open" : ""}`}>
@@ -30,6 +42,7 @@ export function SiteHeader() {
           <HeartLogo id="hc-top" />
         </Link>
         <button
+          ref={burger}
           className="burger"
           type="button"
           aria-label={open ? "Fechar menu" : "Abrir menu"}

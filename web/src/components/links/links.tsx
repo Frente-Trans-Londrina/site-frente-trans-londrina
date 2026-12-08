@@ -113,6 +113,7 @@ export function Links() {
                           {e.tipo !== "midia" ? <i>{TIPO_NOME[e.tipo]}</i> : null}
                         </span>
                         <span className="lk-ttl">{comSigla(e.title)}</span>
+                        {e.note ? <span className="lk-nota">{e.note}</span> : null}
                         <Seta />
                       </Externo>
                     </li>

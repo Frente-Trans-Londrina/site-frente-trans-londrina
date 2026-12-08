@@ -70,7 +70,6 @@ html.still .ct-postal, html.still .ct-carta, html.still .ct-carimbo { rotate: 0d
 .ct-env-end i { display: block; height: 2px; margin-top: 8px; background: color-mix(in srgb, var(--ink) 45%, transparent); }
 
 /* quem caminha junto: carimbos de endereço, um por instituição */
-.ct-h2-esc { color: var(--ink); max-width: none; margin-bottom: 14px; }
 
 @media (max-width: 900px) {
   .ct-capa-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "rec" "lead" "mail" "env"; }
