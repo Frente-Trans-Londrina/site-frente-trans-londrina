@@ -13,7 +13,16 @@ export type Porta = {
   mande: string; // o que contar na primeira mensagem
   canais: Canal[];
   veja?: { rotulo: string; href: string };
+  assunto: string; // assunto e roteiro que o botão "Escrever por e-mail" já deixa preenchidos
+  roteiro: string[];
 };
+
+// e-mail com assunto e roteiro prontos (quebras de linha em CRLF, como o mailto pede)
+export function mailto(p?: Pick<Porta, "assunto" | "roteiro">) {
+  if (!p) return `mailto:${EMAIL}`;
+  const corpo = ["Olá, Frente Trans!", "", ...p.roteiro].join("\r\n");
+  return `mailto:${EMAIL}?subject=${encodeURIComponent(p.assunto)}&body=${encodeURIComponent(corpo)}`;
+}
 
 export const PORTAS: Porta[] = [
   {
@@ -23,6 +32,8 @@ export const PORTAS: Porta[] = [
     mande: "Diga o veículo, a pauta e o prazo.",
     canais: ["email", "instagram"],
     veja: { rotulo: "O que já saiu sobre a Frente", href: "/links" },
+    assunto: "Imprensa: pedido de entrevista",
+    roteiro: ["Sou [nome], do veículo [veículo].", "Pauta:", "Prazo:", "Contato para retorno:"],
   },
   {
     id: "parcerias",
@@ -31,6 +42,8 @@ export const PORTAS: Porta[] = [
     mande: "Conte quem é a instituição, qual é a ideia e o que espera da Frente.",
     canais: ["email", "perfil"],
     veja: { rotulo: "Projetos e parcerias", href: "/projetos" },
+    assunto: "Parceria institucional",
+    roteiro: ["Escrevo pela [instituição].", "A ideia:", "O que esperamos da Frente:", "Contato para retorno:"],
   },
   {
     id: "participar",
@@ -39,6 +52,8 @@ export const PORTAS: Porta[] = [
     mande: "Diga quem é você e o que quer conhecer. A conversa começa por aí.",
     canais: ["instagram", "email"],
     veja: { rotulo: "Nossa história", href: "/historia" },
+    assunto: "Quero participar da Frente",
+    roteiro: ["Meu nome é [nome] e moro em [cidade].", "O que quero conhecer:"],
   },
   {
     id: "apoiar",
@@ -47,5 +62,7 @@ export const PORTAS: Porta[] = [
     mande: "As campanhas são divulgadas no Instagram. Escreva para combinar como ajudar.",
     canais: ["instagram", "email"],
     veja: { rotulo: "Projetos em andamento", href: "/projetos" },
+    assunto: "Quero apoiar a Frente",
+    roteiro: ["Sou [nome] e quero apoiar.", "O jeito de ajudar que imagino:"],
   },
 ];
