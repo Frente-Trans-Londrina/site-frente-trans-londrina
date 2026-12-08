@@ -1,11 +1,8 @@
-// PROTÓTIPO: Links em três versões (?v=A Linha do tempo, B Arquivo, C Clipping). A versão anterior (lista por
-// seção) está no histórico do git. Conteúdo em src/content/links.ts.
+// Links: um jornal com dois modos (Jornal para ler, Arquivo para pesquisar). As versões estudadas (linha do tempo,
+// arquivo e clipping separados) estão na branch proto/links-variantes. Conteúdo em src/content/links.ts.
 import type { Metadata } from "next";
 import { Source_Serif_4 } from "next/font/google";
-import { LinksLinha } from "@/components/proto-links/linha";
-import { LinksIndice } from "@/components/proto-links/indice";
-import { LinksClipping } from "@/components/proto-links/clipping";
-import { VarianteSwitcher } from "@/components/proto-links/switcher";
+import { LinksJornal } from "@/components/proto-links/jornal";
 import "@/components/proto-links/proto-links.css";
 
 export const metadata: Metadata = {
@@ -15,19 +12,10 @@ export const metadata: Metadata = {
 
 const serif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"], weight: ["400", "600", "800"], style: ["normal", "italic"] });
 
-// Lê ?v= em tempo de requisição (o projeto usa prerender por padrão).
-export const instant = false;
-
-const PAGINAS = { A: LinksLinha, B: LinksIndice, C: LinksClipping };
-
-export default async function Links({ searchParams }: PageProps<"/links">) {
-  const v = (await searchParams).v;
-  const k = typeof v === "string" && v in PAGINAS ? (v as keyof typeof PAGINAS) : "A";
-  const Pagina = PAGINAS[k];
+export default function Links() {
   return (
     <div className={`pl ${serif.variable}`}>
-      <Pagina />
-      <VarianteSwitcher atual={k} />
+      <LinksJornal />
     </div>
   );
 }
