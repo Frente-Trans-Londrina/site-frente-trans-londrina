@@ -1,0 +1,63 @@
+/* Links: faixas dos canais + lista por ano. Cores vêm das variáveis do site (valem para as três paletas). */
+.lk ::selection { background: var(--pink); color: var(--ink); }
+.lk [id] { scroll-margin-top: 90px; }
+
+.lk-topo { background: var(--blue); color: var(--ink); padding: clamp(96px, 10vw, 124px) 0 clamp(24px, 3vw, 36px); }
+.lk-topo .in { display: grid; gap: 14px; }
+.lk-topo .lead { color: var(--ink); max-width: 36ch; }
+
+/* canais: uma faixa por canal, de ponta a ponta, na cor da bandeira */
+.lk-canais { list-style: none; margin: 0; padding: 0; }
+.lk-canal { display: block; text-decoration: none; color: var(--ink); padding: clamp(26px, 4vw, 46px) 0; }
+.lk-canal .in { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; row-gap: 6px; align-items: center; }
+.lk-canal b { grid-column: 1; font: 800 clamp(1.5rem, 3.6vw, 2.9rem)/1.05 var(--font-syne), sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
+.lk-canal .in > span { grid-column: 1; font-size: clamp(1rem, 1.4vw, 1.15rem); max-width: 54ch; }
+.lk-canal .lk-seta { grid-column: 2; grid-row: 1 / span 2; width: clamp(34px, 5vw, 60px); height: clamp(34px, 5vw, 60px); stroke-width: 2; transition: translate 240ms var(--ease); }
+a.lk-canal:hover .lk-seta, a.lk-canal:focus-visible .lk-seta { translate: 6px -6px; }
+a.lk-canal:hover b { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+.lk-rosa { background: var(--pink); }
+.lk-creme { background: #fff7f0; }
+.lk-noite { background: var(--noite); color: #fff7f0; padding-block: clamp(18px, 2.6vw, 28px); }
+.lk-noite b { font-size: clamp(1.15rem, 2.2vw, 1.6rem); }
+.lk-noite em { grid-column: 2; grid-row: 1 / span 2; font: 700 0.85rem var(--font-hanken), sans-serif; letter-spacing: 0.06em; text-transform: uppercase; border: 2px dashed currentColor; border-radius: 999px; padding: 8px 14px; }
+.lk-noite:first-child { border-top: 0; }
+
+/* lista por ano */
+.lk-saiu { padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 8vw, 110px); }
+.lk-saiu .in { display: grid; gap: 14px; }
+.lk-sub { max-width: 58ch; color: var(--muted); }
+.lk-ctl { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 10px; }
+.lk-busca { flex: 1 1 260px; max-width: 380px; }
+.lk-busca input { width: 100%; min-height: 48px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: 500 1rem var(--font-hanken), sans-serif; }
+.lk-busca input::placeholder { color: var(--muted); }
+.lk-tipos { display: flex; flex-wrap: wrap; gap: 8px; }
+.lk-tipos button { min-height: 44px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: 700 0.95rem var(--font-hanken), sans-serif; cursor: pointer; transition: background 160ms, color 160ms; }
+.lk-tipos button i { font-style: normal; font-weight: 500; opacity: 0.8; margin-left: 4px; }
+.lk-tipos button:hover { background: color-mix(in srgb, var(--blue) 40%, transparent); }
+.lk-tipos button[aria-pressed="true"] { background: var(--ink); color: #fff7f0; }
+.lk-cont { margin: 0; font-size: 0.95rem; color: var(--muted); }
+
+.lk-ano { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: clamp(20px, 3vw, 34px); }
+.lk-ano h3 { font: 800 clamp(2.2rem, 5vw, 4rem)/1 var(--font-syne), sans-serif; letter-spacing: -0.03em; color: var(--ink); }
+.lk-ano ol { list-style: none; margin: 0; padding: 0; }
+.lk-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; row-gap: 4px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.lk-ano li:first-child .lk-row { border-top: 2px solid var(--ink); }
+.lk-meta { grid-column: 1; font: 600 0.9rem/1.35 var(--font-hanken), sans-serif; color: var(--muted); }
+.lk-meta b { font-weight: 800; color: var(--ink); }
+.lk-meta i { font-style: normal; font-weight: 700; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: var(--pink); color: var(--ink); font-size: 0.8rem; }
+.lk-ttl { grid-column: 1; font: 600 clamp(1.08rem, 1.6vw, 1.3rem)/1.35 var(--font-hanken), sans-serif; color: var(--ink); text-wrap: pretty; max-width: 70ch; }
+.lk-row .lk-seta { grid-column: 2; grid-row: 1 / span 2; width: 26px; height: 26px; color: var(--ink); transition: translate 200ms var(--ease); }
+.lk-row:hover .lk-ttl, .lk-row:focus-visible .lk-ttl { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.16em; }
+.lk-row:hover .lk-seta { translate: 4px -4px; }
+.lk-seta { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.lk-vazio { display: grid; gap: 12px; justify-items: start; padding: 28px 0; }
+.lk-vazio button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--ink); background: var(--ink); color: #fff7f0; font: 700 0.95rem var(--font-hanken), sans-serif; cursor: pointer; }
+
+/* no computador, o ano fica à esquerda e acompanha a leitura da lista */
+@media (min-width: 900px) {
+  .lk-ano { grid-template-columns: 230px minmax(0, 1fr); column-gap: 28px; }
+  .lk-ano h3 { position: sticky; top: 96px; align-self: start; padding-top: 14px; font-size: clamp(2rem, 3.4vw, 2.9rem); }
+}
+@media (prefers-reduced-motion: reduce) { .lk-seta { transition: none; } }
+html.still .lk-seta { transition: none; }

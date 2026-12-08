@@ -1,24 +1,14 @@
-// Links: um jornal com dois modos (Jornal para ler, Arquivo para pesquisar). As versões estudadas (linha do tempo,
-// arquivo e clipping separados) estão na branch proto/links-variantes. Conteúdo em src/content/links.ts.
+// Links: os canais da Frente em faixas grandes e, abaixo, tudo o que já saiu sobre ela, por ano, com busca e filtro.
+// A versão anterior (Jornal/Arquivo) está no histórico do git e na branch proto/links-variantes. Conteúdo em src/content/links.ts.
 import type { Metadata } from "next";
-import { Playfair_Display, Source_Serif_4 } from "next/font/google";
-import { LinksJornal } from "@/components/proto-links/jornal";
-import "@/components/proto-links/proto-links.css";
+import { Links } from "@/components/links/links";
+import "@/components/links/links.css";
 
 export const metadata: Metadata = {
   title: "Links",
-  description: "Reportagens, entrevistas, registros institucionais e produção acadêmica sobre a Frente Trans de Londrina.",
+  description: "Onde encontrar a Frente Trans de Londrina e as reportagens, registros institucionais e pesquisas sobre ela.",
 };
 
-const serif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"], weight: ["400", "600", "800"], style: ["normal", "italic"] });
-
-// a "tipografia de jornal": Playfair nas manchetes e no título, Source Serif no texto
-const didone = Playfair_Display({ variable: "--font-didone", subsets: ["latin"], weight: ["700", "900"], style: ["normal", "italic"] });
-
-export default function Links() {
-  return (
-    <div className={`pl ${serif.variable} ${didone.variable}`}>
-      <LinksJornal />
-    </div>
-  );
+export default function LinksPage() {
+  return <Links />;
 }
