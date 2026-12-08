@@ -24,22 +24,43 @@ export function LinksJornal() {
         <div className="pl-c-folha">
           <header className="pl-c-cab">
             <p className="pl-c-ed">
-              <span>Londrina, PR</span>
-              <span>de {de} a {ate}</span>
-              <span>{ACERVO.length} registros</span>
+              <span>Coletivo Travestigênere Frente Trans de Londrina</span>
+              <span>Ano VI</span>
+              <span>Acervo atualizado em dezembro de 2026</span>
             </p>
-            <h1 className="pl-c-tit">
-              Acervo <em>Frente Trans</em>
-            </h1>
+            <div className="pl-c-orelhas">
+              <p className="pl-c-orelha pl-c-o1">
+                Londrina, Paraná
+                <b>Desde janeiro de 2021</b>
+              </p>
+              <h1 className="pl-c-tit">
+                Acervo <em>Frente Trans</em>
+              </h1>
+              <p className="pl-c-orelha pl-c-o2">
+                {ACERVO.length} registros
+                <b>de {de} a {ate}</b>
+              </p>
+            </div>
             <p className="pl-c-sub">A trajetória da Frente Trans de Londrina contada por reportagens, entrevistas, registros e pesquisas.</p>
             <div className="pl-c-fita" aria-hidden="true"><i /><i /><i /><i /><i /></div>
-            <div className="pl-modo" role="group" aria-label="Modo de leitura">
-              {MODOS.map((m) => (
-                <button key={m.k} type="button" aria-pressed={modo === m.k} onClick={() => setModo(m.k)}>
-                  <b>{m.nome}</b>
-                  <span>{m.dica}</span>
-                </button>
-              ))}
+            <div className="pl-c-barra">
+              {modo === "jornal" ? (
+                <nav className="pl-c-secoes" aria-label="Seções do jornal">
+                  <a href="#pl-c-midia">Na mídia</a>
+                  <a href="#pl-c-reg">Registros</a>
+                  <a href="#pl-c-ac">Pesquisa</a>
+                </nav>
+              ) : (
+                <p className="pl-c-secoes pl-c-dica">Filtre por tipo, ano ou veículo, ou busque uma palavra.</p>
+              )}
+              <div className="pl-modo" role="group" aria-label="Modo de leitura">
+                {MODOS.map((m) => (
+                  <button key={m.k} type="button" aria-pressed={modo === m.k} onClick={() => setModo(m.k)}>
+                    <b>{m.nome}</b>
+                    <span>{m.dica}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </header>
 

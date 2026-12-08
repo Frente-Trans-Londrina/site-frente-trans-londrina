@@ -142,14 +142,21 @@ export const ACERVO: Entrada[] = [
 
 export const ANOS = [...new Set(ACERVO.map((e) => e.ano))];
 
-// manchetes do clipping: as três pautas que mais aparecem no acervo (cotas na UEL, Marcha, Mostra TRAVA)
+// manchetes do clipping: as pautas que mais aparecem no acervo (cotas na UEL, Marcha, Mostra TRAVA, República Trans)
 export const MANCHETES = [
   "https://www.cbnlondrina.com.br/materias/uel-comeca-a-discutir-criacao-de-cotas-para-pessoas-trans",
   "https://portalverdade.com.br/em-londrina-marcha-trans-reivindica-direitos-e-combate-a-transfobia-parana-e-o-7o-estado-mais-violento/",
   "https://temlondrina.com.br/cultura/mostra-de-arte-trava-marca-o-dia-da-visibilidade-trans-em-londrina/",
+  "https://portalverdade.com.br/com-cortes-na-assistencia-republica-trans-fecha-cinco-vagas-frente-promove-campanha-de-arrecadacao/",
 ];
 
 export const GRUPOS = [
   { name: "Frente Trans", note: "O grupo geral da Frente, para conversar com a galera." },
   { name: "Transmasculinidades", note: "Um espaço para quem vive as transmasculinidades." },
 ];
+
+// citação em destaque no Jornal: é a própria manchete do Portal Verdade (março de 2026), que abre com uma fala
+export const CITACAO = {
+  texto: "Somos gente e queremos ter o direito de ser apenas isso",
+  url: "https://portalverdade.com.br/somos-gente-e-queremos-ter-o-direito-de-ser-apenas-isso-jornada-pela-visibilidade-trans-londrina-2026-inicia-na-proxima-segunda-feira-23/",
+};
