@@ -47,7 +47,7 @@ img { max-width: 100%; }
 .hand { font: 700 clamp(1.4rem, 2.6vw, 2.1rem) var(--font-caveat), cursive; color: var(--rose); display: block; transform: rotate(-2deg); transform-origin: left; }
 .mk { background: linear-gradient(transparent 52%, rgba(255, 255, 255, 0.85) 52% 94%, transparent 94%); padding: 0 0.08em; }
 .wv { text-decoration: underline wavy #fff; text-decoration-thickness: 0.09em; text-underline-offset: 0.13em; text-decoration-skip-ink: none; }
-.lead { font-size: clamp(1.12rem, 1.7vw, 1.4rem); line-height: 1.5; max-width: 44ch; color: color-mix(in srgb, var(--ink) 86%, white); }
+.lead { font-size: clamp(1.12rem, 1.7vw, 1.4rem); line-height: 1.5; max-width: 44ch; color: color-mix(in srgb, var(--ink) 96%, white); }
 .statement { font: 600 clamp(1.6rem, 3.3vw, 2.8rem)/1.2 var(--font-hanken), sans-serif; letter-spacing: -0.014em; max-width: 28ch; text-wrap: pretty; }
 
 .skip { position: absolute; left: 16px; top: -60px; background: var(--fg); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 300; font-weight: 700; }
@@ -72,6 +72,7 @@ img { max-width: 100%; }
 .nav { display: flex; gap: 2px; align-items: center; }
 .nav a { text-decoration: none; font: 500 0.8rem var(--font-jetbrains), monospace; letter-spacing: 0.03em; padding: 8px 12px; border-radius: 999px; color: color-mix(in srgb, var(--ink) 84%, white); transition: color 160ms, background 160ms; }
 .nav a:hover { color: var(--ink); background: rgba(20, 23, 43, 0.06); }
+@media (min-width: 1021px) and (pointer: coarse) { .nav a { padding-block: 14px; } }
 .nav a[aria-current="page"] { color: var(--ink); background: linear-gradient(90deg, var(--blue), var(--pink)); }
 .burger { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--fg); cursor: pointer; place-items: center; }
 .burger span, .burger span::before, .burger span::after { display: block; width: 18px; height: 2px; background: currentColor; position: relative; border-radius: 2px; transition: transform 240ms var(--ease), background 200ms; }
@@ -683,7 +684,7 @@ html.still .irow::before, html.still .irow .go { transition: none; }
 /* Alvos de toque: links soltos e botões de texto chegam a 44 px sem mudar o desenho (a área extra é padding com margem negativa) */
 @media (max-width: 900px), (pointer: coarse) {
   .fx-name button { padding-block: 12px; margin-block: -12px; }
-  .fx-go, .mf-link, .textlink { display: inline-flex; align-items: center; min-height: 44px; }
+  .fx-go, .mf-link, .textlink, .qv-info a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 /* ---------- seletor de cores: amostras com as cores de verdade ---------- */
