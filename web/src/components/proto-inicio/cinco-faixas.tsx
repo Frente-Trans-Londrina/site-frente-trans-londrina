@@ -20,7 +20,7 @@ const shri = Shrikhand({ variable: "--font-shrikhand", subsets: ["latin"], weigh
 const serif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"], style: ["normal", "italic"] });
 
 // Título em letras recortadas: cada letra é um pedaço de papel com cor e fonte próprias.
-const TITULO = ["LONDRINA", "TAMBÉM É", "TRANS."];
+const TITULO = ["LONDRINA", "É DIVERSA."];
 
 // Manchetes reais do acervo de Links, sem alteração (o build quebra se uma sumir).
 const todas = MIDIA.flatMap((g) => g.items);
@@ -58,7 +58,7 @@ export function VarianteD() {
         <Image className="pf-logo-fb" src="/logo-frente-trans-sem-fundo.png" alt="Logo da Frente Trans Londrina: símbolo trans com um punho fechado ao centro" width={500} height={391} priority />
         <BandeiraLogo />
         <div className="in pv-hero-in">
-          <h1 className="pf-ransom" aria-label="Londrina também é trans.">
+          <h1 className="pf-ransom" aria-label="Londrina é diversa.">
             {TITULO.map((w, li) => (
               <span key={w} className="pf-rl" aria-hidden="true">
                 {[...w].map((ch, i) =>

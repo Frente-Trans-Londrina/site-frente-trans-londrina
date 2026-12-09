@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Frente Trans Londrina: Londrina também é trans";
+export const alt = "Frente Trans Londrina: Londrina é diversa";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -69,7 +69,7 @@ export default async function Image() {
               boxShadow: "5px 5px 0 rgba(20,23,43,0.35)",
             }}
           >
-            Londrina também é trans
+            Londrina é diversa
           </div>
         </div>
       </div>
