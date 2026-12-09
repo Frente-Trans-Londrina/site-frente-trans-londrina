@@ -31,7 +31,7 @@ export const PORTAS: Porta[] = [
     chamada: "Entrevistas, pautas e dados sobre a população trans de Londrina e região.",
     mande: "Diga o veículo, a pauta e o prazo.",
     canais: ["email", "instagram"],
-    veja: { rotulo: "O que já saiu sobre a Frente", href: "/links" },
+    veja: { rotulo: "O que já saiu sobre a Frente", href: "/noticias" },
     assunto: "Imprensa: pedido de entrevista",
     roteiro: ["Sou [nome], do veículo [veículo].", "Pauta:", "Prazo:", "Contato para retorno:"],
   },

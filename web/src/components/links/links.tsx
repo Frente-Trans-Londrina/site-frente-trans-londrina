@@ -68,7 +68,7 @@ export function Links() {
     <div className="lk">
       <header className="lk-topo">
         <div className="in">
-          <h1>Links</h1>
+          <h1>Notícias</h1>
           <p className="lead">Onde encontrar a Frente Trans e tudo o que já foi publicado sobre ela.</p>
         </div>
       </header>

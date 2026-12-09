@@ -122,7 +122,7 @@ export default function QuemSomos() {
             <div className="row">{[...VEICULOS, ...VEICULOS].map((v, i) => <span key={i}>{v}</span>)}</div>
           </div>
           <div className="in">
-            <Link className="textlink" href="/links#publicacoes">Ver as publicações da imprensa e de fontes oficiais →</Link>
+            <Link className="textlink" href="/noticias#publicacoes">Ver as publicações da imprensa e de fontes oficiais →</Link>
           </div>
         </div>
       </section>
