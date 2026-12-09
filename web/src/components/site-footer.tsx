@@ -9,7 +9,7 @@ export function SiteFooter() {
     <footer className="foot">
       <div className="in">
         <div className="ftop">
-          <Link className="femblem" href="/inicio" aria-label="Frente Trans Londrina, página inicial">
+          <Link className="femblem" href="/" aria-label="Frente Trans Londrina, página inicial">
             <span className="flogo" aria-hidden="true" />
           </Link>
           <div className="fmain">

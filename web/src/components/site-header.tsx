@@ -38,7 +38,7 @@ export function SiteHeader() {
   return (
     <header className={`top${open ? " menu-open" : ""}`}>
       <div className="in">
-        <Link className="brand" href="/inicio" aria-label="Frente Trans Londrina, página inicial">
+        <Link className="brand" href="/" aria-label="Frente Trans Londrina, página inicial">
           <HeartLogo id="hc-top" />
         </Link>
         <button
@@ -68,7 +68,7 @@ export function SiteHeader() {
 
 // Ícones de traço, como no protótipo: uma barra no rodapé, ao alcance do polegar, no celular.
 const ICONS: Record<string, string> = {
-  "/inicio": "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",
+  "/": "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",
   "/quem-somos": "M12 21s-7.5-4.6-9.5-9.2C1.2 8.2 3.3 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.7 0 5.8 3.7 4.5 7.3C19.5 16.4 12 21 12 21z",
   "/historia": "M2 6c5 3.2 15 3.2 20 0M6 7.9V15h5V8.6M14 8.6V15h5V7.9",
   "/projetos": "M4 5h16v14H4zM4 10h16M9 5v14",
@@ -77,7 +77,7 @@ const ICONS: Record<string, string> = {
 };
 // Só as páginas concluídas ficam na barra; as demais seguem no menu completo.
 const TABS = [
-  { href: "/inicio", label: "Início" },
+  { href: "/", label: "Início" },
   { href: "/quem-somos", label: "Quem somos" },
   { href: "/historia", label: "História" },
 ];

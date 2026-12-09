@@ -1,6 +1,6 @@
 // Menu combinado na reunião: Início, Quem somos, História, Equipe, Projetos, Notícias, Contatos.
 export const NAV = [
-  { href: "/inicio", label: "Início" },
+  { href: "/", label: "Início" },
   { href: "/quem-somos", label: "Quem somos" },
   { href: "/historia", label: "História" },
   { href: "/equipe", label: "Equipe" },

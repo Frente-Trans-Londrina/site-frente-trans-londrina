@@ -2,14 +2,14 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Frente Trans Londrina: em breve";
+export const alt = "Frente Trans Londrina: Londrina também é trans";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const STRIPES = ["#5bcefa", "#f5a9b8", "#ffffff", "#f5a9b8", "#5bcefa"];
 const INK = "#14172b";
 
-// Prévia do link (WhatsApp, Instagram, etc.), no mesmo cartaz da página "Em breve".
+// Prévia do link (WhatsApp, Instagram, etc.), no cartaz da página inicial.
 // Tudo o que importa fica na faixa central de 630px: o WhatsApp recorta a imagem
 // em quadrado na prévia pequena, e o resto dos lados é só a bandeira.
 export default async function Image() {
@@ -51,7 +51,7 @@ export default async function Image() {
           </div>
 
           <div style={{ display: "flex", fontFamily: "Shrikhand", fontSize: 112, lineHeight: 1, textShadow: "6px 6px 0 #fff" }}>
-            Em breve.
+            Frente Trans
           </div>
 
           <div
@@ -69,7 +69,7 @@ export default async function Image() {
               boxShadow: "5px 5px 0 rgba(20,23,43,0.35)",
             }}
           >
-            Um espaço nosso
+            Londrina também é trans
           </div>
         </div>
       </div>
