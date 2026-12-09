@@ -1,11 +1,11 @@
 // Bateria de QA do site: cada página × cada tamanho × cada navegador.
 // Uso (precisa de `pnpm build` antes; sem --base ela sobe o próprio `next start`):
-//   pnpm qa                         matriz completa (Chromium + Firefox) + desempenho
+//   pnpm qa                         matriz completa (Chromium + Firefox + WebKit) + desempenho
 //   pnpm qa --base https://www.frentetranslondrina.com.br   testa o site no ar
 //   pnpm qa --browsers chromium --only fhd,iphone-390 --routes /,/historia --no-perf
 // Saída em qa-report/: report.html (folha de contato), report.json e prints.
 import { chromium, firefox, webkit } from "playwright-core";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
@@ -25,7 +25,7 @@ const flag = (nome) => argv.includes(`--${nome}`);
 const OUT = resolve(opt("out", "qa-report"));
 const PORT = opt("port", "3060");
 let BASE = opt("base", "");
-const BROWSERS = opt("browsers", "chromium,firefox").split(",");
+const BROWSERS = opt("browsers", "chromium,firefox,webkit").split(",");
 const ROTAS = opt("routes", "/,/quem-somos,/historia,/equipe,/projetos,/noticias,/contatos,/rota-que-nao-existe").split(",");
 const SO = opt("only", "").split(",").filter(Boolean);
 const CONCORRENCIA = Number(opt("jobs", "4"));
@@ -61,7 +61,26 @@ async function subir() {
   }
   throw new Error("next start não respondeu; rode `pnpm build` antes");
 }
-const parar = () => servidor?.kill();
+const WK_NOME = "ftl-qa-webkit";
+const WK_PORTA = "3201";
+let wkSubiu = false;
+async function subirWebkit() {
+  const versao = JSON.parse(readFileSync(require.resolve("playwright-core/package.json"), "utf8")).version;
+  const imagem = `mcr.microsoft.com/playwright:v${versao}-noble`;
+  const docker = (...a) => spawnSync("docker", a, { encoding: "utf8" });
+  if (docker("info").status !== 0) throw new Error("Docker não está rodando (o WebKit precisa dele; ou passe --webkit-ws)");
+  if (!docker("ps", "-q", "-f", `name=${WK_NOME}`).stdout.trim()) {
+    const r = docker("run", "-d", "--rm", "--network", "host", "--ipc=host", "--name", WK_NOME, imagem, "npx", "-y", `playwright@${versao}`, "run-server", "--port", WK_PORTA, "--host", "127.0.0.1");
+    if (r.status !== 0) throw new Error(`docker run falhou: ${r.stderr.split("\n")[0]}`);
+    wkSubiu = true;
+  }
+  for (let i = 0; i < 90; i++) {
+    if (docker("logs", WK_NOME).stdout.concat(docker("logs", WK_NOME).stderr).includes("Listening")) return `ws://127.0.0.1:${WK_PORTA}/`;
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  throw new Error("o servidor do WebKit não ficou pronto em 90 s");
+}
+const parar = () => { servidor?.kill(); if (wkSubiu) { spawnSync("docker", ["stop", WK_NOME]); wkSubiu = false; } };
 process.on("exit", parar);
 process.on("SIGINT", () => { parar(); process.exit(130); });
 
@@ -77,7 +96,9 @@ function lancador(nome) {
     const exe = pasta && join(raiz, pasta, "firefox/firefox");
     return () => firefox.launch(exe && existsSync(exe) ? { executablePath: exe } : {});
   }
-  if (nome === "webkit") return () => webkit.launch();
+  // WebKit do Playwright é compilado para Ubuntu: fora dele roda num container (imagem oficial, versão igual à do playwright-core).
+  // Precisa de Docker; o container sobe e desce com a bateria. --webkit-ws ws://... usa um servidor já rodando.
+  if (nome === "webkit") return async () => webkit.connect(opt("webkit-ws", "") || (await subirWebkit()));
   throw new Error(`navegador desconhecido: ${nome}`);
 }
 
@@ -178,7 +199,7 @@ async function testarPagina(contexto, nomeNav, vp, rota, pastaShots) {
 
   await foto("topo");
   const total = await rolarTudo(page, vp.h);
-  if (nomeNav === "chromium") {
+  if (nomeNav !== "firefox") {
     await page.evaluate((y) => window.scrollTo(0, y), Math.round(total / 2));
     await page.waitForTimeout(500);
     await foto("meio");
@@ -215,8 +236,8 @@ async function rodarVariante(browser, nomeNav, vp, pastaShots, extras = {}) {
     hasTouch: vp.grupo === "celular" || vp.grupo === "tablet",
     ...extras,
   };
-  if (nomeNav === "chromium" && (vp.grupo === "celular" || vp.grupo === "tablet")) opcoes.isMobile = true;
-  if (nomeNav !== "chromium") delete opcoes.hasTouch; // Firefox não aceita emulação de toque
+  if (nomeNav !== "firefox" && (vp.grupo === "celular" || vp.grupo === "tablet")) opcoes.isMobile = true;
+  if (nomeNav === "firefox") delete opcoes.hasTouch; // Firefox não aceita emulação de toque
   const ctx = await browser.newContext(opcoes);
   const res = [];
   for (const rota of ROTAS) res.push(await testarPagina(ctx, nomeNav, vp, rota, pastaShots));
