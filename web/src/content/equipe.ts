@@ -27,5 +27,5 @@ export const COORDENACAO: Pessoa[] = [
 export const VOLUNTARIES: Pessoa[] = [
   { slug: "gael", foto: `${BLOB}gael-1ghcMaZZCAD9k4ap685ncFerM5xrYo.jpg`, nome: "Gael Oliveira", instagram: "gael.oliveira73", frente: "Desenvolvimento e design do site" },
   { slug: "mandy", foto: `${BLOB}mandy-lywfX4cXcEcGSRerx19XogXOS3DX2z.jpg`, nome: "Mandy Landucci", frente: "Organização do projeto do site" },
-  { slug: "gui", foto: `${BLOB}gui-K3zRn8BHM9HiK42kfWiEIMVB9l38XE.jpg`, nome: "Gui Marques", instagram: "jgmarx_" },
+  { slug: "gui", foto: `${BLOB}gui-K3zRn8BHM9HiK42kfWiEIMVB9l38XE.jpg`, nome: "Gui Marques", instagram: "jgmarx_", frente: "Incidência política" },
 ];
