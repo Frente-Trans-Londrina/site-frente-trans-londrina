@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { FechoGuarda } from "@/components/fecho-guarda";
 import { Frentes } from "@/components/frentes";
 import { Reveal } from "@/components/reveal";
 import { comSigla } from "@/components/sigla";
@@ -129,7 +130,8 @@ export default function QuemSomos() {
 
       {/* Fecho: dois caminhos, cada um com a sua ação */}
       <span id="qs-caminhos" className="anchor" />
-      <section className="qc scene" aria-labelledby="qc-h">
+      <section id="qs-fecho" className="qc scene" aria-labelledby="qc-h">
+        <FechoGuarda alvo="qs-fecho" />
         <h2 id="qc-h" className="sr-only">Como participar</h2>
         <div className="qc-side qc-com">
           <p className="qc-who">Sou da comunidade</p>

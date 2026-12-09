@@ -652,8 +652,11 @@ html.still .irow::before, html.still .irow .go { transition: none; }
   html:not(.still) .qr-list li { animation: sc-rise linear both; animation-timeline: --sc; animation-range: entry calc(50% + var(--k) * 5%) cover calc(30% + var(--k) * 3%); }
 
   /* Fecho: as duas metades vêm uma de cada lado e se encontram */
-  html:not(.still) .qc-com { animation: sc-left linear both; animation-timeline: --sc; animation-range: entry 0% entry 85%; }
-  html:not(.still) .qc-ins { animation: sc-right linear both; animation-timeline: --sc; animation-range: entry 0% entry 85%; }
+  /* entry 1% (e não 0%): o minificador reescreve 'entry 0% entry 85%' como 'entry entry 85%', forma que um navegador pode não ler */
+  html:not(.still) .qc-com { animation: sc-left linear both; animation-timeline: --sc; animation-range: entry 1% entry 85%; }
+  html:not(.still) .qc-ins { animation: sc-right linear both; animation-timeline: --sc; animation-range: entry 1% entry 85%; }
+  /* rede de segurança (FechoGuarda): com a seção nos 15% de cima, as metades ficam no lugar mesmo que a faixa da animação não valha */
+  html:not(.still) .qc[data-no-lugar] .qc-com, html:not(.still) .qc[data-no-lugar] .qc-ins { animation: none; translate: none; }
   @keyframes sc-left { from { translate: -40% 0; } to { translate: 0 0; } }
   @keyframes sc-right { from { translate: 40% 0; } to { translate: 0 0; } }
 }
