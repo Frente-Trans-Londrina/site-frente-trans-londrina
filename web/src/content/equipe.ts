@@ -17,7 +17,7 @@ export type Pessoa = {
 
 export const COORDENACAO: Pessoa[] = [
   { slug: "ursula", foto: `${BLOB}ursula-snzHUpDddRHD6TIMSuP8fkEvZBfHo7.jpg`, nome: "Ursula Boreal Lopes Brevilheri", funcao: "Secretária-Geral", instagram: "ursula.boreal" },
-  { slug: "oliver", foto: `${BLOB}oliver-QpnQfWudX0bLPxTr65oGYqeum42cSa.jpg`, nome: "Oliver Leticia Fernandes", funcao: "Fundador e Coordenação de Captação de recursos", instagram: "oliverleticiafernandes" },
+  { slug: "oliver", foto: `${BLOB}oliver-OsB9k1GEF2QJkyrWEt1AQTIUgtq7MC.jpg`, nome: "Oliver Leticia Fernandes", funcao: "Fundador e Coordenação de Captação de recursos", instagram: "oliverleticiafernandes" },
   { slug: "juuara", foto: `${BLOB}juuara-XYWQ5IHo9WqOwmxmxgnJDBw9ROIAAy.jpg`, nome: "Juuara Armond", funcao: "Fundadora", instagram: "juupreetaa" },
   { slug: "dhi", foto: `${BLOB}dhi-1GeQVD0dKeWCUtU0y0bacR5YX6FCCw.jpg`, nome: "Dhi Ferreira", funcao: "Coordenação de Arte e Cultura", instagram: "dhidhi.e" },
   { slug: "zero", foto: `${BLOB}zero-eQPOg5X6HI1JI5rwDrL6hbUUWAgEvk.jpg`, nome: "Zero D. Carmona", funcao: "Coordenação da Feira arT", instagram: "zerocarmona" },
